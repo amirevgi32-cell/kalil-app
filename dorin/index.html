@@ -9492,26 +9492,27 @@ function trend(){const w=S.weights.slice().sort((a,b)=>a.d<b.d?-1:1);if(w.length
  const xs=w.map(x=>diffDays(w[0].d,x.d)),ys=w.map(x=>x.w),n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let nu=0,de=0;xs.forEach((x,i)=>{nu+=(x-mx)*(ys[i]-my);de+=(x-mx)**2});return de?-nu/de*7:null}
 function pkUnits(f,u){(f.pk||[]).forEach((x,i)=>{if(!u.some(y=>Math.abs(y.g-x[1])<1))u.push({k:'k'+i,n:x[0],g:x[1],pk:1})});((S.pkg||{})[f.id]||[]).forEach((x,i)=>u.push({k:'my'+i,n:x[0],g:x[1],my:1}));return u}
 function units(f){return pkUnits(f,units0(f))}
-function units0(f){const u=[];if(f.us&&f.us.length){f.us.forEach((x,i)=>u.push({k:'u'+i,n:x[0],g:x[1]}));u.push({k:'g',n:'גרם',g:1});return u}if(f.pc)u.push({k:'pc',n:f.pcn||'יחידה',g:f.pc});u.push({k:'g',n:'גרם',g:1});
+function units0(f){const u=[];if(f.us&&f.us.length){if(['veg','fruit'].includes(f.cat)&&/סלט/.test(f.n)&&Math.max(...f.us.map(x=>x[1]))<60)u.push({k:'srv',n:'מנה',g:150});f.us.forEach((x,i)=>u.push({k:'u'+i,n:x[0],g:x[1]}));u.push({k:'g',n:'גרם',g:1});return u}if(f.pc)u.push({k:'pc',n:f.pcn||'יחידה',g:f.pc});u.push({k:'g',n:'גרם',g:1});
  if(f.cup){u.push({k:'cup',n:'כוס',g:f.cup},{k:'tbsp',n:'כף',g:f.cup/16},{k:'tsp',n:'כפית',g:f.cup/48});if(!['drink','fat','sweet','spice'].includes(f.cat))u.push({k:'fist',n:'אגרוף',g:f.cup})}
  if(f.cat==='prot'){u.push({k:'palm',n:'כף יד',g:100});if(!f.cup)u.push({k:'fist',n:'אגרוף',g:150})}
  if(['nut','snack'].includes(f.cat))u.push({k:'hand',n:'חופן',g:f.cat==='nut'?30:20});
  if(['fruit','veg'].includes(f.cat)&&!f.cup)u.push({k:'fist',n:'אגרוף',g:150});return u}
 function defUnit(f){const u=units(f);if(f.us&&f.us.length)return u.find(x=>/בינונ/.test(x.n))||u.find(x=>/^יחידה$|^מנה$|^פרוסה$|^כף$/.test(x.n))||u[0];return (f.cat==='spice'&&u.find(x=>x.k==='tsp'))||(f.cat==='fat'&&u.find(x=>x.k==='tbsp'))||u.find(x=>x.k==='pc')||u.find(x=>x.k==='cup'&&f.cat==='drink')||u[0]}
 function portion(f,q,unit){const g=q*unit.g,m=g/100;return{fid:f.id,n:f.n,cat:f.cat,q,u:unit.k,un:unit.n,g:r1(g),k:f.k*m,p:f.p*m,c:f.c*m,f:f.f*m,fi:f.fi*m,s:f.s*m}}
-function sum(items){const t={k:0,p:0,c:0,f:0,fi:0,s:0,g:0,n:items.length,veg:0,junk:0};for(const e of items){t.k+=e.k;t.p+=e.p;t.c+=e.c;t.f+=e.f;t.fi+=e.fi;t.s+=e.s;t.g+=e.g||0;
- if(e.cat==='veg'||e.cat==='fruit')t.veg+=e.g||0;if(['sweet','snack','fast'].includes(e.cat))t.junk+=e.k}return t}
+function sum(items){const t={k:0,p:0,c:0,f:0,fi:0,s:0,sx:0,g:0,n:items.length,veg:0,junk:0};for(const e of items){t.k+=e.k;t.p+=e.p;t.c+=e.c;t.f+=e.f;t.fi+=e.fi;t.s+=e.s;if(!['veg','fruit','dairy','leg'].includes(e.cat))t.sx+=e.s||0;t.g+=e.g||0;
+ if(e.cat==='veg'||e.cat==='fruit')t.veg+=e.g||0;else if(/סלט|ירקות|ירוקים/.test(e.n||'')&&!['fat','sweet','snack','drink','spice'].includes(e.cat))t.veg+=(e.g||0)*.6;if(['sweet','snack','fast'].includes(e.cat))t.junk+=e.k}return t}
 function dayTotals(day){return sum(MEALS.flatMap(([m])=>day.meals[m]))}
 function exKcal(day){return day.ex.reduce((a,e)=>a+e.k,0)+stepsKcal(day)}
 function scoreItems(items,meal){const t=sum(items);if(t.k<15)return null;if(items.some(x=>x.cheat))return{s:0,cheat:true,good:['ארוחת פינוק מתוכננת, בכמות מוגבלת. נהנים בלי רגשות אשמה.'],bad:['חוזרים לשגרה בארוחה הבאה: הרבה ירקות וחלבון.'],t,items};const B=S.profile?calc().budget:1800;let s=50;const good=[],bad=[];
- const pp=t.p*4/t.k,fib=t.fi/t.k*100,ed=t.g?t.k/t.g:2,sp=t.s*4/t.k,fp=t.f*9/t.k,share=t.k/B;
+ const pp=t.p*4/t.k,fib=t.fi/t.k*100,ed=t.g?t.k/t.g:2,sp=(t.sx!=null?t.sx:t.s)*4/t.k,fp=t.f*9/t.k,share=t.k/B;
  if(pp>=.25){s+=18;good.push(`עשירה בחלבון (${r0(t.p)} ג׳) — משביעה לאורך זמן ושומרת על מסת השריר.`)}else if(pp>=.15){s+=8;good.push('יש בה כמות סבירה של חלבון.')}else{s-=8;bad.push('מעט חלבון. הוסיפי ביצה, קוטג׳, טונה, עוף או קטניות כדי להישאר שבע.')}
- if(fib>=2){s+=14;good.push(`הרבה סיבים תזונתיים (${r1(t.fi)} ג׳) — שובע ועיכול טוב.`)}else if(fib>=1){s+=6;good.push('כמות סיבים טובה.')}else{s-=6;bad.push('מעט סיבים. ירקות, לחם מלא או קטניות יעזרו.')}
+ const vegM=t.veg>=150||(t.g>0&&t.veg/t.g>=.5);
+ if(fib>=2||t.fi>=8){s+=14;good.push(`הרבה סיבים תזונתיים (${r1(t.fi)} ג׳) — שובע ועיכול טוב.`)}else if(fib>=1||t.fi>=4){s+=6;good.push('כמות סיבים טובה.')}else if(vegM){s+=6;good.push('ירקות = סיבים, מים ונפח 🥗')}else{s-=6;bad.push('מעט סיבים. ירקות, לחם מלא או קטניות יעזרו.')}
  if(ed<=1.2){s+=12;good.push('נפח גדול במעט קלוריות — אוכלים הרבה ומרגישים מלא.')}else if(ed<=2){s+=4}else if(ed>3){s-=10;bad.push('צפיפות קלורית גבוהה: הרבה קלוריות בכמות קטנה של אוכל.')}
  if(sp<=.1){s+=6;good.push('מעט סוכר.')}else if(sp>.25){s-=12;bad.push('הרבה סוכר — צפויה נפילת אנרגיה ורעב מהיר.')}
- if(t.veg>=80){s+=10;good.push('יש בה ירקות או פירות — ויטמינים ונפח.')}else if(meal!=='s'){s-=4;bad.push('הוסיפי ירקות: אפשר כמעט בלי הגבלה.')}
+ if(t.veg>=80){s+=10;good.push(vegM?'מלאה בירקות — ויטמינים, מינרלים ונפח במעט קלוריות 🥗':'יש בה ירקות או פירות — ויטמינים ונפח.')}else if(meal!=='s'){s-=4;bad.push('הוסיפי ירקות: אפשר כמעט בלי הגבלה.')}
  if(t.junk/t.k>.4){s-=12;bad.push('חלק גדול מהקלוריות מגיע ממתוקים, חטיפים או מזון מהיר.')}
- if(fp>.45){s-=6;bad.push('אחוז שומן גבוה. נסי פחות שמן או רטבים.')}
+ if(fp>.45){if(vegM&&t.k<=650)good.push('רוב הקלוריות משמן הסלט – שומן טוב שעוזר לספוג ויטמינים. כף שמן זית אחת (~120 קק״ל) מספיקה.');else{s-=6;bad.push('אחוז שומן גבוה. נסי פחות שמן או רטבים.')}}
  if(meal==='s'?share>.2:share>.45){s-=12;bad.push(`ארוחה גדולה: ${r0(share*100)}% מהתקציב היומי שלך.`)}else if(share>=.15&&meal!=='s')good.push('גודל מנה שמתאים לתקציב היומי.');
  s=Math.max(5,Math.min(100,Math.round(s)));return{s,good,bad,t,items}}
 function grade(s){return s>=85?['מצוינת','g1']:s>=70?['טובה מאוד','g1']:s>=55?['טובה','g2']:s>=40?['סבירה','g3']:['יש מה לשפר','g4']}
@@ -12117,7 +12118,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=96;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=97;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
