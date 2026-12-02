@@ -10045,6 +10045,11 @@ function wkBar(){let el=$('#wkbar');const f=S.free,pl=PL_.on&&PL_.st&&PL_.st.len
 setInterval(wkBar,1000);
 /* ===== 👁️ מה קורה בגוף באימון – לפי הזמן ===== */
 const WBT={
+chore:[[0,5,'יוצאים ממצב מנוחה','השרירים מתחילים לעבוד והדופק עולה מעט. הגוף עובר משריפה של כ־1 קק״ל לדקה בישיבה ל־2–6 קק״ל לדקה, תלוי במאמץ.'],
+[5,15,'זרימת דם ותנועה','כלי הדם ברגליים ובידיים מתרחבים, המפרקים "משתמנים" והגב משתחרר מהישיבה. השרירים מושכים סוכר מהדם – גם בלי אימון "אמיתי".'],
+[15,30,'NEAT בפעולה','זה מה שהמדע קורא לו NEAT – שריפה מתנועה יומיומית שאינה ספורט. במחקר מפורסם נמצא שאנשים רזים עמדו והתנועעו כשעתיים וחצי יותר ביום מאנשים עם עודף משקל – הבדל של כ־350 קק״ל ביום. כל דקה כאן נספרת.'],
+[30,60,'סיבולת ושומן','במאמץ מתון ומתמשך חלק גדול מהדלק מגיע משומן. בעבודות כוח (חפירה, סחיבה, רהיטים) השרירים מקבלים גם גירוי שמסייע לשמור עליהם בזמן ירידה במשקל.'],
+[60,9999,'עבודה ארוכה','הגוף כבר שרף כמות יפה. חשוב לשתות, להחליף תנוחה כל כמה דקות ולהרים עם הרגליים ולא עם הגב. בסיום – מתיחה קלה לגב ולכתפיים.']],
 cardio:[[0,2,'הזנקה','הלב מאיץ והנשימה מעמיקה. בשניות הראשונות השרירים משתמשים במאגר ה־ATP והקריאטין־פוספט שבתוכם – אנרגיה מיידית שנגמרת תוך פחות מחצי דקה. כלי הדם בשרירים מתחילים להתרחב.'],
 [2,5,'מעבר לאירובי','הלב והריאות "משיגים" את הדרישה. עד שזה קורה השרירים נעזרים בפירוק מהיר של סוכר (גליקוגן) בלי חמצן – לכן לפעמים מתנשפים בדקות הראשונות. זה חולף.'],
 [5,10,'קצב יציב','רוב האנרגיה מופקת עכשיו עם חמצן, במיטוכונדריה של השריר. הדופק מתייצב, חום הגוף עולה בכחצי מעלה ומתחילה הזעה לקירור. הנוזל במפרקים "משמן" אותם.'],
@@ -10065,7 +10070,7 @@ hiit:[[0,3,'חימום','הדופק עולה וכלי הדם מתרחבים. ח�
 stretch:[[0,5,'הרפיה','הנשימה מאטה ומערכת "מנוחה ועיכול" מתחזקת – הדופק ולחץ הדם יורדים.'],
 [5,15,'מתיחה','השריר והרקמה שסביבו מתארכים בהדרגה. רפלקס המתיחה נרגע אחרי 20–30 שניות בכל תנוחה – לכן מחזיקים ולא קופצים. זרימת הדם לרקמה עולה.'],
 [15,9999,'שחרור','הורמון הסטרס (קורטיזול) יורד, טווח התנועה משתפר, ומתחים בגב ובצוואר משתחררים. מצוין לשינה.']]};
-function wbKind(){if(S.free){const a=FACT.find(x=>x[0]===S.free.cfg.id)||[];const id=a[0]||'',c=a[2];if(/yoga|pilat|stretch|flex|tai/.test(id))return 'stretch';if(c==='str')return 'strength';if(c==='sport'||/hiit|tabata|spin|zumba|box|jump|rope|crossfit/.test(id))return 'hiit';return 'cardio'}
+function wbKind(){if(S.free){const a=FACT.find(x=>x[0]===S.free.cfg.id)||[];const id=a[0]||'',c=a[2];if(['home','yard','job'].includes(c))return 'chore';if(/yoga|pilat|stretch|flex|tai/.test(id))return 'stretch';if(c==='str')return 'strength';if(c==='sport'||/hiit|tabata|spin|zumba|box|jump|rope|crossfit/.test(id))return 'hiit';return 'cardio'}
  if(PL_.on)return {c:'cardio',s:'strength',t:'hiit',r:'stretch'}[PL_.type]||'cardio';return 'cardio'}
 function wbNow(){if(S.free){freeAccum();const f=S.free,a=FACT.find(x=>x[0]===f.cfg.id)||[];return {sec:freeSec(),kc:f.kc||0,n:a[1]||'אימון',walk:a[3]==='walk'}}
  if(PL_.on){const el=PL_.st.slice(0,PL_.i).reduce((a,x)=>a+(x.sec||0),0)+((PL_.st[PL_.i]||{}).sec||0)-PL_.left;return {sec:el,kc:0,n:FTYPE[PL_.type][0],walk:PL_.type==='c'}}return {sec:0,kc:0,n:'אימון'}}
@@ -10099,15 +10104,15 @@ function pwAuto(n){n=n||0;if(n>90||!pwNeeded())return;const key='kl_pw',last=+(l
 setTimeout(pwAuto,3500);
 function exKindOf(n){const nm=String(n||'').split(' · ')[0];const a=FACT.find(x=>x[1]===nm)||FACT.find(x=>nm.includes(x[1]));
  if(/מתיח|יוגה|פילאטיס/.test(nm))return {k:'stretch',a};if(/כוח|משקולות|משקל גוף|TRX|קטלבל|סירקט|קרוספיט/.test(nm))return {k:'strength',a};if(/HIIT|טאבאטה|אינטרוול|ספינינג|אגרוף|קיקבוקס|זומבה|קפיצה/.test(nm))return {k:'hiit',a};
- if(a){const id=a[0],c=a[2];if(c==='str')return {k:'strength',a};if(c==='sport')return {k:'hiit',a};if(/yoga|pilat|stretch/.test(id))return {k:'stretch',a}}return {k:'cardio',a}}
+ if(a){const id=a[0],c=a[2];if(['home','yard','job'].includes(c))return {k:'chore',a};if(c==='str')return {k:'strength',a};if(c==='sport')return {k:'hiit',a};if(/yoga|pilat|stretch/.test(id))return {k:'stretch',a}}return {k:'cardio',a}}
 function openExBody(i){const day=getDayLocal(V.date),e=(day.ex||[])[i];if(!e)return;const K=exKindOf(e.n),T=WBT[K.k],m=+e.min||0;
- const lab=x=>x[1]>=9999?`${x[0]}+ דק׳`:`${x[0]}–${x[1]} דק׳`,done=T.filter(x=>x[0]<m),fat=K.k==='cardio'&&m>=20,ep=K.k==='hiit'?.12:K.k==='strength'?.1:.06;
+ const lab=x=>x[1]>=9999?`${x[0]}+ דק׳`:`${x[0]}–${x[1]} דק׳`,done=T.filter(x=>x[0]<m),fat=K.k==='cardio'&&m>=20,ep=K.k==='hiit'?.12:K.k==='strength'?.1:K.k==='chore'?.03:.06;
  let el=$('#finfo');if(!el){openFInfo({n:'',k:0,p:0,c:0,f:0,fi:0,s:0,cat:'veg'});el=$('#finfo')}
  el.innerHTML=`<div class="fi-box" role="dialog" aria-modal="true"><div class="fi-h"><span class="dot" style="background:var(--blue)"></span><div><b>👁️ ${esc(e.n)}</b><small>${m} דק׳ · 🔥 ${r0(e.k)} קק״ל${e.at?' · '+hhmm(e.at):''}</small></div></div>
- <div class="fi-s good"><b>✅ מה השגת באימון הזה</b><p>${{cardio:`הלב והריאות עבדו ${m} דקות ברצף${fat?', ועברת את רף ה־20 דקות שבו חלק גדול מהדלק מגיע משומן':''}. השרירים משכו סוכר מהדם, ולכן גם הארוחה הבאה תשפיע פחות על הסוכר.`,strength:`השרירים קיבלו אות לבנייה ולשמירה – בדיוק מה שמונע איבוד שריר בזמן ירידה במשקל. רגישות השרירים לאינסולין גבוהה עכשיו ל־24–48 שעות.`,hiit:`פרצי מאמץ שמעלים מהר את הכושר האירובי ומפעילים אפטר־ברנר חזק במיוחד.`,stretch:`מערכת העצבים נרגעה, טווח התנועה השתפר והמתח בשרירים ירד.`}[K.k]}</p></div>
+ <div class="fi-s good"><b>✅ מה השגת באימון הזה</b><p>${{cardio:`הלב והריאות עבדו ${m} דקות ברצף${fat?', ועברת את רף ה־20 דקות שבו חלק גדול מהדלק מגיע משומן':''}. השרירים משכו סוכר מהדם, ולכן גם הארוחה הבאה תשפיע פחות על הסוכר.`,strength:`השרירים קיבלו אות לבנייה ולשמירה – בדיוק מה שמונע איבוד שריר בזמן ירידה במשקל. רגישות השרירים לאינסולין גבוהה עכשיו ל־24–48 שעות.`,hiit:`פרצי מאמץ שמעלים מהר את הכושר האירובי ומפעילים אפטר־ברנר חזק במיוחד.`,stretch:`מערכת העצבים נרגעה, טווח התנועה השתפר והמתח בשרירים ירד.`,chore:`${m} דקות של תנועה "אמיתית" מתוך היום – זה NEAT, השריפה מפעילות יומיומית, ולרוב היא משפיעה על המשקל יותר מהאימון עצמו. השרירים עבדו ומשכו סוכר מהדם.`}[K.k]}</p></div>
  ${/⛰️ (\d+)/.test(e.n)?`<div class="fi-s"><b>⛰️ עליות</b><p>טיפסת בערך ${e.n.match(/⛰️ (\d+)/)[1]} מטר במצטבר. כל מטר עלייה דורש להרים את כל משקל הגוף – זה הוסיף כ־${r0(+e.n.match(/⛰️ (\d+)/)[1]*curW()*0.00938)} קק״ל לחישוב, וחיזק במיוחד את הישבן והירכיים.</p></div>`:''}<div class="fi-s body"><b>🧬 השלבים שהגוף עבר</b>${done.map((x,j)=>`<p><b style="display:inline;color:#2d4f8a">${lab(x)} · ${x[2]}</b><br>${x[3]}</p>`).join('')}</div>
  <div class="fi-s"><b>🔥 אחרי האימון (אפטר־ברנר)</b><p>הגוף ממשיך לשרוף מעט יותר מהרגיל גם אחרי הסיום – בערך ${r0(e.k*ep)} קק״ל נוספות בשעות הקרובות – כדי למלא מאגרים, לקרר את הגוף ולתקן את השרירים.</p></div>
- <div class="fi-s"><b>💡 מה עכשיו</b><p>${{cardio:'מים, ובארוחה הבאה חלבון וירקות. הליכה קלה מחר עוזרת להתאוששות.',strength:'חלבון בארוחה הבאה (25–40 ג׳), מים ושינה טובה – שם השריר נבנה. מחר מנוחה לאותם שרירים או הליכה.',hiit:'מים, חלבון ופחמימה מלאה בארוחה הבאה. מחר אימון קל או מנוחה.',stretch:'מצוין לפני השינה. אפשר לחזור על זה כל יום.'}[K.k]}</p></div>
+ <div class="fi-s"><b>💡 מה עכשיו</b><p>${{cardio:'מים, ובארוחה הבאה חלבון וירקות. הליכה קלה מחר עוזרת להתאוששות.',strength:'חלבון בארוחה הבאה (25–40 ג׳), מים ושינה טובה – שם השריר נבנה. מחר מנוחה לאותם שרירים או הליכה.',hiit:'מים, חלבון ופחמימה מלאה בארוחה הבאה. מחר אימון קל או מנוחה.',stretch:'מצוין לפני השינה. אפשר לחזור על זה כל יום.',chore:'מים, מתיחה קלה לגב ולכתפיים, ואם זו הייתה עבודת כוח – חלבון בארוחה הבאה.'}[K.k]}</p></div>
  <button class="btn full" data-x="1" style="margin-top:12px">סגור</button></div>`;el.classList.add('open');sfx('tap')}
 function mealsBlock(day){const tot=MEALS.reduce((a,[m])=>a+sum(day.meals[m]).k,0);
  return `<div class="card meal mlist"><h2>הארוחות של היום<span class="sp"></span><span class="kc">${r0(tot)} קק״ל</span></h2><div class="shrow"><button class="pdfb" data-a="share" aria-label="שיתוף מה שאכלתי">📤 שיתוף</button><button class="pdfb" data-a="pdf" aria-label="ייצוא התפריט של היום כ-PDF">📄 PDF</button></div>${MEALS.map(([m,n])=>mealRow(day,m,n)).join('')}</div>`}
@@ -12041,7 +12046,7 @@ function beatSynth(){const c=ac();if(!c||SND.beat)return;const out=c.createGain(
 function beatStop(){myMusPill(false);if(SND.beat&&SND.beat.my){SND.beat=null;if(SND.mres&&S.set.music){SND.mres=0;musicStart()}return}if(WM.on){WM.on=false;try{WM.el.pause()}catch(e){}}const m=SND.beat;if(!m)return;SND.beat=null;if(m.real){if(SND.mres&&S.set.music){SND.mres=0;musicStart()}return}clearInterval(m.t);try{m.out.gain.linearRampToValueAtTime(0,SND.ctx.currentTime+.4)}catch(e){}setTimeout(()=>{try{m.out.disconnect()}catch(e){}},800);if(SND.mres&&S.set.music){SND.mres=0;musicStart()}}
 
 /* ===== אימון חופשי: מאגר פעילויות, קלוריות בלייב ו-EPOC ===== */
-const FCATS=[['run','ריצה והליכה'],['bike','אופניים'],['str','כוח'],['mach','מכשירי קרדיו'],['water','מים'],['studio','סטודיו'],['sport','ספורט'],['rec','פנאי וגמישות']];
+const FCATS=[['run','ריצה והליכה'],['bike','אופניים'],['str','כוח'],['mach','מכשירי קרדיו'],['water','מים'],['studio','סטודיו'],['sport','ספורט'],['rec','פנאי וגמישות'],['home','עבודות בית'],['yard','גינה וחצר'],['job','עבודה פיזית']];
 // [id,name,cat,type,baseMET,interval?,desc]  type: run|walk|bike|fixed
 const FACT=[['run','ריצה','run','run',0,0,'שורפת הכי הרבה קלוריות לדקה ומחזקת לב וריאות.'],['tread','ריצה על הליכון','run','run',0,0,'כמו ריצה בחוץ, עם שליטה בקצב ובשיפוע.'],['walk','הליכה','run','walk',0,0,'בטוחה לברכיים ומשפרת רגישות לאינסולין.'],['incl','הליכה בעלייה / הליכון בשיפוע','run','walk',0,0,'שיפוע מכפיל את השריפה בלי להעמיס על הברכיים.'],['nordic','הליכה נורדית','run','fixed',4.8,0,'מקלות מפעילים גם את פלג הגוף העליון.'],['hike','טיול שטח','run','fixed',6,0,'אירובי בטבע, עם עליות וירידות.'],['stairs','עליית מדרגות','run','fixed',6,0,'מחזק רגליים וישבן ומעלה דופק מהר.'],
 ['bike','רכיבה בחוץ','bike','bike',0,0,'אירובי חזק בלי עומס על המפרקים.'],['mtb','אופני הרים','bike','fixed',8.5,0,'עבודה קשה בעליות, מחזק רגליים.'],['sbike','אופני כושר','bike','fixed',6.8,0,'מצוין למשקל גבוה, בלי עומס על הברכיים.'],['spin','ספינינג','bike','fixed',8.5,1,'שיעור אינטרוולים עצים על אופניים.'],
@@ -12050,7 +12055,40 @@ const FACT=[['run','ריצה','run','run',0,0,'שורפת הכי הרבה קלו
 ['swimfree','שחייה חתירה','water','fixed',7.5,0,'כל הגוף, אפס עומס על המפרקים.'],['swimbr','שחייה חזה','water','fixed',5.3,0,'שחייה נינוחה ויעילה.'],['swimback','שחייה גב','water','fixed',4.8,0,'מעולה ליציבה ולכתפיים.'],['aqua','אקווה אירובי','water','fixed',5.5,0,'אירובי במים, עדין לגוף.'],
 ['zumba','זומבה','studio','fixed',6.5,0,'ריקוד כיפי שמעלה דופק.'],['dance','ריקוד','studio','fixed',5,0,'קואורדינציה, מצב רוח ושריפה.'],['step','אירובי סטפ','studio','fixed',7,0,'אירובי קלאסי על מדרגה.'],['pyoga','פאוור יוגה','studio','fixed',4,0,'יוגה דינמית שמחזקת.'],['yoga','יוגה','studio','fixed',2.5,0,'גמישות, נשימה והפחתת סטרס.'],['pilates','פילאטיס','studio','fixed',3,0,'ליבה חזקה ויציבה טובה.'],
 ['soccer','כדורגל','sport','fixed',7,1,'ספרינטים ומשחק: שריפה גבוהה.'],['basket','כדורסל','sport','fixed',6.5,1,'קפיצות וריצות קצרות.'],['tennis','טניס','sport','fixed',7.3,1,'תנועה מהירה לכל הכיוונים.'],['padel','פאדל','sport','fixed',6,1,'כיפי, חברתי ושורף.'],['volley','כדורעף','sport','fixed',4,0,'קפיצות ותגובה מהירה.'],['boxbag','אגרוף בשק','sport','fixed',5.5,1,'שחרור לחץ וחיזוק הכתפיים.'],['kick','קיקבוקס / ספארינג','sport','fixed',7.8,1,'עצים מאוד, כל הגוף.'],['martial','אומנויות לחימה','sport','fixed',7.5,1,'כוח, גמישות וסיבולת.'],['climb','טיפוס קירות','sport','fixed',8,1,'כוח אחיזה וגב חזק.'],['skate','רולרבליידס / סקייט','sport','fixed',7,0,'אירובי כיפי לרגליים.'],['sup','סאפ','sport','fixed',6,0,'ליבה ושיווי משקל על המים.'],
-['stretch','מתיחות','rec','fixed',2.3,0,'שיקום וגמישות.'],['houseclean','ניקיון בית אינטנסיבי','rec','fixed',3.5,0,'גם זה נחשב תנועה!'],['garden','גינון','rec','fixed',3.8,0,'עבודה פיזית רגועה.'],['play','משחק פעיל עם ילדים','rec','fixed',4.5,0,'כיף ושורף.']];
+['stretch','מתיחות','rec','fixed',2.3,0,'שיקום וגמישות.'],['houseclean','ניקיון בית אינטנסיבי','rec','fixed',3.5,0,'גם זה נחשב תנועה!'],['garden','גינון כללי','yard','fixed',3.8,0,'עבודה פיזית רגועה.'],['play','משחק פעיל עם ילדים','rec','fixed',4.5,0,'כיף ושורף.'],
+['dishes','שטיפת כלים','home','fixed',1.8,0,'עמידה ותנועת ידיים – קל, אבל מצטבר.'],
+['cook','בישול והכנת אוכל','home','fixed',2.5,0,'עמידה, הליכה במטבח וחיתוך.'],
+['vacuum','שאיבת אבק','home','fixed',3.3,0,'דחיפה ומשיכה – ידיים, גב ורגליים.'],
+['mop','שטיפת רצפה (ספונג׳ה)','home','fixed',3.5,0,'כפיפות ודחיפה – כמו הליכה מהירה.'],
+['bathclean','ניקוי אמבטיה ושירותים','home','fixed',3.5,0,'קרצוף בכפיפה – ידיים וליבה.'],
+['windows','ניקוי חלונות','home','fixed',3.2,0,'ידיים מורמות – כתפיים עובדות.'],
+['laundry','כביסה: תלייה וקיפול','home','fixed',2.0,0,'עמידה, הרמה ותנועה קלה.'],
+['ironing','גיהוץ','home','fixed',1.8,0,'עמידה ממושכת – עדיף על ישיבה.'],
+['beds','החלפת מצעים וסידור מיטות','home','fixed',3.3,0,'הרמות ומתיחות – מפתיע כמה זה שורף.'],
+['tidy','סידור הבית וארונות','home','fixed',2.5,0,'הרבה עמידה, כפיפות והליכה.'],
+['shop','קניות בסופר (עם עגלה)','home','fixed',2.3,0,'הליכה איטית עם עצירות.'],
+['carry','סחיבת קניות ומשאות','home','fixed',4.5,0,'משקל בידיים – רגליים, גב ואחיזה.'],
+['furniture','הזזת רהיטים / הובלה','home','fixed',5.8,0,'מאמץ כוח של כל הגוף – להרים עם הרגליים!'],
+['baby','טיפול בתינוק (נשיאה, אמבטיה)','home','fixed',3.0,0,'נשיאה והרמות לאורך היום.'],
+['mow','כיסוח דשא (מכסחה בדחיפה)','yard','fixed',5.5,0,'כמו הליכה מהירה בעלייה.'],
+['weed','עישוב עשבים','yard','fixed',3.5,0,'כפיפות וכריעות – רגליים וגב.'],
+['rake','גריפת עלים','yard','fixed',4.0,0,'ידיים, כתפיים וליבה.'],
+['dig','חפירה ועבודה עם טורייה','yard','fixed',5.0,0,'עבודת כוח אמיתית – ידיים, גב ורגליים.'],
+['prune','גיזום שיחים ועצים','yard','fixed',4.0,0,'ידיים מורמות ואחיזה.'],
+['plant','שתילה ועבודה באדמה','yard','fixed',4.0,0,'כריעות, הרמת שקי אדמה ועציצים.'],
+['hose','השקיה בצינור','yard','fixed',2.0,0,'עמידה והליכה קלה.'],
+['sweep','טאטוא חצר','yard','fixed',4.0,0,'תנועה רציפה של ידיים וגב.'],
+['carwash','שטיפת רכב ידנית','yard','fixed',3.5,0,'כפיפות, מתיחות וקרצוף.'],
+['paint','צביעת קירות','yard','fixed',3.5,0,'ידיים מורמות זמן רב – כתפיים.'],
+['diy','שיפוצים ונגרות','yard','fixed',3.6,0,'כלי עבודה, הרמות ועמידה.'],
+['dough','פתיחת בצקים ולישה (פיצרייה / מאפייה)','job','fixed',3.3,0,'ידיים, כתפיים וליבה – והרבה עמידה.'],
+['kitchenjob','עבודה במטבח מסעדה','job','fixed',3.0,0,'עמידה, הליכה מהירה והרמות.'],
+['waiter','מלצרות','job','fixed',3.5,0,'הרבה הליכה ונשיאת מגשים.'],
+['standjob','עבודה בעמידה (קופה / דוכן)','job','fixed',2.0,0,'עמידה שורפת יותר מישיבה.'],
+['stock','סידור סחורה ומדפים','job','fixed',3.5,0,'הרמות, כפיפות והליכה.'],
+['boxes','הרמה וסחיבת ארגזים / מחסן','job','fixed',5.0,0,'עבודת כוח – להרים עם הרגליים, גב ישר.'],
+['construct','עבודות בנייה','job','fixed',4.0,0,'עבודה פיזית של כל הגוף.'],
+['delivery','שליחויות ברגל ומדרגות','job','fixed',5.0,0,'הליכה ועליית מדרגות עם משא.']];
 const FLVL=[[.8,'קלה','אפשר לשיר'],[1,'בינונית','אפשר לדבר, לא לשיר'],[1.25,'גבוהה','רק כמה מילים'],[1.45,'מקסימלית','אי אפשר לדבר']];
 function bikeMET(k){return k<16?4:k<19?6.8:k<22?8:k<25?10:k<30?12:15.8}
 function freeMET(c){const a=FACT.find(x=>x[0]===c.id);if(!a)return 4;const v=c.sp*1000/60,g=(c.inc||0)/100;
@@ -12286,7 +12324,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=103;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=104;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -12683,7 +12721,7 @@ function initSplash(){const sp=$('#splash');if(!sp)return;const av=$('#spAvo');i
 initSplash();
 setTimeout(()=>{try{const d=today();if(S.fixC!==d&&d==='2026-11-26'){S.fixC=d;const L=S.fit.log.filter(z=>z.d===d&&z.t==='c'&&!z.as);if(L.length){const day=getDayLocal(d);if(!day.autoC){const st=Math.round(L.reduce((a,z)=>a+(z.min||15),0)*95);recompSteps(day);day.stepsExtra=(day.stepsExtra||0)+st;day.autoC=1;recompSteps(day);saveDay(d);render();setTimeout(()=>showUndoMsg('הוספתי '+st.toLocaleString('he-IL')+' צעדים מהאימון האירובי של הבוקר 👟'),1500)}}saveState()}}catch(e){}},2500);
 {const f=$('#chatFab .cfa');if(f)f.innerHTML=avoki('happy')}
-window.__kl=()=>({chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
+window.__kl=()=>({FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
 function seenNow(){try{if(!$('#splash'))localStorage.setItem('kl_seen',Date.now())}catch(e){}}
 setInterval(()=>{if(!document.hidden)seenNow()},60000);
 document.addEventListener('pointerdown',()=>{const t=+(localStorage.getItem('kl_seen')||0);if(Date.now()-t>30000)seenNow()},true);
