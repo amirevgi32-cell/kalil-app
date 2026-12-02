@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-02",
  "rotateDays": 3,
- "workoutPerRotation": 16,
+ "workoutPerRotation": 20,
  "bg": [
   {
    "f": "2-am-debug-loop",
@@ -242,6 +242,102 @@
   {
    "f": "penciled-sunbeams",
    "t": "Penciled Sunbeams"
+  },
+  {
+   "f": "moon-through-bamboo",
+   "t": "Moon Through Bamboo"
+  },
+  {
+   "f": "paper-lantern-rain",
+   "t": "Paper Lantern Rain"
+  },
+  {
+   "f": "misty-steam-quiet-dreams",
+   "t": "Misty Steam Quiet Dreams"
+  },
+  {
+   "f": "lanterns-in-slow-motion",
+   "t": "Lanterns in Slow Motion"
+  },
+  {
+   "f": "bamboo-shadow-waltz",
+   "t": "Bamboo Shadow Waltz"
+  },
+  {
+   "f": "bells-before-sunrise",
+   "t": "Bells Before Sunrise"
+  },
+  {
+   "f": "temple-at-dawn",
+   "t": "Temple at Dawn"
+  },
+  {
+   "f": "teacup-morning-fog",
+   "t": "Teacup Morning Fog"
+  },
+  {
+   "f": "quiet-credits",
+   "t": "Quiet Credits"
+  },
+  {
+   "f": "savanna-slow-glow",
+   "t": "Savanna Slow Glow"
+  },
+  {
+   "f": "midnight-steam-and-mango-skin",
+   "t": "Midnight Steam and Mango Skin"
+  },
+  {
+   "f": "dusk-on-red-earth",
+   "t": "Dusk on Red Earth"
+  },
+  {
+   "f": "saxophone-in-the-rain",
+   "t": "Saxophone in the Rain"
+  },
+  {
+   "f": "stacks-of-quiet-books",
+   "t": "Stacks of Quiet Books"
+  },
+  {
+   "f": "velvet-cigarette-haze",
+   "t": "Velvet Cigarette Haze"
+  },
+  {
+   "f": "rain-on-the-boulevard",
+   "t": "Rain on the Boulevard"
+  },
+  {
+   "f": "warm-constellations",
+   "t": "Warm Constellations"
+  },
+  {
+   "f": "misty-mountain-sunrise",
+   "t": "Misty Mountain Sunrise"
+  },
+  {
+   "f": "underwater-dreamscape",
+   "t": "Underwater Dreamscape"
+  },
+  {
+   "f": "polar-afterglow",
+   "t": "Polar Afterglow"
+  },
+  {
+   "f": "winter-turntable",
+   "t": "Winter Turntable"
+  },
+  {
+   "f": "petals-after-rain",
+   "t": "Petals After Rain"
+  },
+  {
+   "f": "picnic-polaroids",
+   "t": "Picnic Polaroids"
+  },
+  {
+   "f": "fireplace-loop",
+   "t": "Fireplace Loop"
   }
  ],
  "workout": [
@@ -444,6 +540,102 @@
   {
    "f": "x-th-unknown",
    "t": "Tanner Helland – Unknown"
+  },
+  {
+   "f": "x-vhs-heartbeat",
+   "t": "VHS Heartbeat"
+  },
+  {
+   "f": "x-cassette-pastel-nights",
+   "t": "Cassette Pastel Nights"
+  },
+  {
+   "f": "x-high-rise-haze",
+   "t": "High Rise Haze"
+  },
+  {
+   "f": "x-cafe-da-tarde",
+   "t": "Cafe Da Tarde"
+  },
+  {
+   "f": "x-rain-on-your-hoodie",
+   "t": "Rain on Your Hoodie"
+  },
+  {
+   "f": "x-storm-over-side-streets",
+   "t": "Storm Over Side Streets"
+  },
+  {
+   "f": "x-rooftop-static-dreams",
+   "t": "Rooftop Static Dreams"
+  },
+  {
+   "f": "x-thunder-in-the-dust",
+   "t": "Thunder in the Dust"
+  },
+  {
+   "f": "x-pixel-quest-save-point",
+   "t": "Pixel Quest Save Point"
+  },
+  {
+   "f": "x-sidewalk-puddles",
+   "t": "Sidewalk Puddles"
+  },
+  {
+   "f": "x-th-dark-knight",
+   "t": "Dark Knight – Tanner Helland"
+  },
+  {
+   "f": "x-th-crossroads",
+   "t": "Crossroads – Tanner Helland"
+  },
+  {
+   "f": "x-th-retribution",
+   "t": "Retribution – Tanner Helland"
+  },
+  {
+   "f": "x-th-familiar-roads",
+   "t": "Familiar Roads – Tanner Helland"
+  },
+  {
+   "f": "x-th-from-here",
+   "t": "From Here – Tanner Helland"
+  },
+  {
+   "f": "x-th-clowns",
+   "t": "Clowns – Tanner Helland"
+  },
+  {
+   "f": "x-th-assault-on-mist-castle",
+   "t": "Assault on Mist Castle – Tanner Helland"
+  },
+  {
+   "f": "x-th-king-of-the-desert",
+   "t": "King of the Desert – Tanner Helland"
+  },
+  {
+   "f": "x-1b02d1",
+   "t": "Abstraction"
+  },
+  {
+   "f": "x-455c33",
+   "t": "Abstraction"
+  },
+  {
+   "f": "x-53d916",
+   "t": "Abstraction"
+  },
+  {
+   "f": "x-391665",
+   "t": "Abstraction"
+  },
+  {
+   "f": "x-588840",
+   "t": "Abstraction"
+  },
+  {
+   "f": "x-8c2b64",
+   "t": "Abstraction"
   }
  ]
 }
