@@ -1,7 +1,7 @@
 {
- "html": 110,
+ "html": 111,
  "apk": 17,
  "name": "1.9.7",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/5e0c71a56bc82cde04d2a5e0164a1ac3330a875d/eliran/index.html",
- "notes": "🌙 עריכת צום: בלחיצה על 'סיים צום' בוחרים מתי באמת נשבר הצום (עכשיו / לפני 15–120 דק׳ / שעה אחרת). במסך הצום נוספה רשימת 'הצומות שלי' – לחיצה על צום מאפשרת לערוך התחלה, סיום ויעד, או למחוק."
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/f579597b949034e3bd1e9174e4f5689e981c3a4a/eliran/index.html",
+ "notes": "✏️ עריכה בצלחת: לפני שמוסיפים ארוחה ליומן (גם אחרי 'אמור מה אכלת') – לוחצים על מאכל בצלחת ומשנים כמות, יחידת מידה או מוחקים."
 }
