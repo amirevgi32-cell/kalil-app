@@ -1,7 +1,7 @@
 {
- "html": 106,
+ "html": 107,
  "apk": 17,
  "name": "1.9.7",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/42acecaed649e86477b5882d20d3d221682f2ea5/dorin/index.html",
- "notes": "🎤 רישום אוכל בדיבור – לחץ 'אמור מה אכלת', ספר מה אכלת, וקליל מוסיף את המאכלים לארוחה הנכונה (עם אישור לפני שמירה). חינם, בלי מפתח."
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/68f8539af0f3779e8a73f1983b4cc2f367591ce2/dorin/index.html",
+ "notes": "🎤 אמור מה אכלת: אפשר להגיד גם שעה ('בשעה 13:30', 'בשמונה וחצי', 'לפני שעה') וכמויות בגרם ('30 גרם זיתים, 40 גרם גבינה לבנה'). המסך מסביר מה אפשר להגיד."
 }
