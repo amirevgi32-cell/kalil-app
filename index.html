@@ -11670,7 +11670,7 @@ function openFastReview(ent,why){const h=ent.h,g=ent.g,ok=h>=g,pn=(FPLANS.find(x
   :h>=12?`צמת ${r1(h)} שעות, ועדיין הגעת לשלב שבו הגוף מגביר שריפת שומן. לא הגעת ליעד של ${g} שעות הפעם, וזה בסדר גמור. מחר ננסה שוב. טיפ: ארוחה אחרונה עשירה בחלבון ובסיבים מקלה על השעות האחרונות.`
   :`צמת ${r1(h)} שעות. גם זה מועיל: נתת לגוף הפסקה מעיכול והאינסולין ירד. אם היה קשה, אפשר להתחיל מתוכנית קלה יותר, כמו 12:12 או 14:10, ולהתקדם בהדרגה.`;
  openSheet(`${shTop(ok?'הצום הושלם!':'הצום הסתיים')}<div style="text-align:center"><div style="width:110px;margin:0 auto">${avoki(ok?'wow':'happy')}</div>
-<h2 style="font:26px var(--disp);margin:4px 0">${ok?'🎉 השלמת צום '+pn+'!':'צמת '+r1(h)+' שעות'}</h2><div class="small muted">${why==='food'?'הצום הסתיים כשרשמת אוכל':'סיימת את הצום'} · ${r1(h)} מתוך ${g} שעות</div></div>
+<h2 style="font:26px var(--disp);margin:4px 0">${ok?'🎉 השלמת צום '+pn+'!':'צמת '+r1(h)+' שעות'}</h2><div class="small muted">${why==='food'?'הצום נשבר בשעת הארוחה '+hhmm(ent.e):'סיימת את הצום ב־'+hhmm(ent.e)} · התחלת ב־${hhmm(ent.s)} · ${r1(h)} מתוך ${g} שעות</div></div>
 <div class="bar" style="height:10px;margin:12px 0"><i style="width:${Math.min(100,h/g*100)}%;background:${ok?'var(--lime)':'var(--gold)'}"></i></div>
 ${ok?`<div class="card" style="margin:8px 0;background:var(--lime2);border:0;text-align:center"><b>+10 נקודות בציון היומי</b> · +25 נקודות ניסיון</div>`:''}
 <div class="card aiop"><h2 style="margin-bottom:6px">${avoki('happy')}<span>חוות הדעת של אבוקי</span></h2><p style="margin:0">${op}</p></div>
@@ -11686,10 +11686,15 @@ ${wk.length?`<div class="card" style="margin-top:12px;border-color:rgba(255,138,
 <div class="card" style="margin-top:12px"><b>🍽️ שבירת צום חכמה</b><div class="small" style="margin-top:4px">כוס-שתיים מים, ואז ארוחה עם חלבון וירקות, ופחמימה מלאה במידה. לאכול לאט: תחושת השובע מגיעה אחרי כ-20 דקות.</div></div>
 <div class="btns" style="margin-top:12px"><button class="btn full" data-a="close">מעולה, תודה!</button></div>
 ${why==='food'?`<button class="btn ghost full" data-a="fastUndo" style="margin-top:8px">זה לא שבר את הצום (קפה/מים) · המשך לצום</button>`:''}`)}
+function fmtFastH(h){const H=Math.floor(h),M=Math.round((h-H)*60);return H+' שעות'+(M?' ו־'+M+' דק׳':'')}
 function fastAskEnd(hh,due){const F=S.fast,h=hh||fastElapsed(),pn=(FPLANS.find(x=>x[0]===F.plan)||[0,F.plan+' שעות'])[1];
  openSheet(`${shTop(due?'הגיע זמן הארוחה המתוכננת':'רשמת אוכל בזמן צום')}<div style="text-align:center"><div style="width:96px;margin:0 auto">${avoki('happy')}</div><p style="font-size:17px">אתה בצום ${pn} כבר <b>${r1(h)} שעות</b>.<br>${h>=F.plan?'🎉 השלמת את היעד!':`עוד ${r1(F.plan-h)} שעות להשלמת היעד.`}</p><p class="small muted">${due?'אכלת? אם כן, הצום מסתיים עכשיו.':'האוכל נרשם. לסיים עכשיו את הצום?'}</p></div>
 <div class="btns"><button class="btn full" data-a="fastFoodEnd">כן, סיים את הצום</button></div><div class="btns"><button class="btn ghost full" data-a="close">לא, זה לא שבר את הצום (קפה/מים)</button></div>`)}
-function fastOnFood(entries,due){try{const F=S.fast;if(!F.start)return;const real=entries.filter(e=>!e.plan&&(e.at||Date.now())>F.start);const k=real.reduce((a,e)=>a+(e.k||0),0);if(k<15)return;const at=Math.min(...real.map(e=>e.at||Date.now()),Date.now());const h=(at-F.start)/36e5;if(h<.5)return;
+function fastOnFood(entries,due){try{const F=S.fast;
+ if(!F.start&&!due){const L=F.hist&&F.hist[0],real=entries.filter(e=>!e.plan&&e.at&&(e.k||0)>=5);const k=real.reduce((a,e)=>a+(e.k||0),0);if(L&&k>=15){const at=Math.min(...real.map(e=>e.at));if(at>L.s+18e5&&at<L.e-6e4){L.e=at;L.h=r1((at-L.s)/36e5);saveState();setTimeout(()=>toast(`🌙 שעת שבירת הצום עודכנה ל־${hhmm(at)} · ${fmtFastH(L.h)}`),500)}}return}
+ if(F.start&&!due){const real=entries.filter(e=>!e.plan&&(e.at||Date.now())>F.start);const k=real.reduce((a,e)=>a+(e.k||0),0);if(k<15)return;const at=Math.min(...real.map(e=>e.at||Date.now()),Date.now());if((at-F.start)/36e5<.5)return;
+  setTimeout(()=>{if(!S.fast.start)return;fastFinish('food',at);setTimeout(()=>toast(`🌙 הצום נסגר בשעת הארוחה ${hhmm(at)} · ${fmtFastH((at-F.hist[0].s)/36e5)}`),900)},450);return}
+ if(!F.start)return;const real=entries.filter(e=>!e.plan&&(e.at||Date.now())>F.start);const k=real.reduce((a,e)=>a+(e.k||0),0);if(k<15)return;const at=Math.min(...real.map(e=>e.at||Date.now()),Date.now());const h=(at-F.start)/36e5;if(h<.5)return;
  setTimeout(()=>{if(!S.fast.start)return;FX_.endAt=at;fastAskEnd(h,due)},due?0:450)}catch(e){}}
 function greet(){const h=new Date().getHours();return h<11?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'}
 function mealCard(day,m,n){const it=day.meals[m],r=scoreItems(it,m),t=sum(it);
@@ -12431,7 +12436,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=108;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=109;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -12828,7 +12833,7 @@ function initSplash(){const sp=$('#splash');if(!sp)return;const av=$('#spAvo');i
 initSplash();
 setTimeout(()=>{try{const d=today();if(S.fixC!==d&&d==='2026-11-26'){S.fixC=d;const L=S.fit.log.filter(z=>z.d===d&&z.t==='c'&&!z.as);if(L.length){const day=getDayLocal(d);if(!day.autoC){const st=Math.round(L.reduce((a,z)=>a+(z.min||15),0)*95);recompSteps(day);day.stepsExtra=(day.stepsExtra||0)+st;day.autoC=1;recompSteps(day);saveDay(d);render();setTimeout(()=>showUndoMsg('הוספתי '+st.toLocaleString('he-IL')+' צעדים מהאימון האירובי של הבוקר 👟'),1500)}}saveState()}}catch(e){}},2500);
 {const f=$('#chatFab .cfa');if(f)f.innerHTML=avoki('happy')}
-window.__kl=()=>({vTime,vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
+window.__kl=()=>({addEntries,vTime,vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
 function seenNow(){try{if(!$('#splash'))localStorage.setItem('kl_seen',Date.now())}catch(e){}}
 setInterval(()=>{if(!document.hidden)seenNow()},60000);
 document.addEventListener('pointerdown',()=>{const t=+(localStorage.getItem('kl_seen')||0);if(Date.now()-t>30000)seenNow()},true);
