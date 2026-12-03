@@ -13,7 +13,7 @@
 <title>קליל – ירידה במשקל</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
-<style>.vbig{display:block;width:100%;margin:6px 0 10px;padding:12px;border-radius:14px;border:1.5px dashed var(--pink,#e05a8a);background:rgba(224,90,138,.06);color:inherit;font:inherit;font-weight:700;font-size:15px}.vmic{flex:none;width:48px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px}.vnote{margin:8px 0;padding:10px 12px;border-radius:12px;background:#f3f8ef;font-size:13px;line-height:1.5}
+<style>.vhelp{background:#f6f9f3;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}.vhelp p{margin:3px 0}.vbig{display:block;width:100%;margin:6px 0 10px;padding:12px;border-radius:14px;border:1.5px dashed var(--pink,#e05a8a);background:rgba(224,90,138,.06);color:inherit;font:inherit;font-weight:700;font-size:15px}.vmic{flex:none;width:48px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px}.vnote{margin:8px 0;padding:10px 12px;border-radius:12px;background:#f3f8ef;font-size:13px;line-height:1.5}
 /* VOICE: arcade coach — loud, glowing, rewarding every tap
    IDEA: a neon arcade cabinet: every log is a coin, every meal gets a score sticker
    PICTURE: the glowing calorie ring with Avoki inside; a water bottle that sloshes
@@ -10119,7 +10119,7 @@ const VNUM={'אחת':1,'אחד':1,'שתיים':2,'שתים':2,'שתי':2,'שני
 const VUNIT_=0;const VUNIT=[[/^(כפות|כף)$/,'tbsp','כף'],[/^(כפיות|כפית)$/,'tsp','כפית'],[/^(כוסות|כוס)$/,'cup','כוס'],[/^(פרוסות|פרוסה|פרוסת)$/,'pc','פרוסה'],[/^(יחידות|יחידה)$/,'pc','יחידה'],[/^(גרם|ג|גר)$/,'g','גרם'],[/^(חופן|חופנים)$/,'hand','חופן'],[/^(אגרוף)$/,'fist','אגרוף'],[/^(קערה|קערת|צלחת|מנה|מנת|מנות)$/,'srv','מנה'],[/^(בקבוק|בקבוקון)$/,'cup','כוס'],[/^(פחית)$/,'pc','פחית']];
 const VMEAL=[[/(ארוחת )?בוקר|בבוקר/,'b'],[/צהריים|צהרים|בצהריים|ארוחת צהריים/,'l'],[/(ארוחת )?ערב|בערב|בלילה|לילה/,'d'],[/נשנוש|נשנשתי|ביניים|חטיף/,'s']];
 let FW_=null;function vFW(){if(FW_)return FW_;FW_=new Set();for(const f of allFoods()){const w=fq_(f).split(' ')[0];if(w.length>1)FW_.add(w)};return FW_}
-function vClean(t){return String(t||'').replace(/[?!.;:"׳״()]/g,' ').replace(/(\d)\s*,\s*(\d)/g,'$1.$2').replace(/\s+/g,' ').trim()}
+function vClean(t){return String(t||'').replace(/(^| )ו[-־]\s?/g,'$1ו').replace(/ [-–] /g,' , ').replace(/[?!.;:"׳״()]/g,' ').replace(/(\d)\s*,\s*(\d)/g,'$1.$2').replace(/\s+/g,' ').trim()}
 function vMeal(t){for(const [r,m] of VMEAL)if(r.test(t))return m;return ''}
 function vSplit(t){t=t.replace(/^(היום |הבוקר |עכשיו )?(אכלתי|שתיתי|נשנשתי|לקחתי|הכנתי לעצמי|היה לי)\s*/,'').replace(/(ב)?(ארוחת )?(בוקר|צהריים|צהרים|ערב)( אכלתי| שתיתי)?/g,' , ').replace(/(^| )(בבוקר|בלילה|לנשנוש|כנשנוש)(?= |$)/g,' , ').replace(/ (וגם|ועוד|פלוס|אחר כך|ואחר כך|גם) /g,' , ').replace(/(^| )ו?(אכלתי|שתיתי|נשנשתי|לקחתי)( |$)/g,' , ');
  const W=vFW(),out=[];for(const part of t.split(',')){const tk=part.trim().split(' ').filter(Boolean);let cur=[];
@@ -10138,18 +10138,39 @@ function vFind(name){const L=allFoods(),fav=new Set([...(S.favs||[]),...(S.recen
  for(const v of vars){const f=tryQ(v);if(f)return f}
  const ws=name.split(' ');for(let n=ws.length-1;n>=1;n--){const f=tryQ(ws.slice(0,n).join(' '))||tryQ(pl(ws[0])+(n>1?' '+ws.slice(1,n).join(' '):''));if(f)return f}return null}
 function vUnitFor(f,U){const us=units(f);if(!U)return defUnit(f);const [_,k,n]=U;if(k==='g')return us.find(x=>x.k==='g');return us.find(x=>x.k===k)||us.find(x=>x.n.includes(n))||(k==='srv'&&us.find(x=>/מנה|צלחת|קערה/.test(x.n)))||(k==='pc'&&us.find(x=>x.k==='pc'||/יחידה|פרוסה/.test(x.n)))||defUnit(f)}
-function voiceParse(text){const t=vClean(text);const meal=vMeal(t)||guessMeal(),items=[],miss=[];
+const VHR={'אחת עשרה':11,'אחת-עשרה':11,'שתים עשרה':12,'שתיים עשרה':12,'אחת':1,'שתיים':2,'שתים':2,'שלוש':3,'ארבע':4,'חמש':5,'שש':6,'שבע':7,'שמונה':8,'תשע':9,'עשר':10};
+function vTime(t){const now=new Date();let H=null,M=0,rest=t,q='';const qm=t.match(/(בבוקר|בצהריים|בצהרים|אחר הצהריים|אחרי הצהריים|בערב|בלילה)/);q=qm?qm[1]:'';
+ let m=t.match(/לפני (חצי שעה|שעה וחצי|שעה|שעתיים|רבע שעה|(\d+|שלוש|ארבע|חמש) (שעות|דקות))/);
+ if(m){let min=m[1]==='חצי שעה'?30:m[1]==='שעה וחצי'?90:m[1]==='שעה'?60:m[1]==='שעתיים'?120:m[1]==='רבע שעה'?15:(+m[2]||VHR[m[2]]||0)*(m[3]==='שעות'?60:1);const d=new Date(now-min*60000);H=d.getHours();M=d.getMinutes();rest=t.replace(m[0],' ');return {hm:p2(H)+':'+p2(M),rest,abs:1}}
+ const HW='(אחת עשרה|שתים עשרה|שתיים עשרה|אחת|שתיים|שתים|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עשר)';
+ if(m=t.match(/(?:בשעה|ב-|ב)\s?(\d{1,2})[:.](\d{2})/)){H=+m[1];M=+m[2]}
+ else if(m=t.match(/(?:בשעה|ב-|ב)\s?(\d{1,2})(?=( וחצי| ורבע| פחות רבע| בבוקר| בצהריים| בצהרים| בערב| בלילה| אחר| אחרי|,| אכלתי| שתיתי|$))( וחצי| ורבע| פחות רבע)?/)){H=+m[1];M=m[3]===' וחצי'?30:m[3]===' ורבע'?15:0;if(m[3]===' פחות רבע'){H-=1;M=45}}
+ else if(m=t.match(new RegExp('ברבע ל'+HW))){H=VHR[m[1]]-1;M=45}
+ else if(m=t.match(new RegExp('(?:בשעה |ב)'+HW+'( וחצי| ורבע| פחות רבע)?(?= |,|$)'))){H=VHR[m[1]];M=m[2]===' וחצי'?30:m[2]===' ורבע'?15:0;if(m[2]===' פחות רבע'){H-=1;M=45}}
+ if(H==null||H>23||M>59)return {hm:'',rest:t};rest=t.replace(m[0],' ');
+ if(H<12){if(/צהר|ערב|לילה/.test(q)&&!(q==='בלילה'&&H<=4)&&!(/צהר/.test(q)&&H>=10))H+=12;else if(!q){const nh=now.getHours()+now.getMinutes()/60,c=[H,H+12].filter(x=>x<=nh+.25);if(H<=6&&!c.includes(H+12)&&H+12<=23&&nh<H)H+=0;else if(c.length)H=Math.max(...c)}}
+ return {hm:p2(H)+':'+p2(M),rest}}
+function p2(n){return String(n).padStart(2,'0')}
+function vMealByHm(hm){const h=+hm.split(':')[0];return h>=5&&h<11?'b':h>=11&&h<17?'l':h>=17&&h<22?'d':'s'}
+function voiceParse(text){let t=String(text||'').replace(/[?!;"׳״()]/g,' ').replace(/(\d)\s*:\s*(\d)/g,'$1:$2').replace(/\s+/g,' ').trim();const T=vTime(t);t=vClean(T.rest);const meal=vMeal(vClean(text))||(T.hm?vMealByHm(T.hm):'')||guessMeal(),items=[],miss=[];
  for(let part of vSplit(t)){let Q=vQty(part);let parts=[Q];const wi=Q.name.split(' עם ');if(wi.length>1&&!allFoods().some(f=>fq_(f)===fold_(norm(Q.name)))){parts=[{...Q,name:wi[0]},...wi.slice(1).map(vQty)]}
   for(const P of parts){if(!P.name)continue;let f=vFind(P.name);if(!f&&P.name.includes(' עם ')){for(const x of P.name.split(' עם ')){const g=vFind(x);if(g)items.push(portion(g,1,defUnit(g)));else miss.push(x)}continue}
    if(!f){miss.push(P.name);continue}let u=vUnitFor(f,P.u);if(!P.u&&P.q!=null&&u.k==='g'){const pu=units(f).find(x=>x.k!=='g');if(pu)u=pu}let q=P.q!=null?P.q:1;if(P.q==null&&!P.u&&u.k==='g'&&(f.cat==='fat'||/ממרח|טחינה|רוטב|ממרח|חמאה|ריבה|דבש|מיונז|קטשופ/.test(f.n))){const t=units(f).find(x=>x.k==='tbsp');if(t){u=t;q=2}else q=30}else if(P.q==null&&u.k==='g'&&f.k>300)q=45;if(u.k==='g'&&P.q==null&&q===1)q=f.k>300?45:100;items.push(portion(f,q,u))}}
- return {meal,items,miss,text:t}}
+ return {meal,items,miss,text:vClean(text),hm:T.hm}}
 function voiceApply(text){const r=voiceParse(text);if(!r.items.length){toast(r.miss.length?'לא זיהיתי: '+r.miss.join(', '):'לא שמעתי מאכל');if(r.miss[0])setTimeout(()=>{openAdd(r.meal);setTimeout(()=>{const i=$('#q');if(i){i.value=r.miss[0];i.dispatchEvent(new Event('input',{bubbles:true}))}},250)},500);return r}
- A.meal=r.meal;A.tray=A.tray||[];A.tray.push(...r.items.map(e=>({...e,at:Date.now()})));trayView();
- setTimeout(()=>{const box=$('.sheet .sh-top');if(box)box.insertAdjacentHTML('afterend',`<div class="vnote">🎤 "${esc(r.text)}"${r.miss.length?`<br><b>לא זיהיתי:</b> ${esc(r.miss.join(', '))} – אפשר להוסיף ידנית`:''}<br><small>בדוק כמויות ולחץ לסיום כדי לשמור ב${esc((MEALS.find(m=>m[0]===r.meal)||[])[1]||'')}</small></div>`)},60);return r}
-function voiceStart(){const N=window.KalilNative;if(N&&N.voiceHas&&N.voiceHas()&&!window.KalilNative_noVoice){N.voice();return}
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){try{const r=new SR();r.lang='he-IL';r.interimResults=false;r.onresult=e=>window.__voice(e.results[0][0].transcript);r.onerror=()=>toast('המיקרופון לא זמין');r.start();toast('🎤 מקשיב…');return}catch(e){}}
- openSheet(`${shTop('🎤 ספר מה אכלת')}<p class="small muted" style="margin:0 0 8px">לחץ על 🎤 <b>שבמקלדת</b> ודבר, או הקלד. למשל: "בצהריים אכלתי שתי ביצים, סלט ירקות עם כף שמן זית ופרוסת לחם מלא".</p><textarea id="vtx" rows="3" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)"></textarea><div class="btns"><button class="btn full pink" data-a="vtxGo">רשום לי</button></div>`);setTimeout(()=>{const i=$('#vtx');if(i)i.focus()},200)}
-window.__voiceFail=()=>{const N=window.KalilNative;window.KalilNative_noVoice=1;voiceStart()};window.__voice=t=>{const to=window.__voiceTo;window.__voiceTo='';if(!t){toast('לא נקלט דיבור');return}if(to==='chat'){const i=$('#chatIn');if(i){i.value=t;const b=$('[data-a=chatSend]');if(b)b.click()}return}try{sfx&&sfx('tap')}catch(e){}voiceApply(t)};
+ A.meal=r.meal;A.atStr=r.hm||'';A.tray=A.tray||[];A.tray.push(...r.items);trayView();
+ setTimeout(()=>{const box=$('.sheet .sh-top');if(box)box.insertAdjacentHTML('afterend',`<div class="vnote">🎤 "${esc(r.text)}"${r.miss.length?`<br><b>לא זיהיתי:</b> ${esc(r.miss.join(', '))} – אפשר להוסיף ידנית`:''}<br><small>${esc((MEALS.find(m=>m[0]===r.meal)||[])[1]||'')}${r.hm?' · 🕐 '+r.hm:''} · בדוק כמויות ולחץ "הוסף את כל הארוחה ליומן"</small></div>`)},60);return r}
+const VHELP=`<div class="vhelp"><b>אפשר להגיד בחופשיות:</b>
+<p>🍽️ <b>ארוחה</b> – "בבוקר", "בצהריים", "בערב", "נשנוש"</p>
+<p>🕐 <b>שעה</b> – "בשעה 13:30", "בשמונה וחצי", "לפני שעה"</p>
+<p>⚖️ <b>כמויות</b> – "30 גרם זיתים", "40 גרם גבינה לבנה", "2 פרוסות לחם", "כף שמן זית", "חצי כוס אורז"</p>
+<p class="muted" style="margin-top:6px">דוגמה: "בצהריים בשעה אחת וחצי אכלתי 150 גרם חזה עוף, סלט ירקות עם כף שמן זית ו־30 גרם זיתים"</p>
+<p class="muted">בסוף נפתחת צלחת לבדיקה – שום דבר לא נשמר בלי אישור.</p></div>`;
+function voiceStart(){openSheet(`${shTop('🎤 אמור מה אכלת')}${VHELP}<button class="btn full pink" data-a="voiceGo" style="margin:10px 0 12px;font-size:17px">🎤 לחץ ודבר</button><div class="small muted" style="margin-bottom:6px">או כתוב / הכתב במיקרופון של המקלדת:</div><textarea id="vtx" rows="3" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)" placeholder="בבוקר בשעה 8 אכלתי 2 ביצים ו־40 גרם גבינה לבנה"></textarea><div class="btns"><button class="btn full" data-a="vtxGo">רשום לי</button></div>`)}
+function voiceGo(){const N=window.KalilNative;if(N&&N.voiceHas&&N.voiceHas()&&!window.KalilNative_noVoice){N.voice();return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){try{const r=new SR();r.lang='he-IL';r.interimResults=false;r.onresult=e=>window.__voice(e.results[0][0].transcript);r.onerror=()=>{toast('המיקרופון לא זמין – לחץ על 🎤 שבמקלדת');const i=$('#vtx');if(i)i.focus()};r.start();toast('🎤 מקשיב…');return}catch(e){}}
+ toast('לחץ על 🎤 שבמקלדת ודבר');const i=$('#vtx');if(i)i.focus()}
+window.__voiceFail=()=>{window.KalilNative_noVoice=1;voiceGo()};window.__voice=t=>{const to=window.__voiceTo;window.__voiceTo='';if(!t){toast('לא נקלט דיבור');return}if(to==='chat'){const i=$('#chatIn');if(i){i.value=t;const b=$('[data-a=chatSend]');if(b)b.click()}return}try{sfx&&sfx('tap')}catch(e){}voiceApply(t)};
 
 function mealsBlock(day){const tot=MEALS.reduce((a,[m])=>a+sum(day.meals[m]).k,0);
  return `<div class="card meal mlist"><h2>הארוחות של היום<span class="sp"></span><span class="kc">${r0(tot)} קק״ל</span></h2><div class="shrow"><button class="pdfb" data-a="share" aria-label="שיתוף מה שאכלתי">📤 שיתוף</button><button class="pdfb" data-a="pdf" aria-label="ייצוא התפריט של היום כ-PDF">📄 PDF</button></div>${MEALS.map(([m,n])=>mealRow(day,m,n)).join('')}</div>`}
@@ -11566,7 +11587,7 @@ function chatAct(q){const n=String(q||'').replace(/(\d)[.,](\d)/g,'$1\u2024$2').
  if((m=n.match(/(שקלתי|נשקלתי|נשקלתי היום|המשקל היום|אני שוקל|שוקל היום)\s*(\d{2,3}(\.\d{1,2})?)/))){const w=+m[2];if(w<35||w>300)return null;const d=today();S.weights=(S.weights||[]).filter(x=>x.d!==d);S.weights.push({d,w});try{award('wt:'+d,20,'שקילה')}catch(e){}saveState();checkBadges();render();const W=wInfo();return out(`⚖️ נרשם: ${r1(w)} ק״ג היום.${W.lost>0?` מההתחלה ירדת ${r1(W.lost)} ק״ג 🎉`:''}`,['כמה ירדתי?'])}
  if(/^(התחל|תתחיל|מתחיל|להתחיל) (צום|לצום)( עכשיו)?$/.test(n)){if(S.fast.start)return out('כבר יש צום פעיל או מתוזמן 🌙');S.fast.start=Date.now();S.fast.on=true;saveState();render();try{ntSync(1)}catch(e){}return out(`🌙 הצום התחיל! יעד ${S.fast.plan} שעות – סיום ב־${hm(new Date(Date.now()+S.fast.plan*36e5))}. בהצלחה!`)}
  if(/^(סיים|תסיים|סיימתי|לסיים|תעצור|עצור) (את )?(ה)?צום$/.test(n)){if(!S.fast.start)return out('אין צום פעיל כרגע.');setTimeout(()=>{closeSheet();fastFinish('manual')},300);return out('סוגר את הצום ומכין לך חוות דעת… 🌙')}
- if(/^(אכלתי|נשנשתי|שתיתי|בבוקר|בצהריים|בערב)/.test(n)&&!/יותר מדי|הרבה מדי|כמו חזיר|נשברתי|חרא|מים$/.test(n)){const r=voiceParse(q);if(r.items.length){setTimeout(()=>{closeSheet();A.meal=r.meal;A.tray=A.tray||[];A.tray.push(...r.items.map(e=>({...e,at:Date.now()})));trayView()},600);return out(`📝 זיהיתי: ${r.items.map(e=>`${r1(e.q)} ${e.un} ${e.n}`).join(' · ')}${r.miss.length?`\nלא זיהיתי: ${r.miss.join(', ')}`:''}\nפותח לך את הצלחת לאישור…`)}}
+ if(/^(אכלתי|נשנשתי|שתיתי|בבוקר|בצהריים|בערב)/.test(n)&&!/יותר מדי|הרבה מדי|כמו חזיר|נשברתי|חרא|מים$/.test(n)){const r=voiceParse(q);if(r.items.length){setTimeout(()=>{closeSheet();A.meal=r.meal;A.atStr=r.hm||'';A.tray=A.tray||[];A.tray.push(...r.items);trayView()},600);return out(`📝 זיהיתי: ${r.items.map(e=>`${r1(e.q)} ${e.un} ${e.n}`).join(' · ')}${r.miss.length?`\nלא זיהיתי: ${r.miss.join(', ')}`:''}\nפותח לך את הצלחת לאישור…`)}}
  if((m=n.match(/^(אכלתי|רשום|תרשום|הוסף|תוסיף) (.{2,40})$/))&&!/מים|כוס|יותר מדי|הרבה|כמו|חרא|בחוץ/.test(m[2])){const qq=m[2].replace(/^(עכשיו|היום) /,''),h=new Date().getHours(),meal=h<11?'b':h<16?'l':h<21?'d':'s';
   setTimeout(()=>{try{closeSheet();openAdd(meal);setTimeout(()=>{const i=$('#q');if(i){i.value=qq;i.dispatchEvent(new Event('input',{bubbles:true}))}},250)}catch(e){}},700);return out(`📝 פותח לך את החיפוש עם "${qq}" – בחר והוסף.`)}
  return null}
@@ -12409,7 +12430,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=106;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=107;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -12641,7 +12662,7 @@ const act={tab:b=>{V.tab=b.dataset.t;render();scrollTo(0,0)},add:b=>openAdd(b.da
  musicNext:musicNext,
  synthTog:()=>{S.set.synth=!S.set.synth;musicStop();if(S.set.music)musicStart();saveState();openProfile()},
  pdf:()=>exportPdf(V.date),
- fStage:b=>openFStage(b.dataset.i),voice:()=>voiceStart(),vtxGo:()=>{const t=($('#vtx')||{}).value||'';if(t.trim()){closeSheet();setTimeout(()=>window.__voice(t),250)}},chatMic:()=>{window.__voiceTo='chat';voiceStart()},
+ fStage:b=>openFStage(b.dataset.i),voice:()=>voiceStart(),vtxGo:()=>{const t=($('#vtx')||{}).value||'';if(t.trim()){closeSheet();setTimeout(()=>window.__voice(t),250)}},chatMic:()=>{window.__voiceTo='chat';voiceGo()},voiceGo:()=>voiceGo(),
  fsDay:b=>{FS.day=+b.dataset.d;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fsHint()},
  fastEditOpen:()=>openFastEdit(),
  fePlan:b=>{S.fast.plan=+b.dataset.h;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},
@@ -12806,7 +12827,7 @@ function initSplash(){const sp=$('#splash');if(!sp)return;const av=$('#spAvo');i
 initSplash();
 setTimeout(()=>{try{const d=today();if(S.fixC!==d&&d==='2026-11-26'){S.fixC=d;const L=S.fit.log.filter(z=>z.d===d&&z.t==='c'&&!z.as);if(L.length){const day=getDayLocal(d);if(!day.autoC){const st=Math.round(L.reduce((a,z)=>a+(z.min||15),0)*95);recompSteps(day);day.stepsExtra=(day.stepsExtra||0)+st;day.autoC=1;recompSteps(day);saveDay(d);render();setTimeout(()=>showUndoMsg('הוספתי '+st.toLocaleString('he-IL')+' צעדים מהאימון האירובי של הבוקר 👟'),1500)}}saveState()}}catch(e){}},2500);
 {const f=$('#chatFab .cfa');if(f)f.innerHTML=avoki('happy')}
-window.__kl=()=>({vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
+window.__kl=()=>({vTime,vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
 function seenNow(){try{if(!$('#splash'))localStorage.setItem('kl_seen',Date.now())}catch(e){}}
 setInterval(()=>{if(!document.hidden)seenNow()},60000);
 document.addEventListener('pointerdown',()=>{const t=+(localStorage.getItem('kl_seen')||0);if(Date.now()-t>30000)seenNow()},true);
