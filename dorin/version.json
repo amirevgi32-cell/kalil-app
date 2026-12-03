@@ -1,7 +1,7 @@
 {
- "html": 108,
+ "html": 109,
  "apk": 17,
  "name": "1.9.7",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/23bf209f62a6242d7210ea9fc5effb6487b0f712/dorin/index.html",
- "notes": "🎤💧 מים בדיבור: 'שתיתי כוס מים', 'שתיתי 500 מ״ל מים', 'בקבוק מים', 'חצי ליטר מים' – נרשם ישר במים של היום. אפשר גם יחד עם אוכל באותו משפט."
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/1fae1e9b799dc1361a3eceaf083a9b334e85a0ea/dorin/index.html",
+ "notes": "🌙🍽️ צום + ארוחות מחוברים: כשנרשמת ארוחה עם שעה (גם בדיבור) והצום פעיל – הצום נסגר אוטומטית בשעת הארוחה ונשמר בהיסטוריה. אם הצום כבר נסגר אחרי, שעת הסיום מתוקנת לשעת הארוחה. אפשר לבטל: 'זה לא שבר את הצום'."
 }
