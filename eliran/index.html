@@ -10223,7 +10223,11 @@ const JPH=[
  ['p',33,'🏃 שליש מהמשקל','מאמץ שהיה קשה בהתחלה מרגיש עכשיו קל.',
   [['🦴 מפרקים ושלד','המפרקים נושאים שליש פחות. היציבה משתנה, והגב התחתון משתחרר.'],
    ['🫁 ריאות','הסרעפת זזה בחופשיות – נשימה עמוקה יותר במנוחה ובמאמץ.']]]];
-function jPhase(lost,pct,wks,bmi,J,w,seen){const T=[];JPH.forEach((x,k)=>{if(seen.has(k))return;if((x[0]==='w'&&wks>=x[1]&&(x[1]>0||wks<1.5))||(x[0]==='p'&&pct>=x[1]-.05)){seen.add(k);T.push([x[2],x[3].replace('{T}',r0(J.tdeeOf(w))).replace('{T0}',r0(J.tdeeOf(J.w0))),x[4]||[]])}});return T}
+const JFEM={'🔋 טסטוסטרון':['🌸 הורמונים ומחזור','רקמת השומן מייצרת אסטרוגן ומשפיעה על האינסולין. ירידה משמעותית במשקל משפרת לעיתים קרובות את סדירות המחזור והביוץ – במיוחד אצל נשים עם תסמונת שחלות פוליציסטיות (PCOS).'],
+ '🟢 כיס מרה':['🟢 כיס מרה','אצל נשים הסיכון לאבני מרה גבוה יותר. ירידה מהירה מאוד (מעל 1.5 ק״ג בשבוע לאורך זמן) מעלה אותו – ירידה הדרגתית ומעט שומן טוב בכל ארוחה שומרים על כיס המרה פעיל.']};
+const JFADD={3:[['🌸 מחזור ומים','בשבוע שלפני המחזור הגוף אוגר לרוב 1–2 ק״ג מים. כדאי להשוות שקילה לאותו שלב במחזור הקודם, ולא לשבוע שעבר.']],
+ 6:[['🦴 עצמות','בירידה גדולה, ובמיוחד אחרי גיל המעבר, צפיפות העצם עלולה לרדת. אימוני כוח, סידן וויטמין D עוזרים לשמור עליה.'],['🩸 ברזל','דיאטה מצמצמת יחד עם מחזור חודשי עלולה להוריד את מאגרי הברזל – עייפות וסחרחורת הם סימן לבדוק פריטין.']]};
+function jPhase(lost,pct,wks,bmi,J,w,seen){const fem=(S.profile||{}).sex==='f';const T=[];JPH.forEach((x,k)=>{if(seen.has(k))return;if((x[0]==='w'&&wks>=x[1]&&(x[1]>0||wks<1.5))||(x[0]==='p'&&pct>=x[1]-.05)){seen.add(k);T.push([x[2],x[3].replace('{T}',r0(J.tdeeOf(w))).replace('{T0}',r0(J.tdeeOf(J.w0))),(x[4]||[]).map(o=>fem&&JFEM[o[0]]?JFEM[o[0]]:o).concat(fem&&JFADD[k]?JFADD[k]:[])])}});return T}
 function jBmiNote(prevB,b){const L=[[40,'BMI ירד מתחת ל־40 – יצאת מהשמנה חולנית בדרגה החמורה ביותר. הסיכון לסיבוכים יורד בחדות.'],[35,'BMI מתחת ל־35 – ירידה משמעותית בסיכון לסוכרת, יתר לחץ דם ודום נשימה.'],[30,'BMI מתחת ל־30 – יצאת מטווח ההשמנה! עכשיו זה "עודף משקל".'],[25,'BMI מתחת ל־25 – משקל תקין לפי ההגדרה הרפואית 🎉']];for(const [t,x] of L)if(prevB>=t&&b<t)return x;return ''}
 function openWJourney(){const J=jSim(),p=S.profile,rows=[];if(!p||!p.h)return toast('צריך למלא פרופיל');
  let prevW=J.w0,prevB=J.bmiOf(J.w0);const seen=new Set();
@@ -10238,7 +10242,7 @@ function openWJourney(){const J=jSim(),p=S.profile,rows=[];if(!p||!p.h)return to
  const fin=P[P.length-1];
  openSheet(`${shTop('🔮 המסע שלי עד '+r1(J.goal)+' ק״ג')}
 <div class="wjtop"><div><b>${r1(J.w0)}</b><small>התחלה</small></div><div><b>${r1(J.cur.w)}</b><small>עכשיו</small></div><div><b>${r1(J.goal)}</b><small>יעד</small></div><div><b>${fin?heDate(fin.d,{month:'short',year:'numeric'}):'✓'}</b><small>הגעה משוערת</small></div></div>
-<p class="small muted">✅ = שקילות אמיתיות שלך · 🔮 = תחזית לפי התקציב שלך (${r0(J.budOf(J.cur.w))} קק״ל) ונוסחת מיפלין–סן ז׳ור. ככל שיורדים, הגוף שורף פחות ולכן הקצב מאט בהדרגה – זה מחושב כאן. תנודות יומיות של ±1–2 ק״ג (מים, מלח, מחזור עיכול) הן נורמליות; מסתכלים על המגמה.</p><div class="wjx" style="background:#fff4e5"><b>💊 חשוב</b><p>מי שנוטל תרופות ללחץ דם או לסוכרת – ככל שיורדים, ייתכן שצריך להפחית מינון (אחרת לחץ דם או סוכר נמוכים מדי). כדאי בדיקות דם אצל רופא המשפחה עכשיו ושוב בכל 10% ירידה: סוכר ו־HbA1c, שומנים, אנזימי כבד, תפקודי כליה ולחץ דם.</p></div>
+<p class="small muted">✅ = שקילות אמיתיות שלך · 🔮 = תחזית לפי התקציב שלך (${r0(J.budOf(J.cur.w))} קק״ל) ונוסחת מיפלין–סן ז׳ור. ככל שיורדים, הגוף שורף פחות ולכן הקצב מאט בהדרגה – זה מחושב כאן. תנודות יומיות של ±1–2 ק״ג (מים, מלח, מחזור עיכול) הן נורמליות; מסתכלים על המגמה.</p><div class="wjx" style="background:#fff4e5"><b>💊 חשוב</b><p>${(S.profile||{}).sex==='f'?'מי שנוטלת':'מי שנוטל'} תרופות ללחץ דם או לסוכרת – ככל שיורדים, ייתכן שצריך להפחית מינון (אחרת לחץ דם או סוכר נמוכים מדי). כדאי בדיקות דם אצל רופא המשפחה עכשיו ושוב בכל 10% ירידה: סוכר ו־HbA1c, שומנים, אנזימי כבד, תפקודי כליה ולחץ דם.</p></div>
 <div class="wjl">${rows.map(r=>`<div class="wjr ${r.real?'real':''}"><div class="wjd"><b>${r.real?'✅':'🔮'} ${r1(r.w)} ק״ג</b><small>${heDate(r.d,{day:'numeric',month:'short',year:'2-digit'})} · שבוע ${Math.round(r.wks)}${r.lost>0?` · ‎−${r1(r.lost)} (${r1(r.pct)}%)`:''}${r.real&&r.delta?` · ${r.delta<0?'▼':'▲'}${r1(Math.abs(r.delta))}`:''}${!r.real&&r.rate?` · ~${r1(r.rate)} ק״ג/שבוע`:''}</small></div>
 ${r.txt.map(([h,t,o])=>`<div class="wjx"><b>${h}</b><p>${t}</p>${(o||[]).map(([oh,ot])=>`<div class="wjo"><b>${oh}</b><span>${ot}</span></div>`).join('')}</div>`).join('')}${r.bmi?`<div class="wjx"><b>📉 BMI ${(Math.floor(J.bmiOf(r.w)*10)/10).toFixed(1)}</b><p>${r.bmi}</p></div>`:''}${r.real&&r.delta>0?`<div class="wjx"><b>🤔 עלייה במשקל?</b><p>כמעט תמיד מים: ארוחה מלוחה, פחמימות, אימון כוח חדש (השרירים אוגרים מים לתיקון) או לחץ. שומן לא נבנה בקילוגרמים בשבוע אחד בגירעון.</p></div>`:''}${r.last?`<div class="wjx"><b>🏁 הגעת ליעד – שלב השמירה</b><p>בשלב הזה מעלים בהדרגה את הקלוריות לכ־${r0(J.tdeeOf(J.goal))} ביום (ההוצאה של הגוף החדש), ממשיכים חלבון ואימוני כוח, ונשקלים פעם בשבוע. אצל מי שמצליחים לשמור לאורך שנים חוזרים אותם הרגלים: פעילות יומית, שקילה קבועה ותבנית אכילה עקבית.</p></div>`:''}</div>`).join('')}</div>
 <p class="small muted" style="margin-top:10px">התחזית היא הערכה לפי ממוצעים – הגוף שלך יכול להקדים או לאחר בכמה שבועות. מתעדכנת אוטומטית עם כל שקילה. אין באמור ייעוץ רפואי.</p>`)}
@@ -12609,7 +12613,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=118;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=119;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
