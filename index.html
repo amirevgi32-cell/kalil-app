@@ -9761,32 +9761,36 @@ function phAll(){return phTx('readonly',s=>s.getAll()).then(a=>{PH.list=(a||[]).
 const phPut=r=>phTx('readwrite',s=>s.put(r)).then(()=>{PH.list=null}),phDel=id=>phTx('readwrite',s=>s.delete(id)).then(()=>{PH.list=null});
 function wAt(d){const w=S.weights.filter(x=>x.d<=d).sort((a,b)=>a.d<b.d?-1:1);return w.length?w[w.length-1].w:S.profile.w0}
 function friOf(d){const x=pd(d);x.setDate(x.getDate()-((x.getDay()+2)%7));return ymd(x)}
-function phThisWeek(){return (PH.list||[]).some(p=>p.d>=friOf(today()))}
+const PH2='2026-12-11',POSES=[['mirror','מול מראה','🪞'],['side','פרופיל (צד)','🧍']];
+const pvOf=p=>p.pv||'mirror',pvName=v=>(POSES.find(x=>x[0]===v)||POSES[0])[1],pvIc=v=>(POSES.find(x=>x[0]===v)||POSES[0])[2];
+function phWeekPoses(){const f=friOf(today());return new Set((PH.list||[]).filter(p=>p.d>=f).map(pvOf))}
+function phThisWeek(){const P=phWeekPoses();return friOf(today())>=PH2?POSES.every(x=>P.has(x[0])):(PH.list||[]).some(p=>p.d>=friOf(today()))}
 async function bodyShrink(f){const bm=await createImageBitmap(f);const sc=Math.min(1,1100/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
-async function bodySave(f){try{const img=await bodyShrink(f),d=today();await phPut({id:Date.now(),d,w:wAt(d),img});await phAll();sfx('pop');toast('📸 התמונה נשמרה');if(!S.aw['ph:'+friOf(d)]&&pd(d).getDay()===5)award('ph:'+friOf(d),10,'תמונת התקדמות של יום שישי');render();openBody()}catch(e){toast('לא הצלחתי לשמור את התמונה')}}
+async function bodySave(f){try{const img=await bodyShrink(f),d=today();const pv=V.pose||'mirror';V.pose='';await phPut({id:Date.now(),d,w:wAt(d),img,pv});await phAll();sfx('pop');const P=phWeekPoses(),miss=POSES.filter(x=>!P.has(x[0]));toast('📸 '+pvName(pv)+' נשמרה'+(friOf(d)>=PH2&&miss.length?' · עכשיו '+miss[0][1]:''));if(!S.aw['ph:'+friOf(d)]&&pd(d).getDay()===5)award('ph:'+friOf(d),10,'תמונת התקדמות של יום שישי');render();openBody()}catch(e){toast('לא הצלחתי לשמור את התמונה')}}
 function bodyCard(){const L=PH.list;if(!L){phAll().then(()=>{const el=$('#bodyCard');if(el)el.outerHTML=bodyCard()}).catch(()=>{});return '<div id="bodyCard"></div>'}
- const last=L[L.length-1],first=L[0];
+ const last=L[L.length-1],first=last?L.find(p=>pvOf(p)===pvOf(last)):L[0];
  return `<div class="card" id="bodyCard"><h2>📸 תמונות התקדמות<span class="sp"></span><span class="small muted">${L.length} תמונות</span></h2>
-${L.length?`<div class="phstrip" data-a="body">${L.slice(-4).map(p=>`<div class="ph"><img src="${p.img}" alt=""><span>${heDate(p.d,{day:'numeric',month:'numeric'})} · ${r1(p.w)}</span></div>`).join('')}</div>`:'<p class="small muted" style="margin:0 0 6px">כל יום שישי תמונה אחת. בעוד כמה חודשים תראה את השינוי שהמראה לא מראה מיום ליום.</p>'}
+${L.length?`<div class="phstrip" data-a="body">${L.slice(-4).map(p=>`<div class="ph"><img src="${p.img}" alt=""><span>${pvIc(pvOf(p))} ${heDate(p.d,{day:'numeric',month:'numeric'})} · ${r1(p.w)}</span></div>`).join('')}</div>`:'<p class="small muted" style="margin:0 0 6px">כל יום שישי שתי תמונות – מול המראה ובפרופיל. בעוד כמה חודשים תראה את השינוי שהמראה לא מראה מיום ליום.</p>'}
 <div class="btns"><button class="btn full" data-a="bodySnap">📸 צלם תמונה</button>${L.length>1?`<button class="btn ghost" data-a="bodyCmp" data-x="${first.id}" data-y="${last.id}">לפני / אחרי</button>`:''}${L.length?`<button class="btn ghost" data-a="body">כל התמונות</button>`:''}</div>
 <p class="small muted" style="margin:8px 0 0">🔒 התמונות נשמרות רק בטלפון שלך, לא בגיבוי ולא בשום שרת.</p></div>`}
 function fridayCard(){if(PH.list==null){phAll().then(()=>{if(V.tab==='today')render()}).catch(()=>{});return ''}
  const dw=new Date().getDay();if((dw!==5&&dw!==6)||phThisWeek())return '';
+ if(friOf(today())>=PH2){const P=phWeekPoses();return `<div class="card frib"><div class="tipi">📸</div><div style="flex:1;min-width:0"><b style="font-size:17px">${dw===5?'יום שישי – 2 תמונות התקדמות':'עוד לא סיימת את תמונות השבוע'}</b><div class="small muted">אחת מול המראה ואחת בפרופיל. אותו מקום, אותה תאורה.</div><div class="btns" style="margin-top:8px">${POSES.map(([k,n,ic])=>P.has(k)?`<span class="chip on">✓ ${n}</span>`:`<button class="btn sm" data-a="bodySnap" data-p="${k}">${ic} ${n}</button>`).join('')}</div></div></div>`}
  return `<div class="card frib"><div class="tipi">📸</div><div style="flex:1;min-width:0"><b style="font-size:17px">${dw===5?'יום שישי – זמן לתמונת התקדמות':'עוד לא צילמת תמונה השבוע'}</b><div class="small muted">אותו מקום, אותה תאורה, אותה תנוחה. שנייה אחת.</div></div><button class="btn sm" data-a="bodySnap">צלם</button></div>`}
 function phSaveOne(p){const nm='kalil_'+p.d+'_'+r1(p.w)+'kg_'+String(p.id).slice(-4)+'.jpg',b64=p.img.split(',')[1];
  if(window.KalilNative&&KalilNative.saveImage){try{return KalilNative.saveImage(b64,nm)}catch(e){return 'err'}}
  if(window.KalilNative)return 'old';const a=document.createElement('a');a.href=p.img;a.download=nm;document.body.appendChild(a);a.click();a.remove();return 'ok'}
 function phSaveMsg(r,n){toast(r==='ok'?(n>1?`✓ ${n} תמונות נשמרו בגלריה, בתיקייה "קליל"`:'✓ נשמר בגלריה, בתיקייה "קליל"'):r==='perm'?'אשר גישה לאחסון ולחץ שוב':r==='old'?'צריך לעדכן את האפליקציה (עדכון APK) כדי לשמור בגלריה':'לא הצלחתי לשמור')}
-function openBody(){const L=PH.list;if(!L){phAll().then(openBody);return}
+function openBody(){const L0=PH.list;if(!L0){phAll().then(openBody);return}const L=PH.f?L0.filter(p=>pvOf(p)===PH.f):L0;
  openSheet(`${shTop('תמונות התקדמות')}${L.length?`<p class="small muted" style="margin:0 0 8px">לחץ על תמונה להגדלה. לבחירת שתיים להשוואה – לחץ "השווה" ואז על שתי תמונות.</p>
 <div class="btns" style="margin:0 0 10px"><button class="btn sm" data-a="bodySnap">📸 צלם</button><button class="btn sm ghost" data-a="bodySaveAll">⬇️ שמור הכל בגלריה</button><button class="btn sm ghost ${PH.pick?'on':''}" data-a="bodyPick">${PH.pick?'בחר עוד תמונה…':'השווה'}</button></div>
-<div class="phgrid">${L.slice().reverse().map(p=>`<button class="ph ${PH.pick&&PH.pick===p.id?'sel':''}" data-a="bodyOne" data-id="${p.id}"><img src="${p.img}" alt=""><span>${heDate(p.d,{day:'numeric',month:'short'})} · ${r1(p.w)} ק״ג</span></button>`).join('')}</div>`
+<div class="chips" style="margin-bottom:8px">${[['','הכל'],...POSES.map(x=>[x[0],x[2]+' '+x[1]])].map(([k,n])=>`<button class="chip ${(PH.f||'')===k?'on':''}" data-a="phF" data-f="${k}">${n}</button>`).join('')}</div><div class="phgrid">${L.slice().reverse().map(p=>`<button class="ph ${PH.pick&&PH.pick===p.id?'sel':''}" data-a="bodyOne" data-id="${p.id}"><img src="${p.img}" alt=""><span>${pvIc(pvOf(p))} ${heDate(p.d,{day:'numeric',month:'short'})} · ${r1(p.w)} ק״ג</span></button>`).join('')}</div>`
  :`<p>עוד אין תמונות. צלם את הראשונה עכשיו – זו תהיה תמונת ה"לפני" שלך.</p><div class="btns"><button class="btn full" data-a="bodySnap">📸 צלם תמונה ראשונה</button></div>`}
 <div class="card" style="margin-top:12px"><b>טיפים לתמונה טובה</b><ul class="small" style="margin:6px 0 0;padding-inline-start:18px"><li>אותו מקום ואותה תאורה בכל פעם.</li><li>מול מראה או עם טיימר, מאותו מרחק.</li><li>אותם בגדים צמודים (או בלי חולצה).</li><li>חזית אחת וצד אחד – הצד מראה הכי טוב את הבטן.</li><li>בבוקר, לפני אוכל, כמו בשקילה.</li></ul></div>`)}
-function openBodyOne(id){const L=PH.list||[],i=L.findIndex(p=>p.id===id),p=L[i];if(!p)return;const f=L[0],dw=r1(p.w-f.w);
+function openBodyOne(id){const LA=PH.list||[],p0=LA.find(p=>p.id===id);if(!p0)return;const L=LA.filter(q=>pvOf(q)===pvOf(p0)),i=L.findIndex(p=>p.id===id),p=L[i];const f=L[0],dw=r1(p.w-f.w);
  openSheet(`${shTop(heDate(p.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}<img src="${p.img}" class="phbig" alt="">
 <p style="text-align:center;margin:8px 0"><b>${r1(p.w)} ק״ג</b>${i>0?` · <span style="color:var(--lime)"><bdi dir="ltr">${dw<=0?'':'+'}${dw}</bdi> ק״ג מהתמונה הראשונה</span>`:' · התמונה הראשונה'}</p>
-<div class="btns">${i>0?`<button class="btn ghost" data-a="bodyCmp" data-x="${f.id}" data-y="${p.id}">השווה לראשונה</button>`:''}<button class="btn ghost" data-a="body">חזרה</button><button class="btn ghost" data-a="bodySave" data-id="${p.id}">⬇️ שמור בגלריה</button><button class="btn ghost" data-a="bodyDel" data-id="${p.id}" style="color:var(--pink)">מחק</button></div>`)}
+<div class="btns">${i>0?`<button class="btn ghost" data-a="bodyCmp" data-x="${f.id}" data-y="${p.id}">השווה לראשונה (${pvName(pvOf(p))})</button>`:''}<button class="btn ghost" data-a="body">חזרה</button><button class="btn ghost" data-a="bodySave" data-id="${p.id}">⬇️ שמור בגלריה</button><button class="btn ghost" data-a="bodyDel" data-id="${p.id}" style="color:var(--pink)">מחק</button></div>`)}
 function openBodyCmp(x,y){const L=PH.list||[];let a=L.find(p=>p.id===+x),b=L.find(p=>p.id===+y);if(!a||!b)return;if(a.d>b.d)[a,b]=[b,a];const dw=r1(b.w-a.w),dd=diffDays(a.d,b.d);
  openSheet(`${shTop('לפני / אחרי')}<div class="phcmp"><figure><img src="${a.img}" alt=""><figcaption>${heDate(a.d,{day:'numeric',month:'short',year:'2-digit'})}<br><b>${r1(a.w)} ק״ג</b></figcaption></figure><figure><img src="${b.img}" alt=""><figcaption>${heDate(b.d,{day:'numeric',month:'short',year:'2-digit'})}<br><b>${r1(b.w)} ק״ג</b></figcaption></figure></div>
 <div class="goalhero" style="margin-top:10px;text-align:center"><div class="d"><bdi dir="ltr">${dw<=0?'':'+'}${dw}</bdi> ק״ג</div><div class="small">ב־${dd} ימים${dd>=7?` · ${r1(dd/7)} שבועות`:''}</div></div>
@@ -10039,7 +10043,7 @@ function ntBuild(){const N=ntSet(),out=[],now=Date.now(),t=today(),nm=(S.profile
   const ga=st+g*36e5;if(ga>now&&g%4)F.push({at:ga,t:`🎉 הגעת ליעד הצום – ${g} שעות!`,x:'כל הכבוד! אתה מחליט מתי לסיים. כשתרשום ארוחה אשאל אם לסגור את הצום, ותקבל חוות דעת על מה שהגוף השיג.',id:141})}
  if(N.tip.on){for(let k=0;k<3;k++){const d=addDays(t,k),at=atTime(d,N.tip.t);if(at<=now)continue;const tp=DTIPS[tipIdxFor(d)];out.push({at,t:`${tp[0]} הטיפ של היום: ${tp[1]}`,x:tp[2],id:160})}}
  if(N.imp.on){const dw0=new Date().getDay();for(let k=0;k<7;k++){const d=addDays(t,k),dw=pd(d).getDay();
-   if(dw===5){const at=atTime(d,'07:30');if(at>now)out.push({at,t:'⚖️ יום שישי – שקילה ותמונה',x:'בבוקר, אחרי שירותים ולפני אוכל. ואחר כך תמונת התקדמות 📸',id:161})}}
+   if(dw===5){const at=atTime(d,'07:30');if(at>now)out.push({at,t:'⚖️ יום שישי – שקילה ותמונה',x:d>=PH2?'בבוקר, אחרי שירותים ולפני אוכל. ואחר כך 2 תמונות: מול המראה ובפרופיל 📸':'בבוקר, אחרי שירותים ולפני אוכל. ואחר כך תמונת התקדמות 📸',id:161})}}
   {const at=atTime(t,'21:00'),day=getDayLocal(t),n=MEALS.reduce((a,[m])=>a+(day.meals[m]||[]).length,0);if(at>now&&n<2)out.push({at,t:'📝 עוד לא רשמת את היום',x:'כמה שניות לרשום מה אכלת – ככה התקציב והציון נשארים מדויקים.',id:162})}
   {const at=atTime(addDays(t,1),'20:30');const L=(S.weights||[]).slice().sort((a,b)=>a.d<b.d?-1:1).pop();if(L&&diffDays(L.d,addDays(t,1))>=7)out.push({at,t:'⚖️ עבר שבוע מהשקילה האחרונה',x:'מחר בבוקר – שקילה. ככה התחזית והתקציב מתעדכנים.',id:163})}}
  return {r:out.sort((a,b)=>a.at-b.at).slice(0,200),f:F}}
@@ -12696,7 +12700,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=124;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=125;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -12960,9 +12964,9 @@ const act={tab:b=>{V.tab=b.dataset.t;render();scrollTo(0,0)},add:b=>openAdd(b.da
  supp:b=>openSupp(b.dataset.m,+b.dataset.i),
  finfo:b=>openFInfo(foodById(b.dataset.id)),
  finfoE:b=>{const e=(getDayLocal(V.date).meals[b.dataset.m]||[])[+b.dataset.i];if(e)openFInfo(entFood(e),e)},
- body:()=>{PH.pick=null;openBody()},bodySnap:()=>{V.ext=Date.now();try{$('#bpic').click()}catch(e){}},
+ body:()=>{PH.pick=null;openBody()},bodySnap:b=>{const pv=b&&b.dataset&&b.dataset.p;if(!pv){const P=phWeekPoses();return openSheet(`${shTop('📸 איזו תמונה?')}<p class="small muted" style="margin-top:0">מיום שישי ${heDate(PH2,{day:'numeric',month:'numeric'})} – כל שבוע שתיים: מול המראה ובפרופיל.</p><div class="btns">${POSES.map(([k,n,ic])=>`<button class="btn full ${P.has(k)?'ghost':''}" data-a="bodySnap" data-p="${k}">${ic} ${n}${P.has(k)?' · צולם השבוע':''}</button>`).join('')}</div><div class="small muted" style="margin-top:8px">🪞 מול מראה: עמידה ישרה, ידיים לצד הגוף, הטלפון בגובה החזה.<br>🧍 פרופיל: צד לכיוון המראה (או טיימר), אותו צד בכל פעם, בטן משוחררת.</div>`)}V.pose=pv;V.ext=Date.now();closeSheet();try{$('#bpic').click()}catch(e){}},
  bodyOne:b=>{const id=+b.dataset.id;if(PH.pick){const x=PH.pick;PH.pick=null;if(x!==id)return openBodyCmp(x,id)}if(PH.pick===0){PH.pick=id;return openBody()}openBodyOne(id)},
- bodyPick:()=>{PH.pick=PH.pick==null?0:null;openBody();if(PH.pick===0)toast('בחר תמונה ראשונה')},
+ phF:b=>{PH.f=b.dataset.f||'';openBody()},bodyPick:()=>{PH.pick=PH.pick==null?0:null;openBody();if(PH.pick===0)toast('בחר תמונה ראשונה')},
  bodyCmp:b=>openBodyCmp(b.dataset.x,b.dataset.y),
  bodySave:b=>{const p=(PH.list||[]).find(x=>x.id===+b.dataset.id);if(p)phSaveMsg(phSaveOne(p),1)},
  bodySaveAll:()=>{const L=PH.list||[];let r='ok',n=0;for(const p of L){r=phSaveOne(p);if(r!=='ok')break;n++}phSaveMsg(r,n)},
