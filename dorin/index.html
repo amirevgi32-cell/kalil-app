@@ -283,7 +283,7 @@ html[dir=rtl] .msg.u{align-self:flex-start}.mav{width:34px;height:34px;flex:none
 .qtile:active{transform:scale(.96)}.qtile .qi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--qc) 16%,transparent);color:var(--qc)}.qtile .qi svg{width:24px;height:24px}.qtile b{font-size:16px}.qtile small{font-size:12px;color:var(--mute)}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-body.fem{--bg:#ffffff;--card2:#fbf2f6;--ink:#3d2f3a;--mute:#8a7683;--line:#f0e1e8;--mango:#e7799f;--mango-d:#c4577f;--mango2:#fde7f0;--pink:#b08be3;--pink2:#f3ecfd;--lime:#8fcf9b;--lime2:#eef8f0;--gold:#f2b56b;--sh:0 6px 22px rgba(150,70,110,.10)}
+body.fem{--bg:#ffffff;--card2:#fbf2f6;--ink:#3d2f3a;--mute:#8a7683;--line:#f0e1e8;--mango:#e7799f;--mango-d:#c4577f;--mango2:#fde7f0;--pink:#b08be3;--pink2:#f3ecfd;--lime:#b08be3;--lime2:#f3ecfd;--gold:#f2b56b;--sh:0 6px 22px rgba(150,70,110,.10)}
 body.fem .hero{background:radial-gradient(circle at 10% 0%,rgba(176,139,227,.26),transparent 50%),radial-gradient(circle at 95% 40%,rgba(231,121,159,.26),transparent 55%),#fdf1f6}
 body.fem .top h1{background:linear-gradient(90deg,#e7799f,#b08be3);-webkit-background-clip:text;background-clip:text}
 body.fem .btn{box-shadow:0 4px 0 #a2416a}body.fem .btn:active{box-shadow:0 1px 0 #a2416a}body.fem .qplus{box-shadow:0 3px 0 #a2416a}
@@ -9581,9 +9581,13 @@ function confetti(){sfx('win');if(matchMedia('(prefers-reduced-motion: reduce)')
  (function tick(){x.clearRect(0,0,c.width,c.height);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()}if(++f<110)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})()}
 
 /* ===== תצוגה ראשית ===== */
-let MNobs=null;function mnSwap(root){if(!isFem())return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/אבוקי|🥑/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/אבוקי/g,'תותית').replace(/🥑/g,'🍓')}root.querySelectorAll&&root.querySelectorAll('[aria-label*="אבוקי"]').forEach(e=>e.setAttribute('aria-label',e.getAttribute('aria-label').replace(/אבוקי/g,'תותית')))}
+const FEMC={};function femHex(r,g,b){const R=r/255,G=g/255,B=b/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),L=(mx+mn)/2,d=mx-mn;if(d<.04)return null;const S_=L>.5?d/(2-mx-mn):d/(mx+mn);let H=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;H=(H*60+360)%360;if(H<62||H>178||S_<.15)return null;return L>=.9?[248,241,251]:L>=.75?[234,217,245]:L>=.55?[200,166,238]:L>=.42?[176,122,214]:L>=.3?[142,85,184]:[111,61,143]}
+function femStr(t){return String(t).replace(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b(?![0-9a-fA-F])/g,(m,h)=>{if(FEMC[m]!==undefined)return FEMC[m];if(h.length===3)h=h.split('').map(x=>x+x).join('');const c=femHex(parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16));return FEMC[m]=c?'#'+c.map(x=>x.toString(16).padStart(2,'0')).join(''):m}).replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)(,\s*[\d.]+)?\)/g,(m,r,g,b,a)=>{const c=femHex(+r,+g,+b);return c?`rgba(${c.join(',')}${a||',1'})`:m})}
+function femAttrs(root){if(!root.querySelectorAll)return;const L=[root,...root.querySelectorAll('[style],[fill],[stroke],[stop-color],[color]')];for(const e of L){if(!e.getAttribute)continue;for(const a of ['style','fill','stroke','stop-color','color']){const v=e.getAttribute(a);if(v&&/#|rgb/.test(v)){const n=femStr(v);if(n!==v)e.setAttribute(a,n)}}}}
+function femCss(on){let el=document.getElementById('femcss');if(!on){if(el)el.remove();return}if(el)return;const t=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');el=document.createElement('style');el.id='femcss';el.textContent=femStr(t);document.head.appendChild(el)}
+let MNobs=null;function mnSwap(root){if(!isFem())return;femAttrs(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/אבוקי|🥑/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/אבוקי/g,'תותית').replace(/🥑/g,'🍓')}root.querySelectorAll&&root.querySelectorAll('[aria-label*="אבוקי"]').forEach(e=>e.setAttribute('aria-label',e.getAttribute('aria-label').replace(/אבוקי/g,'תותית')))}
 function mnWatch(){if(MNobs||!window.MutationObserver)return;MNobs=new MutationObserver(ms=>{if(!isFem())return;for(const m of ms)m.addedNodes.forEach(x=>{if(x.nodeType===1)mnSwap(x);else if(x.nodeType===3&&/אבוקי|🥑/.test(x.nodeValue))x.nodeValue=x.nodeValue.replace(/אבוקי/g,'תותית').replace(/🥑/g,'🍓')})});MNobs.observe(document.body,{childList:true,subtree:true})}
-function applyTheme(){const f=(S.profile||{}).sex==='f'&&S.theme!=='mint'||S.theme==='rose';document.body.classList.toggle('fem',!!f);if(f){mnWatch();mnSwap(document.body)}if(window.__lastFem!==f){window.__lastFem=f;const cf=document.querySelector('#chatFab .cfa');if(cf)cf.innerHTML=avoki('happy')}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=f?'#fdf1f6':'#eefaf6'}
+function applyTheme(){const f=(S.profile||{}).sex==='f'&&S.theme!=='mint'||S.theme==='rose';document.body.classList.toggle('fem',!!f);femCss(!!f);if(f){mnWatch();mnSwap(document.body)}if(window.__lastFem!==f){window.__lastFem=f;const cf=document.querySelector('#chatFab .cfa');if(cf)cf.innerHTML=avoki('happy')}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=f?'#fdf1f6':'#eefaf6'}
 function render(){try{applyTheme()}catch(e){}try{ntSync()}catch(e){}const app=$('#app');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===V.tab));
  if(!S.profile){app.innerHTML=welcome();return}
  app.innerHTML=V.tab==='today'?viewToday():V.tab==='fast'?viewFast():V.tab==='fit'?viewFit():V.tab==='goals'?viewGoals():viewAwards();if(V.tab==='goals')drawWeight()}
@@ -12676,7 +12680,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=121;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=122;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -12792,7 +12796,7 @@ ${r.bad.length?`<h4 style="margin:10px 0 0">איך לשפר</h4><ul class="why">
 
 function openProfile(){const p=S.profile||{name:'דורין',sex:'f',age:'',h:'',w0:'',goal:'',act:1.375,pace:.5};const w=S.profile?curW():'';
  openSheet(`${shTop(S.profile?'הפרופיל שלי':'נעים להכיר')}<form id="pf"><label class="f"><span>שם</span><input type="text" name="name" value="${esc(p.name)}" required></label>
-<label class="f"><span>🎨 צבעים ודמות</span><div class="seg">${[['','אוטומטי'],['mint','טורקיז 🥑'],['rose','ורוד 🍓']].map(([k,n])=>`<button type="button" data-a="setTheme" data-t="${k}" class="${(S.theme||'')===k?'on':''}">${n}</button>`).join('')}</div></label>
+<label class="f"><span>🎨 צבעים ודמות</span><div class="seg">${[['','אוטומטי'],['mint','טורקיז'],['rose','ורוד 🍓']].map(([k,n])=>`<button type="button" data-a="setTheme" data-t="${k}" class="${(S.theme||'')===k?'on':''}">${n}</button>`).join('')}</div></label>
 <label class="f"><span>מין</span><div class="seg" data-g="sex">${[['m','זכר'],['f','נקבה']].map(([k,n])=>`<button type="button" data-a="pick1" data-v="${k}" class="${p.sex===k?'on':''}">${n}</button>`).join('')}</div></label>
 <div class="grid2"><label class="f"><span>גיל</span><input type="number" name="age" inputmode="numeric" min="14" max="99" value="${p.age}" required></label><label class="f"><span>גובה (ס״מ)</span><input type="number" name="h" inputmode="numeric" min="120" max="230" value="${p.h}" required></label>
 <label class="f"><span>משקל נוכחי (ק״ג)</span><input type="number" name="w" inputmode="decimal" step="0.1" min="35" max="300" value="${w}" required></label><label class="f"><span>משקל יעד (ק״ג)</span><input type="number" name="goal" inputmode="decimal" step="0.1" min="35" max="300" value="${p.goal}" required></label></div>
