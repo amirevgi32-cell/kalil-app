@@ -11887,7 +11887,7 @@ function viewGoals(){const p=S.profile,c=calc(),tr=trend();const done=Math.max(0
 <div class="prog"><i style="width:${done*100}%"></i></div><div class="small" style="display:flex;justify-content:space-between"><span>התחלה ${r1(p.w0)}</span><span>עכשיו ${r1(c.w)}</span><span>יעד ${r1(p.goal)}</span></div>
 ${eta2?`<div class="small" style="margin-top:8px;opacity:.85">לפי השקילות בפועל (${r1(tr)} ק״ג לשבוע): ${heDate(eta2,{day:'numeric',month:'long',year:'numeric'})}</div>`:''}</div>
 <div class="card"><h2>שקילה <span class="sp"></span><button class="chip" data-a="wbig" style="font-size:14px">${IC.chart} הגדל גרף ושינויים</button></h2><div class="step"><input type="number" id="wIn" inputmode="decimal" step="0.1" value="${r1(c.w)}" aria-label="משקל בק״ג"><button class="btn" data-a="weigh" style="width:auto;flex:none">שמור</button></div>
-<div class="fig" id="wFig" style="margin-top:12px;cursor:zoom-in" data-a="wbig"><svg id="wSvg"></svg></div>${/עמיר/.test((S.profile||{}).name||'')?`<button class="btn ghost full" data-a="wjourney" style="margin-top:10px">🔮 מה צפוי לי בכל שקילה עד היעד – ומה קורה בגוף</button>`:''}${c.w>p.w0&&diffDays(p.start||today(),today())<=21?`<p class="small" style="color:var(--pink);margin:6px 0 0">המשקל גבוה ממשקל ההתחלה (${r1(p.w0)}). אם משקל ההתחלה הוזן בהערכה, <button class="small" data-a="fixW0" style="color:var(--mango-d);text-decoration:underline;min-height:32px">קבע את ${r1(c.w)} כמשקל ההתחלתי</button>.</p>`:''}</div>
+<div class="fig" id="wFig" style="margin-top:12px;cursor:zoom-in" data-a="wbig"><svg id="wSvg"></svg></div><button class="btn ghost full" data-a="wjourney" style="margin-top:10px">🔮 מה צפוי לי בכל שקילה עד היעד – ומה קורה בגוף</button>${c.w>p.w0&&diffDays(p.start||today(),today())<=21?`<p class="small" style="color:var(--pink);margin:6px 0 0">המשקל גבוה ממשקל ההתחלה (${r1(p.w0)}). אם משקל ההתחלה הוזן בהערכה, <button class="small" data-a="fixW0" style="color:var(--mango-d);text-decoration:underline;min-height:32px">קבע את ${r1(c.w)} כמשקל ההתחלתי</button>.</p>`:''}</div>
 <div class="card"><h2>התקציב שלי</h2><div class="statgrid"><div class="stat"><small>תקציב יומי</small><b>${c.budget} קק״ל</b></div><div class="stat"><small>שריפה יומית משוערת</small><b>${r0(c.tdee)} קק״ל</b></div>
 <div class="stat"><small>חילוף חומרים במנוחה</small><b>${r0(c.bmr)} קק״ל</b></div><div class="stat"><small>BMI</small><b>${r1(c.bmi)}</b> <span class="small muted">${bmiTxt}</span></div></div>
 ${c.floored?`<p class="small muted">התקציב לא יורד מתחת ל-${p.sex==='m'?1500:1200} קק״ל ביום, כדי לשמור על בריאות ואנרגיה. לכן הקצב בפועל איטי מעט מהקצב שבחרת.</p>`:''}<p class="small muted">חישוב לפי נוסחת מיפלין–סן ז׳ור. כל קילו שומן ≈ 7,700 קק״ל.</p></div>
@@ -12609,7 +12609,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=117;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=118;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
