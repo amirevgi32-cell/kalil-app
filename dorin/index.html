@@ -283,6 +283,19 @@ html[dir=rtl] .msg.u{align-self:flex-start}.mav{width:34px;height:34px;flex:none
 .qtile:active{transform:scale(.96)}.qtile .qi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--qc) 16%,transparent);color:var(--qc)}.qtile .qi svg{width:24px;height:24px}.qtile b{font-size:16px}.qtile small{font-size:12px;color:var(--mute)}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.fem{--bg:#ffffff;--card2:#fbf2f6;--ink:#3d2f3a;--mute:#8a7683;--line:#f0e1e8;--mango:#e7799f;--mango-d:#c4577f;--mango2:#fde7f0;--pink:#b08be3;--pink2:#f3ecfd;--lime:#8fcf9b;--lime2:#eef8f0;--gold:#f2b56b;--sh:0 6px 22px rgba(150,70,110,.10)}
+body.fem .hero{background:radial-gradient(circle at 10% 0%,rgba(176,139,227,.26),transparent 50%),radial-gradient(circle at 95% 40%,rgba(231,121,159,.26),transparent 55%),#fdf1f6}
+body.fem .top h1{background:linear-gradient(90deg,#e7799f,#b08be3);-webkit-background-clip:text;background-clip:text}
+body.fem .btn{box-shadow:0 4px 0 #a2416a}body.fem .btn:active{box-shadow:0 1px 0 #a2416a}body.fem .qplus{box-shadow:0 3px 0 #a2416a}
+body.fem .btn.pink{box-shadow:0 4px 0 #8a65c4!important}body.fem .fab{box-shadow:0 0 24px rgba(176,139,227,.55),0 5px 0 #8a65c4}
+body.fem .qa{box-shadow:0 5px 0 #efd9e3}body.fem .qa:active{box-shadow:0 1px 0 #efd9e3}body.fem .btn.ghost{box-shadow:0 4px 0 #efd9e3}
+body.fem .goalhero{background:linear-gradient(135deg,#e7799f,#b08be3)}
+body.fem #rg stop:first-child{stop-color:#e7799f}body.fem #rg stop:last-child{stop-color:#b08be3}
+body.fem #fg stop:first-child{stop-color:#b08be3}body.fem #fg stop:last-child{stop-color:#e7799f}
+body.fem .glow{color:#e7799f!important}body.fem .fdot.ok{background:linear-gradient(135deg,#b08be3,#e7799f)}
+body.fem .prog i{background:linear-gradient(90deg,#b08be3,#e7799f)}body.fem .kbig{text-shadow:0 0 18px rgba(231,121,159,.45)}
+body.fem .chipf.stpill{border-color:rgba(231,121,159,.45)}body.fem .week .col i{box-shadow:0 0 10px rgba(231,121,159,.4)}
+body.fem .fi-s,body.fem .wjx,body.fem .vhelp{background:#fbf2f6}body.fem .fi-s.good{background:#fde9f1}body.fem .fi-s.good b{color:#a2416a}
 </style>
 </head>
 <body>
@@ -9480,9 +9493,13 @@ note:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fil
 plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'};
 
 /* אבוקי — הקמע */
+function isFem(){try{return document.body.classList.contains('fem')}catch(e){return false}}
+const MN=()=>isFem()?'תותית':'אבוקי';
+function totit(mouth,acc){return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="24" ry="4" fill="rgba(0,0,0,.15)"/><path d="M50 22C32 12 12 22 14 44c2 22 20 40 36 48 16-8 34-26 36-48 2-22-18-32-36-22z" fill="#e2405f"/><path d="M50 27C35 19 19 27 21 45c2 18 16 33 29 40 13-7 27-22 29-40 2-18-14-26-29-18z" fill="#ff6b86"/><g fill="#ffe08a"><ellipse cx="28" cy="58" rx="1.6" ry="2.3"/><ellipse cx="72" cy="58" rx="1.6" ry="2.3"/><ellipse cx="36" cy="72" rx="1.6" ry="2.3"/><ellipse cx="64" cy="72" rx="1.6" ry="2.3"/><ellipse cx="50" cy="80" rx="1.6" ry="2.3"/><ellipse cx="25" cy="44" rx="1.6" ry="2.3"/><ellipse cx="75" cy="44" rx="1.6" ry="2.3"/></g><g fill="#4caf6a" stroke="#2f7d48" stroke-width="1.6" stroke-linejoin="round"><path d="M50 24l-12-11 15 3z"/><path d="M50 24l12-11-15 3z"/><path d="M50 26l-19-2 10-8z"/><path d="M50 26l19-2-10-8z"/><path d="M50 25V9l5 10z"/></g><circle cx="40" cy="47" r="4" fill="#2d1b3d"/><circle cx="60" cy="47" r="4" fill="#2d1b3d"/><circle cx="41.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="33" cy="55" r="4" fill="#ffc0cc" opacity=".8"/><circle cx="67" cy="55" r="4" fill="#ffc0cc" opacity=".8"/><g transform="translate(0,-6)">${mouth}</g>${acc}</svg>`}
 function avoki(mood){const m=mood||'happy';
 const mouth=m==='wow'?'<ellipse cx="50" cy="63" rx="5" ry="6" fill="#4a2a12"/>':m==='sad'?'<path d="M42 66q8-7 16 0" stroke="#4a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M41 60q9 9 18 0" stroke="#4a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>';
 const acc=(typeof S!=='undefined'&&S.acc)?((ACCS.find(a=>a[0]===S.acc)||[])[2]||''):'';
+if(isFem())return totit(mouth,acc);
 return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="24" ry="4" fill="rgba(0,0,0,.15)"/><path d="M50 6C32 6 20 30 16 52c-5 26 12 40 34 40s39-14 34-40C80 30 68 6 50 6z" fill="#3f7d2a"/><path d="M50 13c-14 0-24 21-27 40-4 21 9 32 27 32s31-11 27-32C74 34 64 13 50 13z" fill="#c9e88a"/><circle cx="50" cy="70" r="11" fill="#a0612b" opacity=".9"/><circle cx="46" cy="67" r="3" fill="#c8874b"/><circle cx="40" cy="47" r="4" fill="#2d1b3d"/><circle cx="60" cy="47" r="4" fill="#2d1b3d"/><circle cx="41.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="33" cy="55" r="4" fill="#ff9a7a" opacity=".6"/><circle cx="67" cy="55" r="4" fill="#ff9a7a" opacity=".6"/><g transform="translate(0,-6)">${mouth}</g>${acc}</svg>`}
 
 /* ===== מצב ===== */
@@ -9564,7 +9581,10 @@ function confetti(){sfx('win');if(matchMedia('(prefers-reduced-motion: reduce)')
  (function tick(){x.clearRect(0,0,c.width,c.height);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()}if(++f<110)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})()}
 
 /* ===== תצוגה ראשית ===== */
-function render(){try{ntSync()}catch(e){}const app=$('#app');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===V.tab));
+let MNobs=null;function mnSwap(root){if(!isFem())return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/אבוקי|🥑/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/אבוקי/g,'תותית').replace(/🥑/g,'🍓')}root.querySelectorAll&&root.querySelectorAll('[aria-label*="אבוקי"]').forEach(e=>e.setAttribute('aria-label',e.getAttribute('aria-label').replace(/אבוקי/g,'תותית')))}
+function mnWatch(){if(MNobs||!window.MutationObserver)return;MNobs=new MutationObserver(ms=>{if(!isFem())return;for(const m of ms)m.addedNodes.forEach(x=>{if(x.nodeType===1)mnSwap(x);else if(x.nodeType===3&&/אבוקי|🥑/.test(x.nodeValue))x.nodeValue=x.nodeValue.replace(/אבוקי/g,'תותית').replace(/🥑/g,'🍓')})});MNobs.observe(document.body,{childList:true,subtree:true})}
+function applyTheme(){const f=(S.profile||{}).sex==='f'&&S.theme!=='mint'||S.theme==='rose';document.body.classList.toggle('fem',!!f);if(f){mnWatch();mnSwap(document.body)}if(window.__lastFem!==f){window.__lastFem=f;const cf=document.querySelector('#chatFab .cfa');if(cf)cf.innerHTML=avoki('happy')}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=f?'#fdf1f6':'#eefaf6'}
+function render(){try{applyTheme()}catch(e){}try{ntSync()}catch(e){}const app=$('#app');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===V.tab));
  if(!S.profile){app.innerHTML=welcome();return}
  app.innerHTML=V.tab==='today'?viewToday():V.tab==='fast'?viewFast():V.tab==='fit'?viewFit():V.tab==='goals'?viewGoals():viewAwards();if(V.tab==='goals')drawWeight()}
 function welcome(){return `<div class="hero" style="padding-bottom:40px;text-align:center"><div style="width:150px;margin:20px auto 0;animation:bob 2.6s ease-in-out infinite">${avoki('happy')}</div>
@@ -11845,7 +11865,7 @@ async function chatSend(q){q=(q||'').trim();if(!q||CH.busy)return;S.chat=S.chat|
  CH.kb=kb;
  CH.busy=true;chatRender();CH.ctl=new AbortController();
  const hist=S.chat.slice(-12).map(m=>(m.r==='u'?'משתמש: ':'אבוקי: ')+m.t).join('\n');
- const prompt=`את "אבוקי", המאמן האישי החם והמצחיק באפליקציית ההרזיה "קליל". את עונה בעברית פשוטה, קצרה ומעשית (עד 120 מילים, אפשר נקודות קצרות), בגובה העיניים ובלי להטיף.
+ const prompt=`את "${MN()}", המאמן האישי החם והמצחיק באפליקציית ההרזיה "קליל". את עונה בעברית פשוטה, קצרה ומעשית (עד 120 מילים, אפשר נקודות קצרות), בגובה העיניים ובלי להטיף.
 את מומחה לתזונה, כושר, צום לסירוגין, שינה, שתייה ותהליכים בגוף. הסבר "למה" בצורה פשוטה, ותן המלצה פרקטית אחת לפחות. השתמש בנתונים של המשתמש כשזה רלוונטי.
 בשאלות רפואיות: תני מידע כללי בלבד. אם יש סימני אזהרה (כאב, דם, חום, צמא קיצוני יחד עם השתנה מרובה, סחרחורת, כאבים בחזה, ירידה חדה בלי הסבר) — אמור בבירור לפנות לרופא. אל תאבחן ואל תמליץ על תרופות או מינונים.
 ${chatCtx()}
@@ -12656,7 +12676,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=120;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=121;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -12772,6 +12792,7 @@ ${r.bad.length?`<h4 style="margin:10px 0 0">איך לשפר</h4><ul class="why">
 
 function openProfile(){const p=S.profile||{name:'דורין',sex:'f',age:'',h:'',w0:'',goal:'',act:1.375,pace:.5};const w=S.profile?curW():'';
  openSheet(`${shTop(S.profile?'הפרופיל שלי':'נעים להכיר')}<form id="pf"><label class="f"><span>שם</span><input type="text" name="name" value="${esc(p.name)}" required></label>
+<label class="f"><span>🎨 צבעים ודמות</span><div class="seg">${[['','אוטומטי'],['mint','טורקיז 🥑'],['rose','ורוד 🍓']].map(([k,n])=>`<button type="button" data-a="setTheme" data-t="${k}" class="${(S.theme||'')===k?'on':''}">${n}</button>`).join('')}</div></label>
 <label class="f"><span>מין</span><div class="seg" data-g="sex">${[['m','זכר'],['f','נקבה']].map(([k,n])=>`<button type="button" data-a="pick1" data-v="${k}" class="${p.sex===k?'on':''}">${n}</button>`).join('')}</div></label>
 <div class="grid2"><label class="f"><span>גיל</span><input type="number" name="age" inputmode="numeric" min="14" max="99" value="${p.age}" required></label><label class="f"><span>גובה (ס״מ)</span><input type="number" name="h" inputmode="numeric" min="120" max="230" value="${p.h}" required></label>
 <label class="f"><span>משקל נוכחי (ק״ג)</span><input type="number" name="w" inputmode="decimal" step="0.1" min="35" max="300" value="${w}" required></label><label class="f"><span>משקל יעד (ק״ג)</span><input type="number" name="goal" inputmode="decimal" step="0.1" min="35" max="300" value="${p.goal}" required></label></div>
@@ -12889,7 +12910,7 @@ const act={tab:b=>{V.tab=b.dataset.t;render();scrollTo(0,0)},add:b=>openAdd(b.da
  musicNext:musicNext,
  synthTog:()=>{S.set.synth=!S.set.synth;musicStop();if(S.set.music)musicStart();saveState();openProfile()},
  pdf:()=>exportPdf(V.date),
- fStage:b=>openFStage(b.dataset.i),daySum:b=>openDaySum(b.dataset.d),report:()=>openReport(),rpR:b=>{RP.r=b.dataset.r;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},rpS:b=>{const k=b.dataset.k;RP.sec[k]=!RP.sec[k];b.classList.toggle('on',!!RP.sec[k])},rpPdf:()=>rpPdf(),rpCsv:()=>rpCsvGo(),wjourney:()=>openWJourney(),voice:()=>voiceStart(),vtxGo:()=>{const t=($('#vtx')||{}).value||'';if(t.trim()){closeSheet();setTimeout(()=>window.__voice(t),250)}},chatMic:()=>{window.__voiceTo='chat';voiceGo()},voiceGo:()=>voiceGo(),
+ fStage:b=>openFStage(b.dataset.i),setTheme:b=>{S.theme=b.dataset.t||'';saveState();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));applyTheme();render()},daySum:b=>openDaySum(b.dataset.d),report:()=>openReport(),rpR:b=>{RP.r=b.dataset.r;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},rpS:b=>{const k=b.dataset.k;RP.sec[k]=!RP.sec[k];b.classList.toggle('on',!!RP.sec[k])},rpPdf:()=>rpPdf(),rpCsv:()=>rpCsvGo(),wjourney:()=>openWJourney(),voice:()=>voiceStart(),vtxGo:()=>{const t=($('#vtx')||{}).value||'';if(t.trim()){closeSheet();setTimeout(()=>window.__voice(t),250)}},chatMic:()=>{window.__voiceTo='chat';voiceGo()},voiceGo:()=>voiceGo(),
  fsDay:b=>{FS.day=+b.dataset.d;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fsHint()},
  fastEditOpen:()=>openFastEdit(),
  fePlan:b=>{S.fast.plan=+b.dataset.h;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},
@@ -13053,7 +13074,7 @@ function initSplash(){const sp=$('#splash');if(!sp)return;const av=$('#spAvo');i
  try{if(sessionStorage.getItem('kl_in')==='1'){sessionStorage.removeItem('kl_in');sp.remove()}else if(Date.now()-(+localStorage.getItem('kl_seen')||0)<7200000&&S.profile){sp.remove()}}catch(_){}}
 initSplash();
 setTimeout(()=>{try{const d=today();if(S.fixC!==d&&d==='2026-11-26'){S.fixC=d;const L=S.fit.log.filter(z=>z.d===d&&z.t==='c'&&!z.as);if(L.length){const day=getDayLocal(d);if(!day.autoC){const st=Math.round(L.reduce((a,z)=>a+(z.min||15),0)*95);recompSteps(day);day.stepsExtra=(day.stepsExtra||0)+st;day.autoC=1;recompSteps(day);saveDay(d);render();setTimeout(()=>showUndoMsg('הוספתי '+st.toLocaleString('he-IL')+' צעדים מהאימון האירובי של הבוקר 👟'),1500)}}saveState()}}catch(e){}},2500);
-{const f=$('#chatFab .cfa');if(f)f.innerHTML=avoki('happy')}
+try{applyTheme()}catch(e){}{const f=$('#chatFab .cfa');if(f)f.innerHTML=avoki('happy')}
 window.__kl=()=>({daySum,openDaySum,rpHtml,rpCsv,RP,jSim,openWJourney,addEntries,vTime,vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
 function seenNow(){try{if(!$('#splash'))localStorage.setItem('kl_seen',Date.now())}catch(e){}}
 setInterval(()=>{if(!document.hidden)seenNow()},60000);
