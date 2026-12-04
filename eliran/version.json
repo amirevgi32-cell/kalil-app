@@ -1,7 +1,7 @@
 {
- "html": 126,
+ "html": 127,
  "apk": 20,
  "name": "2.0.0",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/16a99ed32c075935095951cbf53fe1f13b1f67f2/eliran/index.html",
- "notes": "☕🍵 משקאות נוספים בכרטיס המים: חליטה, תה ירוק, אספרסו קצר וקפה טורקי – לחיצה רושמת כוס ומסבירה למה זה עוזר או מפריע לירידה (קפאין, שעה, צום). חליטה ותה ירוק נספרים במים, והכול משוקלל בסיכום היומי. עובד גם בדיבור."
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/5fe1ee53bc772912264a0f86b8b4d286aee9ab62/eliran/index.html",
+ "notes": "שתייה: תיקון ספירת קפאין כפולה, בחירת משקה וכמות ב'שתיתי כוס', +/− לכל משקה"
 }
