@@ -1,7 +1,7 @@
 {
- "html": 127,
+ "html": 128,
  "apk": 20,
  "name": "2.0.0",
- "notes": "שתייה: תיקון ספירת קפאין כפולה, בחירת משקה וכמות ב'שתיתי כוס', +/− לכל משקה",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/5fe1ee53bc772912264a0f86b8b4d286aee9ab62/index.html"
+ "notes": "מד קפאין: ירוק/צהוב/אדום, התראה על קפאין אחרי 14:00, תחזית לפני רישום",
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/6cd1f06a9d127fc89fc42e9bc7bab9c2e5a7b5fa/index.html"
 }
