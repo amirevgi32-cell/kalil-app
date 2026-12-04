@@ -219,7 +219,7 @@ details.stage:not(.on):not(.now) .sd{background:var(--line)}
 .splash{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;background:linear-gradient(160deg,#2ec4a0 0%,#5fd3b0 40%,#ffb199 100%);color:#fff;overflow-x:hidden;overflow-y:auto;transition:opacity .5s,transform .5s;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
 .splash.out{opacity:0;transform:scale(1.06);pointer-events:none;transition:opacity .3s,transform .3s}
 .sp-in{position:relative;text-align:center;max-width:420px;width:100%;margin:auto}
-.sp-avo{width:min(170px,44vw);margin:0 auto;animation:spDrop .9s cubic-bezier(.2,1.6,.4,1) both,bob 2.6s 1s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}
+.sp-duo{display:flex;align-items:flex-end;justify-content:center}.sp-duo span{width:52%;display:block}.sp-duo span+span{margin-inline-start:-8%;transform:translateY(4%) rotate(6deg)}.sp-duo span:first-child{transform:rotate(-6deg)}.sp-avo{width:min(250px,64vw);margin:0 auto;animation:spDrop .9s cubic-bezier(.2,1.6,.4,1) both,bob 2.6s 1s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}
 @keyframes spDrop{from{transform:translateY(-120px) scale(.4) rotate(-20deg);opacity:0}}
 .sp-title{font:clamp(64px,20vw,96px)/1 var(--disp);margin:6px 0 0;letter-spacing:2px;text-shadow:0 6px 0 rgba(0,0,0,.08)}
 .sp-title span{display:inline-block;animation:spPop .6s cubic-bezier(.2,1.8,.4,1) both}
@@ -9497,10 +9497,10 @@ function isFem(){try{const m=S.mascot;return m?m==='totit':(S.profile||{}).sex==
 function isF(){try{return (S.profile||{}).sex==='f'}catch(e){return false}}
 const MN=()=>isFem()?'תותית':'אבוקי';
 function totit(mouth,acc){return `<svg viewBox="0 0 100 100" aria-hidden="true" data-nosk="m"><ellipse cx="50" cy="94" rx="24" ry="4" fill="rgba(0,0,0,.15)"/><path d="M50 22C32 12 12 22 14 44c2 22 20 40 36 48 16-8 34-26 36-48 2-22-18-32-36-22z" fill="#e2405f"/><path d="M50 27C35 19 19 27 21 45c2 18 16 33 29 40 13-7 27-22 29-40 2-18-14-26-29-18z" fill="#ff6b86"/><g fill="#ffe08a"><ellipse cx="28" cy="58" rx="1.6" ry="2.3"/><ellipse cx="72" cy="58" rx="1.6" ry="2.3"/><ellipse cx="36" cy="72" rx="1.6" ry="2.3"/><ellipse cx="64" cy="72" rx="1.6" ry="2.3"/><ellipse cx="50" cy="80" rx="1.6" ry="2.3"/><ellipse cx="25" cy="44" rx="1.6" ry="2.3"/><ellipse cx="75" cy="44" rx="1.6" ry="2.3"/></g><g fill="#4caf6a" stroke="#2f7d48" stroke-width="1.6" stroke-linejoin="round"><path d="M50 24l-12-11 15 3z"/><path d="M50 24l12-11-15 3z"/><path d="M50 26l-19-2 10-8z"/><path d="M50 26l19-2-10-8z"/><path d="M50 25V9l5 10z"/></g><circle cx="40" cy="47" r="4" fill="#2d1b3d"/><circle cx="60" cy="47" r="4" fill="#2d1b3d"/><circle cx="41.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="33" cy="55" r="4" fill="#ffc0cc" opacity=".8"/><circle cx="67" cy="55" r="4" fill="#ffc0cc" opacity=".8"/><g transform="translate(0,-6)">${mouth}</g>${acc}</svg>`}
-function avoki(mood){const m=mood||'happy';
+function avoki(mood,force){const m=mood||'happy';
 const mouth=m==='wow'?'<ellipse cx="50" cy="63" rx="5" ry="6" fill="#4a2a12"/>':m==='sad'?'<path d="M42 66q8-7 16 0" stroke="#4a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M41 60q9 9 18 0" stroke="#4a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>';
 const acc=(typeof S!=='undefined'&&S.acc)?((ACCS.find(a=>a[0]===S.acc)||[])[2]||''):'';
-if(isFem())return totit(mouth,acc);
+if(force==='totit'||(!force&&isFem()))return totit(mouth,acc);
 return `<svg viewBox="0 0 100 100" aria-hidden="true" data-nosk="m"><ellipse cx="50" cy="94" rx="24" ry="4" fill="rgba(0,0,0,.15)"/><path d="M50 6C32 6 20 30 16 52c-5 26 12 40 34 40s39-14 34-40C80 30 68 6 50 6z" fill="#3f7d2a"/><path d="M50 13c-14 0-24 21-27 40-4 21 9 32 27 32s31-11 27-32C74 34 64 13 50 13z" fill="#c9e88a"/><circle cx="50" cy="70" r="11" fill="#a0612b" opacity=".9"/><circle cx="46" cy="67" r="3" fill="#c8874b"/><circle cx="40" cy="47" r="4" fill="#2d1b3d"/><circle cx="60" cy="47" r="4" fill="#2d1b3d"/><circle cx="41.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="33" cy="55" r="4" fill="#ff9a7a" opacity=".6"/><circle cx="67" cy="55" r="4" fill="#ff9a7a" opacity=".6"/><g transform="translate(0,-6)">${mouth}</g>${acc}</svg>`}
 
 /* ===== מצב ===== */
@@ -12696,7 +12696,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=123;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=124;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -13083,7 +13083,7 @@ setInterval(()=>{if(S.free){const c=$('#frChip');if(c)c.textContent=fmtHMS(freeS
 setInterval(()=>{if(!S.fast||!S.fast.start)return;if(S.fast.start>Date.now()){const pe=$('#fPend');if(pe)pe.textContent=fmtH((S.fast.start-Date.now())/36e5);const fc=$('#fChip');if(fc)fc.textContent='⏰ '+hm(new Date(S.fast.start));S.fast.pend=1;return}if(S.fast.pend){S.fast.pend=0;saveState();if(V.tab==='fast'||V.tab==='today')render();toast('🌙 הצום התחיל! בהצלחה');try{sfx('fast')}catch(e){}}const h=fastElapsed(),g=S.fast.plan;const a=$('#fT');if(a)a.textContent=fmtH(h);const r=$('#fR');if(r)r.textContent=h>=g?'יעד הושג!':'נותרו '+fmtH(g-h);
  const c=$('#fChip');if(c)c.textContent=fmtH(h);const arc=$('#fArc');if(arc){const C=2*Math.PI*46;arc.setAttribute('stroke-dasharray',C*Math.min(1,h/g)+' '+C)}const st=stageAt(h);const fn=$('#fNext');if(fn&&STAGES[st+1])fn.textContent=fmtH(STAGES[st+1][0]-h);if(V.st!=null&&st>V.st){toast('שלב חדש בצום: '+STAGES[st][1]+'!');sfx('coin');if(V.tab==='fast')render()}V.st=st},1000);
 const SPLASH_HTML=($('#splash')||{}).outerHTML||'';
-function initSplash(){const sp=$('#splash');if(!sp)return;const av=$('#spAvo');if(av)av.innerHTML=avoki('happy');
+function initSplash(){const sp=$('#splash');if(!sp)return;const av=$('#spAvo');if(av)av.innerHTML=`<div class="sp-duo"><span>${avoki('happy','avo')}</span><span>${avoki('happy','totit')}</span></div>`;
  const hi=$('#spHi');if(hi){if(S.profile){const left=r1(curW()-S.profile.goal),st=streak();hi.textContent=`${greet()} ${S.profile.name}! `+(st?`${st} ימים ברצף · `:'')+(left>0?`עוד ${left} ק״ג ליעד`:'הגעת ליעד!')}else hi.textContent='ברוכה הבאה!'}
  const pad=sp.querySelector('.ppad');pad.innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" aria-label="${k==='⌫'?'מחקי':k}">${k}</button>`).join('');
  let code='';const dots=()=>document.querySelectorAll('#pdots i').forEach((d,i)=>d.classList.toggle('on',i<code.length));
