@@ -11921,13 +11921,13 @@ function chatCtx(){const p=S.profile,c=calc(),day=getDayLocal(today()),t=dayTota
 היום עד עכשיו: אכל ${r0(t.k)} מתוך תקציב ${r0(c.budget+exKcal(day))} קק״ל, חלבון ${r0(t.p)} ג׳, שתה ${r0(day.water||0)} מ״ל (יעד ${r0(waterGoal())}), ${(day.steps||0)} צעדים, ${day.ex.length?'התאמן: '+day.ex.map(e=>e.n+' '+e.min+' דק׳').join(', '):'עוד לא התאמן'}. ${F.start?`נמצא בצום כבר ${r1(fastElapsed())} שעות מתוך ${F.plan}.`:''}
 מה אכל היום: ${MEALS.map(([m,n])=>day.meals[m].length?n+': '+day.meals[m].map(e=>e.n).join(', '):'').filter(Boolean).join(' | ')||'עוד לא נרשם'}.`}
 function openAIConnect(){const k=aiKey();openSheet(`<div class="sh-top"><button class="x" data-a="chat" aria-label="חזרה">${IC.prev}</button><h3>חיבור AI לייב</h3><button class="x" data-a="close" aria-label="סגירה">${IC.x}</button></div>
-${k?`<div class="card" style="background:var(--lime2);border:0;margin-top:0"><b>✓ ה-AI מחובר</b> (${k.startsWith('AIza')?'Gemini של גוגל':'Claude של Anthropic'})<div class="small" style="margin-top:4px">אבוקי עונה בלייב על כל שאלה, וגם צילום הארוחות עובד.</div><div class="btns"><button class="btn ghost" data-a="aiOff" style="color:var(--red)">נתק</button></div></div>`:''}
+${k?`<div class="card" style="background:var(--lime2);border:0;margin-top:0"><b>✓ ה-AI מחובר</b> (${isGemKey(k)?'Gemini של גוגל':'Claude של Anthropic'})<div class="small" style="margin-top:4px">אבוקי עונה בלייב על כל שאלה, וגם צילום הארוחות עובד.</div><div class="btns"><button class="btn ghost" data-a="aiOff" style="color:var(--red)">נתק</button></div></div>`:''}
 <p style="margin-top:0">עם AI מחובר, אבוקי עונה בזמן אמת על <b>כל</b> שאלה, בשיחה חופשית, ומכיר את הנתונים שלך מהיום. בלי AI הוא עונה מהמאגר המובנה.</p>
-<div class="card"><b>האפשרות החינמית: Gemini של גוגל</b><ol class="small" style="margin:6px 0 0;padding-inline-start:18px;line-height:1.7"><li>היכנס מהטלפון ל-<b dir="ltr">aistudio.google.com/apikey</b> עם חשבון הגוגל שלך.</li><li>לחץ <b>Create API key</b> (יצירת מפתח).</li><li>העתק את המפתח (מתחיל ב-<span dir="ltr">AIza</span>) והדבק כאן.</li></ol><p class="small muted" style="margin:6px 0 0">בחינם יש מגבלה על מספר השאלות לדקה וליום, שמספיקה לשימוש אישי. בגרסה החינמית גוגל רשאית להשתמש בשאלות לשיפור המערכת, אז אל תכתוב שם פרטים רגישים.</p></div>
-<label class="f"><span>מפתח API</span><input type="text" id="aiKeyIn" placeholder="AIza... או sk-ant-..." dir="ltr" autocomplete="off"></label>
+<div class="card"><b>האפשרות החינמית: Gemini של גוגל</b><ol class="small" style="margin:6px 0 0;padding-inline-start:18px;line-height:1.7"><li>היכנס מהטלפון ל-<b dir="ltr">aistudio.google.com/apikey</b> עם חשבון הגוגל שלך.</li><li>לחץ <b>Create API key</b> (יצירת מפתח).</li><li>העתק את המפתח (מתחיל ב-<span dir="ltr">AQ.</span> או <span dir="ltr">AIza</span>) והדבק כאן.</li></ol><p class="small muted" style="margin:6px 0 0">בחינם יש מגבלה על מספר השאלות לדקה וליום, שמספיקה לשימוש אישי. בגרסה החינמית גוגל רשאית להשתמש בשאלות לשיפור המערכת, אז אל תכתוב שם פרטים רגישים.</p></div>
+<label class="f"><span>מפתח API</span><input type="text" id="aiKeyIn" placeholder="AQ.… / AIza… / sk-ant-…" dir="ltr" autocomplete="off"></label>
 <div class="btns"><button class="btn full" data-a="aiKeySave">חבר ובדוק</button></div><div id="aiKeyMsg" class="small" style="margin-top:8px"></div>
 <p class="small muted">אפשרות נוספת: מפתח בתשלום של Anthropic מ-console.anthropic.com (מתחיל ב-sk-ant). כל שאלה עולה בו כמה אגורות.</p>`)}
-async function aiKeySave(){const k=($('#aiKeyIn').value||'').trim(),m=$('#aiKeyMsg');if(!k.startsWith('AIza')&&!k.startsWith('sk-'))return toast('המפתח צריך להתחיל ב-AIza או ב-sk-ant');
+async function aiKeySave(){const k=($('#aiKeyIn').value||'').replace(/\s+/g,''),m=$('#aiKeyMsg');if(!isGemKey(k)&&!k.startsWith('sk-'))return toast('המפתח צריך להתחיל ב-AQ. או AIza (גוגל) או ב-sk-ant');
  m.innerHTML='<span class="muted">בודק חיבור...</span>';try{await aiSampler(k).json('ענה ב-JSON: {"ok":true}',{});ls.set('kl_key',k);m.innerHTML='<b style="color:var(--lime)">✓ מחובר! אבוקי עכשיו עונה בלייב.</b>';sfx('win');setTimeout(()=>openChat(),900)}
  catch(e){const c=e&&e.code;m.innerHTML=`<b style="color:var(--red)">${c==='bad_key'?'המפתח לא תקין. בדוק שהעתקת את כולו.':c==='rate_limited'?'יותר מדי בקשות כרגע. המפתח נשמר, נסה לשאול עוד דקה.':'לא הצלחתי להתחבר. בדוק אינטרנט ונסה שוב.'}</b>`;if(c==='rate_limited')ls.set('kl_key',k)}}
 function openChat(){if(!S.profile)return openProfile();S.chat=S.chat||[];try{if(S.chat.length||S.chatDay)chatDaily();else S.chatDay=today()}catch(e){}
@@ -12814,7 +12814,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=131;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=132;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -12983,7 +12983,7 @@ k=קלוריות, p=חלבון, c=פחמימה, f=שומן, fi=סיבים, s=ס�
   const it=(res&&Array.isArray(res.items)?res.items:[]).slice(0,20).map(x=>{const g=Math.max(1,+x.g||100),cat=CATS[x.cat]?String(x.cat):'dish';return{n:String(x.n||'רכיב').slice(0,50),g,g0:g,k0:Math.max(0,+x.k||0),p0:Math.max(0,+x.p||0),c0:Math.max(0,+x.c||0),f0:Math.max(0,+x.f||0),fi0:Math.max(0,+x.fi||0),s0:Math.max(0,+x.s||0),cat}});
   AI.items=it;AI.note=String(res&&res.note||'').slice(0,200);AI.op=String(res&&res.op||'').slice(0,500);const arr=x=>(Array.isArray(x)?x:[]).map(v=>String(v).slice(0,160)).slice(0,3);AI.good=arr(res&&res.good);AI.tip=arr(res&&res.tip).slice(0,2);if(withImg){S.aw.photo=1;saveState();checkBadges()}renderAI()}
  catch(e){const c=e&&e.code;if(c==='cancelled'){box.innerHTML='';return}box.innerHTML=`<p class="small" style="color:var(--red)">${c==='not_granted'||c==='sampling_disabled'?'לא ניתן אישור לשימוש ב-AI.':c==='rate_limited'?'יותר מדי בקשות כרגע. נסה שוב בעוד רגע.':c==='image_rejected'?'התמונה לא התקבלה. נסה תמונה אחרת.':c==='images_unavailable'?'שליחת תמונות לא זמינה כאן — נסה לתאר במילים.':c==='bad_key'?'מפתח ה-API לא תקין. נסה שוב עם מפתח אחר.':'משהו השתבש. נסה שוב.'}</p>`}}
-function keyForm(withImg){return `<div class="card"><b>חיבור ה-AI באפליקציה</b><p class="small muted">כדי שה-AI יעבוד בתוך האפליקציה צריך מפתח אישי. <b>האפשרות החינמית:</b> מפתח Gemini של גוגל מ-aistudio.google.com (מתחיל ב-AIza). אפשר גם מפתח בתשלום של Anthropic (מתחיל ב-sk-ant). המפתח נשמר רק בטלפון שלך.</p>
+function keyForm(withImg){return `<div class="card"><b>חיבור ה-AI באפליקציה</b><p class="small muted">כדי שה-AI יעבוד בתוך האפליקציה צריך מפתח אישי. <b>האפשרות החינמית:</b> מפתח Gemini של גוגל מ-aistudio.google.com (מתחיל ב-AQ. או AIza). אפשר גם מפתח בתשלום של Anthropic (מתחיל ב-sk-ant). המפתח נשמר רק בטלפון שלך.</p>
 <input type="text" id="keyIn" placeholder="sk-ant-..." style="direction:ltr" autocomplete="off"><div class="btns"><button class="btn" data-a="keySave" data-img="${withImg?1:0}">שמור ונתח</button></div></div>`}
 async function shrink(file){try{const bm=await createImageBitmap(file);const sc=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
  catch(e){return await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)})}}
@@ -12998,8 +12998,9 @@ async function gemJson(prompt,opt,key){const parts=[{text:prompt+'\nהחזר JSO
   if(r.status===429)throw{code:'rate_limited'};if(!r.ok){last={code:'upstream_error'};continue}
   ls.set('kl_gm',(mi+i)%GEM_MODELS.length);const j=await r.json();const t=((j.candidates||[])[0]||{}).content;const tx=((t&&t.parts)||[]).map(p=>p.text||'').join('');const a=tx.indexOf('{'),b=tx.lastIndexOf('}');if(a<0)throw{code:'upstream_error'};return JSON.parse(tx.slice(a,b+1))}
  throw last||{code:'upstream_error'}}
+function isGemKey(k){k=String(k||'');return k.startsWith('AIza')||k.startsWith('AQ.')}
 function aiKey(){return ls.get('kl_key')||''}
-function aiSampler(key){return{json:(p,o)=>(String(key).startsWith('AIza')?gemJson(p,o,key):apiJson(p,o,key))}}
+function aiSampler(key){return{json:(p,o)=>(isGemKey(key)?gemJson(p,o,key):apiJson(p,o,key))}}
 async function apiJson(prompt,opt,key){const content=[];if(opt.images&&opt.images[0])content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await shrink(opt.images[0])}});content.push({type:'text',text:prompt+'\nהחזר JSON בלבד, בלי טקסט נוסף.'});
  let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opt.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2000,messages:[{role:'user',content}]})})}
  catch(e){throw{code:e&&e.name==='AbortError'?'cancelled':'upstream_error'}}
@@ -13182,7 +13183,7 @@ const act={tab:b=>{V.tab=b.dataset.t;render();scrollTo(0,0)},add:b=>openAdd(b.da
  bkCopy:async()=>{try{await navigator.clipboard.writeText($('#bk').value);$('#bkMsg').textContent='הועתק!'}catch(e){$('#bk').select();$('#bkMsg').textContent='סמן והעתק ידנית.'}},
  bkLoad:()=>{try{const o=JSON.parse($('#bk').value);if(!o.state||!o.state.profile)throw 0;S=Object.assign(S,o.state);Object.entries(o.days||{}).forEach(([d,v])=>{dayCache[d]=v;ls.set('kl_d_'+d,v);dbWrite('d-'+d,()=>dayCache[d])});saveState();closeSheet();render();toast('שוחזר בהצלחה')}catch(e){$('#bkMsg').textContent='הטקסט לא תקין.'}},
  snap:()=>{V.ext=Date.now();$('#pic').click()},aiText:()=>{AI.url=null;AI.file=null;runAI(false)},aiStop:()=>{AI.ctl&&AI.ctl.abort()},
- keySave:b=>{const k=($('#keyIn').value||'').trim();if(!k.startsWith('sk-')&&!k.startsWith('AIza'))return toast('מפתח לא תקין');ls.set('kl_key',k);runAI(b.dataset.img==='1')},
+ keySave:b=>{const k=($('#keyIn').value||'').trim();if(!k.startsWith('sk-')&&!isGemKey(k))return toast('מפתח לא תקין');ls.set('kl_key',k);runAI(b.dataset.img==='1')},
  aiDel:b=>{AI.items.splice(+b.dataset.i,1);renderAI()},aimeal:b=>{AI.m=b.dataset.m;renderAI()},
  aiDone:()=>{closeSheet();V.tab='today';render();toast('הארוחה ביומן')},aiUndo:()=>{AI.undone=1;aiSync();AI.tag=null;closeSheet();toast('הארוחה לא נוספה')},
 aiAdd:()=>{const E=aiEntries();if(!E.length)return;addEntries(AI.m,E);closeSheet();V.tab='today';render();toast('הארוחה נוספה ליומן')}};
