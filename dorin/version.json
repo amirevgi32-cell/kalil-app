@@ -1,7 +1,7 @@
 {
- "html": 131,
+ "html": 132,
  "apk": 20,
  "name": "2.0.0",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/da160e1752ce819af23979b870a30fed805b924c/dorin/index.html",
- "notes": "עדכונים: כפתור 'יש עדכון' קבוע בראש המסך, בדיקה בכל חזרה לאפליקציה"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/ce10040e76113fb66f8ea3fd0489822e0bb97103/dorin/index.html",
+ "notes": "חיבור AI: תמיכה במפתחות החדשים של גוגל (AQ.)"
 }
