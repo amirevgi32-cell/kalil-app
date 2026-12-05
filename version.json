@@ -1,7 +1,7 @@
 {
- "html": 130,
+ "html": 131,
  "apk": 20,
  "name": "2.0.0",
- "notes": "ייצוא: טבלת נוזלים (סוג, כוסות, מ״ל, קפאין, שעות) ב־PDF, בשיתוף ובטבלת CSV",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/ee60901fb5112756f589720e65583669f2c0c817/index.html"
+ "notes": "עדכונים: כפתור 'יש עדכון' קבוע בראש המסך, בדיקה בכל חזרה לאפליקציה",
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/da160e1752ce819af23979b870a30fed805b924c/index.html"
 }
