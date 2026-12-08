@@ -12140,7 +12140,17 @@ function chatCtx(){const p=S.profile,c=calc(),day=getDayLocal(today()),t=dayTota
 היום עד עכשיו: אכל ${r0(t.k)} מתוך תקציב ${r0(c.budget+exKcal(day))} קק״ל, חלבון ${r0(t.p)} ג׳, שתה ${r0(day.water||0)} מ״ל (יעד ${r0(waterGoal())}), ${(day.steps||0)} צעדים, ${day.ex.length?'התאמן: '+day.ex.map(e=>e.n+' '+e.min+' דק׳').join(', '):'עוד לא התאמן'}. ${F.start?`נמצא בצום כבר ${r1(fastElapsed())} שעות מתוך ${F.plan}.`:''}
 מה אכל היום: ${MEALS.map(([m,n])=>day.meals[m].length?n+': '+day.meals[m].map(e=>e.n).join(', '):'').filter(Boolean).join(' | ')||'עוד לא נרשם'}.
 ${chatDayCtx(addDays(today(),-1),'אתמול')}
+${(()=>{const D=chatDateOf((S.chat||[]).filter(m=>m.r==='u').slice(-1).map(m=>m.t)[0]||'');return D&&D.lbl!=='אתמול'?chatDayCtx(D.ds,D.lbl):''})()}
 ${chatWeekCtx()}`}
+function chatDateOf(q){q=String(q||'');const t=today();let m=q.match(/(^|[^\d])(\d{1,2})[./\\-](\d{1,2})(?:[./\\-](\d{2,4}))?(?!\d)/);
+ if(m){const d=+m[2],mo=+m[3];if(d>=1&&d<=31&&mo>=1&&mo<=12){let y=m[4]?+m[4]:+t.slice(0,4);if(y<100)y+=2000;let ds=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;if(!m[4]&&ds>t)ds=`${y-1}${ds.slice(4)}`;return {ds,lbl:`ב-${d}.${mo}`}}}
+ if(/שלשום|לפני יומיים/.test(q))return {ds:addDays(t,-2),lbl:'שלשום'};if(/אתמול|אמש/.test(q))return {ds:addDays(t,-1),lbl:'אתמול'};
+ const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];const w=q.match(/(?:ביום |ב|יום )(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)/);if(w){const want=DN.indexOf(w[1]),now=new Date().getDay();let back=(now-want+7)%7||7;return {ds:addDays(t,-back),lbl:'ביום '+w[1]}}return null}
+function chatDayAns(D){const day=getDayLocal(D.ds),x=cFacts(D.ds),R=v=>r0(v).toLocaleString('he-IL');if(!x.t.n&&!day.water)return {a:`${D.lbl} (${D.ds.split('-').reverse().join('.')}) לא נרשם כלום ביומן 📭\nאם תכתבי לי מה אכלת באותו יום – אעבור על זה ואתן חוות דעת.`,sug:[]};
+ const L=[`📅 ${D.lbl} (${D.ds.split('-').reverse().join('.')}):`,`${R(x.t.k)} קק״ל מתוך ${R(x.B)} – ${x.left>=0?'בתקציב ✅':'חריגה של '+R(-x.left)+' ⚠️'}`,`חלבון ${R(x.t.p)} ג׳ · מים ${R(x.water)} מ״ל · ${R(x.steps)} צעדים${x.ex.length?' · אימון: '+x.ex.map(e=>e.n).join(', '):''}${x.sc?` · ציון ${x.sc.s}`:''}`,''];
+ MEALS.forEach(([m,n])=>{if(day.meals[m].length)L.push(`${n}: ${day.meals[m].map(e=>e.n).join(', ')}`)});
+ try{const r=scoreItems(MEALS.flatMap(([m])=>day.meals[m]),'d');if(r){if(r.good.length)L.push('','👍 '+r.good[0]);if(r.bad.length)L.push('🔧 '+r.bad[0])}}catch(e){}
+ return {a:L.join('\n'),sug:['איך היה השבוע?','מה לאכול עכשיו?']}}
 function chatDayCtx(ds,lbl){try{const day=getDayLocal(ds),t=dayTotals(day),B=calc().budget+exKcal(day)+cheatBonus(ds);if(!t.n&&!day.water)return lbl+': לא נרשם כלום באפליקציה.';
  return `${lbl} (${ds}) לפי מה שנרשם באפליקציה: ${r0(t.k)} מתוך תקציב ${r0(B)} קק״ל, חלבון ${r0(t.p)} ג׳, פחמימה ${r0(t.c)} ג׳, שומן ${r0(t.f)} ג׳, סיבים ${r0(t.fi||0)} ג׳, מים ${r0(day.water||0)} מ״ל, ${day.steps||0} צעדים${(day.ex||[]).length?', אימון: '+day.ex.map(e=>e.n+' '+e.min+' דק׳').join(', '):''}.
 מה אכל ${lbl}: ${MEALS.map(([m,n])=>day.meals[m].length?n+': '+day.meals[m].map(e=>`${e.n} (${r1(e.q)} ${e.un}, ${r0(e.k)} קק״ל)`).join(', '):'').filter(Boolean).join(' | ')||'—'}.`}catch(e){return ''}}
@@ -12214,6 +12224,7 @@ function chatIntent(q){const n=String(q||'').replace(/[?!.,"׳'״:;()]/g,' ').re
  if(has(/(^|\s)(כמה ירדתי|כמה הורדתי|כמה אני שוקל|מה המשקל שלי|איפה אני עומד|מתי אגיע ליעד|כמה נשאר ליעד)/)){const w=wInfo();return out(`המשקל האחרון: ${r1(w.cur)} ק״ג${w.last?` (${heDate(w.last.d,{day:'numeric',month:'numeric'})})`:''}.\nמההתחלה: ${w.lost>0?'ירדת '+r1(w.lost)+' ק״ג 🎉':'עוד לא נרשמה ירידה'}.${w.goal?`\nליעד (${r1(w.goal)}) נשארו ${r1(w.cur-w.goal)} ק״ג.`:''}${w.rate&&w.rate>0.05?`\nהקצב שלך: כ־${r1(w.rate)} ק״ג בשבוע → היעד בעוד כ־${r0((w.cur-w.goal)/w.rate)} שבועות.`:''}`,['איך היה השבוע?','תן לי מוטיבציה'])}
  if(has(/(ציון|הציון שלי)/)){const x=f();if(!x.sc)return null;const low=(x.sc.P||[]).filter(p=>p[1]<p[2]).sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]))[0];return out(`הציון היום: ${x.sc.s} – ${grade(x.sc.s)[0]}.${low?`\nהכי קל להעלות: ${low[0]} – ${low[3]}`:''}`)}
  if(has(/(התאמנתי|אימון היום|שרפתי|כמה שרפתי)/)){const x=f();return out(x.ex.length?`היום: ${x.ex.map(e=>e.n+' '+e.min+' דק׳ (−'+r0(e.k)+')').join(', ')}. סה״כ ${R(exKcal(x.day))} קק״ל 💪`:'עוד לא נרשם אימון היום. 20 דקות הליכה? 🚶',x.ex.length?[]:['מה קורה בגוף בזמן הליכה?'])}
+ {const D=chatDateOf(q);if(D&&has(/(איך|מה|סיכום|היה|אכלתי|תראה|ספר|נתונים)/))return out(...Object.values(chatDayAns(D)))}
  if(has(/(אתמול)/)&&has(/(איך|מה|סיכום|היה)/)){const x=cFacts(addDays(today(),-1));if(!x.t.n)return out('אתמול לא נרשם אוכל. היום הוא יום חדש 💚');return out(`אתמול: ${R(x.t.k)} קק״ל מתוך ${R(x.B)} (${x.left>=0?'בתקציב ✅':'חריגה של '+R(-x.left)})\nחלבון ${R(x.t.p)} ג׳ · ${R(x.steps)} צעדים · ${R(x.water)} מ״ל מים${x.sc?` · ציון ${x.sc.s}`:''}`)}
  if(has(/(השבוע|שבועי|שבוע האחרון)/)&&has(/(איך|מה|סיכום|היה)/)){let k=0,B=0,st=0,dd=0,inb=0;for(let i=0;i<7;i++){const x=cFacts(addDays(today(),-i));if(!x.t.n)continue;dd++;k+=x.t.k;B+=x.B;st+=x.steps;if(x.left>=0)inb++}if(!dd)return out('עוד אין מספיק נתונים לשבוע.');return out(`ב־7 הימים האחרונים (${dd} ימים עם רישום):\n• ממוצע ${R(k/dd)} קק״ל ביום מתוך ${R(B/dd)}\n• ${inb} ימים בתקציב\n• ממוצע ${R(st/dd)} צעדים ביום\n• גירעון משוער: כ־${r1(Math.max(0,B-k)/7700)} ק״ג שומן 🔥`)}
  if(has(/(מה (לאכול|אוכל|כדאי לאכול|להכין|אני אוכל) (עכשיו|כרגע)|מה לאכול$|מה נשאר לי לאכול|תציע (לי )?ארוחה|הצעה לארוחה|^אני רעב( עכשיו)?$|^רעב לי$)/)){const x=f();if(F.start&&F.start<=Date.now()&&fastElapsed()<F.plan)return out(`אתה בצום עוד ${fmtH(F.plan-fastElapsed())} 🌙 עכשיו: מים, תה או קפה שחור. רעב בא בגלים ועובר תוך 15–20 דקות.`);
@@ -12237,7 +12248,7 @@ async function chatSend(q){q=(q||'').trim();if(!q||CH.busy)return;S.chat=S.chat|
  try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}if(!sample){const key=aiKey();if(key)sample=aiSampler(key)}
  if(!sample){CH.busy=true;chatRender();await new Promise(r=>setTimeout(r,450+Math.random()*350));CH.busy=false;S.chat.push({r:'a',t:kb.a,s:kb.sug||[]});S.chat=S.chat.slice(-40);saveState();chatRender();return}
  CH.kb=kb;
- CH.busy=true;chatRender();CH.ctl=new AbortController();
+ CH.busy=true;chatRender();CH.ctl=new AbortController();const tmo=setTimeout(()=>{try{CH.tmo=1;CH.ctl.abort()}catch(e){}},30000);CH.tmo=0;
  const hist=S.chat.slice(-12).map(m=>(m.r==='u'?'משתמש: ':'אבוקי: ')+m.t).join('\n');
  const prompt=`את "${MN()}", המאמן האישי החם והמצחיק באפליקציית ההרזיה "קליל". את עונה בעברית פשוטה ומעשית, בגובה העיניים ובלי להטיף. תשובה רגילה עד 120 מילים; ניתוח של יום או ארוחה עד 220 מילים.
 קודם כל תביני מה המשתמש באמת שאלי או שלח, ותענה בדיוק על זה – לא על נושא כללי. אם הוא שלח רשימה של מה שאכל (היום, אתמול או יום אחר): עבור על המאכלים עצמם בשמם, תני הערכת קלוריות וחלבון כוללת, השווה לתקציב שלו, ציין 2–3 דברים טובים ו-2–3 דברים לשיפור עם החלפות קונקרטיות, ותן ציון 1–10 ליום מבחינת ירידה במשקל. אם הוא שואל על אתמול – השתמש בנתוני אתמול שבהמשך.
@@ -12249,8 +12260,8 @@ ${CH.kb&&CH.kb.t?'ידע רקע מהמאגר של האפליקציה (השתמש
 ${hist}
 החזר JSON בלבד: {"a":"התשובה שלך"}`;
  try{const r=await sample.json(prompt,{signal:CH.ctl.signal});const a=String(r&&(r.a||r.answer)||'').trim()||'לא הצלחתי לנסח תשובה. נסה לשאול שוב.';S.chat.push({r:'a',t:a.slice(0,2000)})}
- catch(e){const c=e&&e.code;if(c!=='cancelled'){const k=CH.kb||kbAnswer(q,CH.lastT);const dm=e&&e.msg?` – ${e.msg}`:'';if(!k.a){const vp=voiceParse(q.replace(/(אתמול|שלשום|אמש)/g,' '));if(vp.items.length){const fo=chatFoodOp(vp,/(אתמול|שלשום|אמש)/.test(q));k.a=fo.a}}S.chat.push({r:'a',t:(c==='rate_limited'?'(ה-AI עמוס כרגע – המכסה החינמית לדקה/יום נגמרה. עניתי מהמאגר)\n\n':c==='bad_key'?`(מפתח ה-AI לא עובד${dm}. אפשר להחליף מפתח למטה. עניתי מהמאגר)\n\n`:`(ה-AI לא ענה${dm}. עניתי מהמאגר)\n\n`)+(k.a||'נסה לשאול שוב בעוד רגע.'),s:['🔑 החלפת מפתח AI'].concat(k.sug||[]).slice(0,4)})}}
- CH.busy=false;S.chat=S.chat.slice(-40);saveState();chatRender()}
+ catch(e){let c=e&&e.code;if(c==='cancelled'&&CH.tmo){c='timeout';e={code:c,msg:'לא התקבלה תשובה תוך 30 שניות'}}if(c!=='cancelled'){const k=CH.kb||kbAnswer(q,CH.lastT);const dm=e&&e.msg?` – ${e.msg}`:'';if(!k.a){const vp=voiceParse(q.replace(/(אתמול|שלשום|אמש)/g,' '));if(vp.items.length){const fo=chatFoodOp(vp,/(אתמול|שלשום|אמש)/.test(q));k.a=fo.a}}S.chat.push({r:'a',t:(c==='rate_limited'?'(ה-AI עמוס כרגע – המכסה החינמית לדקה/יום נגמרה. עניתי מהמאגר)\n\n':c==='bad_key'?`(מפתח ה-AI לא עובד${dm}. אפשר להחליף מפתח למטה. עניתי מהמאגר)\n\n`:`(ה-AI לא ענה${dm}. עניתי מהמאגר)\n\n`)+(k.a||'נסה לשאול שוב בעוד רגע.'),s:['🔑 החלפת מפתח AI'].concat(k.sug||[]).slice(0,4)})}}
+ clearTimeout(tmo);CH.busy=false;S.chat=S.chat.slice(-40);saveState();chatRender()}
 /* ===== שעת אכילה ומתוזמנים ===== */
 const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function eatRow(){const t=A.atStr||'';return `<div id="eatRow" class="eatrow"><div class="small" style="font-weight:700;margin-bottom:6px">🕐 ${A.edit?'שעת אכילה'+(A.edit.e&&A.edit.e.at?' (הוזן ב-'+hhmm(A.edit.e.at)+')':''):'מתי אוכלים?'}</div><div class="seg"><button data-a="eatNow" class="${t?'':'on'}">עכשיו</button><button data-a="eatAt" data-h="1" class="">בעוד שעה</button><button data-a="eatAt" data-h="2">בעוד שעתיים</button><button data-a="eatPick" class="${t?'on':''}">${t?'🕐 '+t:'שעה אחרת'}</button></div>
@@ -13051,7 +13062,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=139;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=140;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
