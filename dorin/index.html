@@ -12142,7 +12142,7 @@ function chatCtx(){const p=S.profile,c=calc(),day=getDayLocal(today()),t=dayTota
 ${chatDayCtx(addDays(today(),-1),'אתמול')}
 ${(()=>{const D=chatDateOf((S.chat||[]).filter(m=>m.r==='u').slice(-1).map(m=>m.t)[0]||'');return D&&D.lbl!=='אתמול'?chatDayCtx(D.ds,D.lbl):''})()}
 ${chatWeekCtx()}`}
-function chatDateOf(q){q=String(q||'');const t=today();let m=q.match(/(^|[^\d])(\d{1,2})[./\\-](\d{1,2})(?:[./\\-](\d{2,4}))?(?!\d)/);
+function chatDateOf(q){q=String(q||'');const t=today();const HM=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];{const h=q.match(/(\d{1,2})\s*(?:ב|ל|של )?\s*(ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר)/);if(h){const mo=h[2]==='מרס'?3:HM.indexOf(h[2])+1;q=q.replace(h[0],` ${h[1]}.${mo} `)}}let m=q.match(/(^|[^\d])(\d{1,2})[./\\-](\d{1,2})(?:[./\\-](\d{2,4}))?(?!\d)/);
  if(m){const d=+m[2],mo=+m[3];if(d>=1&&d<=31&&mo>=1&&mo<=12){let y=m[4]?+m[4]:+t.slice(0,4);if(y<100)y+=2000;let ds=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;if(!m[4]&&ds>t)ds=`${y-1}${ds.slice(4)}`;return {ds,lbl:`ב-${d}.${mo}`}}}
  if(/שלשום|לפני יומיים/.test(q))return {ds:addDays(t,-2),lbl:'שלשום'};if(/אתמול|אמש/.test(q))return {ds:addDays(t,-1),lbl:'אתמול'};
  const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];const w=q.match(/(?:ביום |ב|יום )(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)/);if(w){const want=DN.indexOf(w[1]),now=new Date().getDay();let back=(now-want+7)%7||7;return {ds:addDays(t,-back),lbl:'ביום '+w[1]}}return null}
@@ -12224,7 +12224,7 @@ function chatIntent(q){const n=String(q||'').replace(/[?!.,"׳'״:;()]/g,' ').re
  if(has(/(^|\s)(כמה ירדתי|כמה הורדתי|כמה אני שוקל|מה המשקל שלי|איפה אני עומד|מתי אגיע ליעד|כמה נשאר ליעד)/)){const w=wInfo();return out(`המשקל האחרון: ${r1(w.cur)} ק״ג${w.last?` (${heDate(w.last.d,{day:'numeric',month:'numeric'})})`:''}.\nמההתחלה: ${w.lost>0?'ירדת '+r1(w.lost)+' ק״ג 🎉':'עוד לא נרשמה ירידה'}.${w.goal?`\nליעד (${r1(w.goal)}) נשארו ${r1(w.cur-w.goal)} ק״ג.`:''}${w.rate&&w.rate>0.05?`\nהקצב שלך: כ־${r1(w.rate)} ק״ג בשבוע → היעד בעוד כ־${r0((w.cur-w.goal)/w.rate)} שבועות.`:''}`,['איך היה השבוע?','תן לי מוטיבציה'])}
  if(has(/(ציון|הציון שלי)/)){const x=f();if(!x.sc)return null;const low=(x.sc.P||[]).filter(p=>p[1]<p[2]).sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]))[0];return out(`הציון היום: ${x.sc.s} – ${grade(x.sc.s)[0]}.${low?`\nהכי קל להעלות: ${low[0]} – ${low[3]}`:''}`)}
  if(has(/(התאמנתי|אימון היום|שרפתי|כמה שרפתי)/)){const x=f();return out(x.ex.length?`היום: ${x.ex.map(e=>e.n+' '+e.min+' דק׳ (−'+r0(e.k)+')').join(', ')}. סה״כ ${R(exKcal(x.day))} קק״ל 💪`:'עוד לא נרשם אימון היום. 20 דקות הליכה? 🚶',x.ex.length?[]:['מה קורה בגוף בזמן הליכה?'])}
- {const D=chatDateOf(q);if(D&&has(/(איך|מה|סיכום|היה|אכלתי|תראה|ספר|נתונים)/))return out(...Object.values(chatDayAns(D)))}
+ {const D=chatDateOf(q);if(D&&(n.split(' ').length<=7||has(/(איך|מה|סיכום|סכם|היה|הייתי|אכלתי|תראה|הראה|הצג|ספר|נתונים|נתח|תנתח|חוות דעת|ביקורת|פרט|תפרט)/)))return out(...Object.values(chatDayAns(D)))}
  if(has(/(אתמול)/)&&has(/(איך|מה|סיכום|היה)/)){const x=cFacts(addDays(today(),-1));if(!x.t.n)return out('אתמול לא נרשם אוכל. היום הוא יום חדש 💚');return out(`אתמול: ${R(x.t.k)} קק״ל מתוך ${R(x.B)} (${x.left>=0?'בתקציב ✅':'חריגה של '+R(-x.left)})\nחלבון ${R(x.t.p)} ג׳ · ${R(x.steps)} צעדים · ${R(x.water)} מ״ל מים${x.sc?` · ציון ${x.sc.s}`:''}`)}
  if(has(/(השבוע|שבועי|שבוע האחרון)/)&&has(/(איך|מה|סיכום|היה)/)){let k=0,B=0,st=0,dd=0,inb=0;for(let i=0;i<7;i++){const x=cFacts(addDays(today(),-i));if(!x.t.n)continue;dd++;k+=x.t.k;B+=x.B;st+=x.steps;if(x.left>=0)inb++}if(!dd)return out('עוד אין מספיק נתונים לשבוע.');return out(`ב־7 הימים האחרונים (${dd} ימים עם רישום):\n• ממוצע ${R(k/dd)} קק״ל ביום מתוך ${R(B/dd)}\n• ${inb} ימים בתקציב\n• ממוצע ${R(st/dd)} צעדים ביום\n• גירעון משוער: כ־${r1(Math.max(0,B-k)/7700)} ק״ג שומן 🔥`)}
  if(has(/(מה (לאכול|אוכל|כדאי לאכול|להכין|אני אוכל) (עכשיו|כרגע)|מה לאכול$|מה נשאר לי לאכול|תציע (לי )?ארוחה|הצעה לארוחה|^אני רעב( עכשיו)?$|^רעב לי$)/)){const x=f();if(F.start&&F.start<=Date.now()&&fastElapsed()<F.plan)return out(`אתה בצום עוד ${fmtH(F.plan-fastElapsed())} 🌙 עכשיו: מים, תה או קפה שחור. רעב בא בגלים ועובר תוך 15–20 דקות.`);
@@ -12260,7 +12260,7 @@ ${CH.kb&&CH.kb.t?'ידע רקע מהמאגר של האפליקציה (השתמש
 ${hist}
 החזר JSON בלבד: {"a":"התשובה שלך"}`;
  try{const r=await sample.json(prompt,{signal:CH.ctl.signal});const a=String(r&&(r.a||r.answer)||'').trim()||'לא הצלחתי לנסח תשובה. נסה לשאול שוב.';S.chat.push({r:'a',t:a.slice(0,2000)})}
- catch(e){let c=e&&e.code;if(c==='cancelled'&&CH.tmo){c='timeout';e={code:c,msg:'לא התקבלה תשובה תוך 30 שניות'}}if(c!=='cancelled'){const k=CH.kb||kbAnswer(q,CH.lastT);const dm=e&&e.msg?` – ${e.msg}`:'';if(!k.a){const vp=voiceParse(q.replace(/(אתמול|שלשום|אמש)/g,' '));if(vp.items.length){const fo=chatFoodOp(vp,/(אתמול|שלשום|אמש)/.test(q));k.a=fo.a}}S.chat.push({r:'a',t:(c==='rate_limited'?'(ה-AI עמוס כרגע – המכסה החינמית לדקה/יום נגמרה. עניתי מהמאגר)\n\n':c==='bad_key'?`(מפתח ה-AI לא עובד${dm}. אפשר להחליף מפתח למטה. עניתי מהמאגר)\n\n`:`(ה-AI לא ענה${dm}. עניתי מהמאגר)\n\n`)+(k.a||'נסה לשאול שוב בעוד רגע.'),s:['🔑 החלפת מפתח AI'].concat(k.sug||[]).slice(0,4)})}}
+ catch(e){let c=e&&e.code;if(c==='cancelled'&&CH.tmo){c='timeout';e={code:c,msg:'לא התקבלה תשובה תוך 30 שניות'}}if(c!=='cancelled'){const k=CH.kb||kbAnswer(q,CH.lastT);const dm=e&&e.msg?` – ${e.msg}`:'';if(!k.a){const vp=voiceParse(q.replace(/(אתמול|שלשום|אמש)/g,' '));if(vp.items.length){const fo=chatFoodOp(vp,/(אתמול|שלשום|אמש)/.test(q));k.a=fo.a}}if(!k.a){const D=chatDateOf(q);if(D)k.a=chatDayAns(D).a}S.chat.push({r:'a',t:(c==='rate_limited'?'(ה-AI עמוס כרגע – המכסה החינמית לדקה/יום נגמרה. עניתי מהמאגר)\n\n':c==='bad_key'?`(מפתח ה-AI לא עובד${dm}. אפשר להחליף מפתח למטה. עניתי מהמאגר)\n\n`:`(ה-AI לא ענה${dm}. עניתי מהמאגר)\n\n`)+(k.a||'נסה לשאול שוב בעוד רגע.'),s:['🔑 החלפת מפתח AI'].concat(k.sug||[]).slice(0,4)})}}
  clearTimeout(tmo);CH.busy=false;S.chat=S.chat.slice(-40);saveState();chatRender()}
 /* ===== שעת אכילה ומתוזמנים ===== */
 const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -13062,7 +13062,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=140;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=141;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
