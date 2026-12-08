@@ -12139,7 +12139,20 @@ const CHQ=['איך נוצרת ירידה במשקל?','מה יש בשתן שלנ
 function chatCtx(){const p=S.profile,c=calc(),day=getDayLocal(today()),t=dayTotals(day),F=S.fast;
  return `פרטי המשתמש: ${p.name}, ${p.sex==='m'?'גבר':'אישה'} בן ${p.age}, גובה ${p.h} ס״מ, משקל נוכחי ${r1(c.w)} ק״ג (התחיל ב-${r1(p.w0)}), יעד ${r1(p.goal)} ק״ג. עובד במשרד.
 היום עד עכשיו: אכל ${r0(t.k)} מתוך תקציב ${r0(c.budget+exKcal(day))} קק״ל, חלבון ${r0(t.p)} ג׳, שתה ${r0(day.water||0)} מ״ל (יעד ${r0(waterGoal())}), ${(day.steps||0)} צעדים, ${day.ex.length?'התאמן: '+day.ex.map(e=>e.n+' '+e.min+' דק׳').join(', '):'עוד לא התאמן'}. ${F.start?`נמצא בצום כבר ${r1(fastElapsed())} שעות מתוך ${F.plan}.`:''}
-מה אכל היום: ${MEALS.map(([m,n])=>day.meals[m].length?n+': '+day.meals[m].map(e=>e.n).join(', '):'').filter(Boolean).join(' | ')||'עוד לא נרשם'}.`}
+מה אכל היום: ${MEALS.map(([m,n])=>day.meals[m].length?n+': '+day.meals[m].map(e=>e.n).join(', '):'').filter(Boolean).join(' | ')||'עוד לא נרשם'}.
+${chatDayCtx(addDays(today(),-1),'אתמול')}
+${chatWeekCtx()}`}
+function chatDayCtx(ds,lbl){try{const day=getDayLocal(ds),t=dayTotals(day),B=calc().budget+exKcal(day)+cheatBonus(ds);if(!t.n&&!day.water)return lbl+': לא נרשם כלום באפליקציה.';
+ return `${lbl} (${ds}) לפי מה שנרשם באפליקציה: ${r0(t.k)} מתוך תקציב ${r0(B)} קק״ל, חלבון ${r0(t.p)} ג׳, פחמימה ${r0(t.c)} ג׳, שומן ${r0(t.f)} ג׳, סיבים ${r0(t.fi||0)} ג׳, מים ${r0(day.water||0)} מ״ל, ${day.steps||0} צעדים${(day.ex||[]).length?', אימון: '+day.ex.map(e=>e.n+' '+e.min+' דק׳').join(', '):''}.
+מה אכל ${lbl}: ${MEALS.map(([m,n])=>day.meals[m].length?n+': '+day.meals[m].map(e=>`${e.n} (${r1(e.q)} ${e.un}, ${r0(e.k)} קק״ל)`).join(', '):'').filter(Boolean).join(' | ')||'—'}.`}catch(e){return ''}}
+function chatWeekCtx(){try{let k=0,n=0;for(let i=1;i<=7;i++){const t=dayTotals(getDayLocal(addDays(today(),-i)));if(t.n){k+=t.k;n++}}const W=wInfo();return `ממוצע 7 ימים אחרונים: ${n?r0(k/n)+' קק״ל ביום ('+n+' ימים עם רישום)':'אין רישום'}. ${W.rate!=null?'קצב ירידה בשבועות האחרונים: '+r1(W.rate)+' ק״ג לשבוע.':''}`}catch(e){return ''}}
+function chatFoodOp(vp,past){const E=vp.items,t=sum(E),B=calc().budget,r=scoreItems(E,vp.meal||'d'),lbl=past?'ביום הזה':'כאן',sc=r?Math.max(1,Math.min(10,Math.round(r.s/10))):null;
+ const L=[`🥑 עברתי על מה ששלחת:`,E.map(e=>`• ${r1(e.q)} ${e.n.startsWith(e.un)?'×':e.un} ${e.n} – ${r0(e.k)} קק״ל`).join('\n'),'',`סה״כ ${lbl}: ~${r0(t.k)} קק״ל, ${r0(t.p)} ג׳ חלבון${t.fi?`, ${r0(t.fi)} ג׳ סיבים`:''}.`];
+ if(past||t.k>B*.6)L.push(t.k<=B?`✅ זה בתוך התקציב היומי שלך (${r0(B)} קק״ל) – נשארו ${r0(B-t.k)}.`:`⚠️ זה ${r0(t.k-B)} קק״ל מעל התקציב היומי שלך (${r0(B)}).`);
+ if(r){if(r.good.length)L.push('','👍 מה טוב:',...r.good.slice(0,3).map(g=>'• '+g));if(r.bad.length)L.push('','🔧 מה לשפר:',...r.bad.slice(0,3).map(g=>'• '+g));if(sc)L.push('',`ציון לירידה במשקל: ${sc}/10`)}
+ if(vp.miss.length)L.push('',`לא זיהיתי: ${vp.miss.join(', ')}`);
+ L.push('',past?'רוצה שאוסיף את זה ליומן של אותו יום? היכנס ליום בלוח, ותגיד לי שם מה אכלת.':'רוצה לרשום? תכתוב "אכלתי" ואת הרשימה.');
+ return {a:L.join('\n'),sug:['מה לאכול עכשיו?','כמה חלבון אני צריך?']}}
 function openAIConnect(){const k=aiKey();openSheet(`<div class="sh-top"><button class="x" data-a="chat" aria-label="חזרה">${IC.prev}</button><h3>חיבור AI לייב</h3><button class="x" data-a="close" aria-label="סגירה">${IC.x}</button></div>
 ${k?`<div class="card" style="background:var(--lime2);border:0;margin-top:0"><b>✓ ה-AI מחובר</b> (${isGemKey(k)?'Gemini של גוגל':'Claude של Anthropic'})<div class="small" style="margin-top:4px">אבוקי עונה בלייב על כל שאלה, וגם צילום הארוחות עובד.</div><div class="btns"><button class="btn ghost" data-a="aiOff" style="color:var(--red)">נתק</button></div></div>`:''}
 <p style="margin-top:0">עם AI מחובר, אבוקי עונה בזמן אמת על <b>כל</b> שאלה, בשיחה חופשית, ומכיר את הנתונים שלך מהיום. בלי AI הוא עונה מהמאגר המובנה.</p>
@@ -12149,7 +12162,7 @@ ${k?`<div class="card" style="background:var(--lime2);border:0;margin-top:0"><b>
 <p class="small muted">אפשרות נוספת: מפתח בתשלום של Anthropic מ-console.anthropic.com (מתחיל ב-sk-ant). כל שאלה עולה בו כמה אגורות.</p>`)}
 async function aiKeySave(){const k=($('#aiKeyIn').value||'').replace(/\s+/g,''),m=$('#aiKeyMsg');if(!isGemKey(k)&&!k.startsWith('sk-'))return toast('המפתח צריך להתחיל ב-AQ. או AIza (גוגל) או ב-sk-ant');
  m.innerHTML='<span class="muted">בודק חיבור...</span>';try{await aiSampler(k).json('ענה ב-JSON: {"ok":true}',{});ls.set('kl_key',k);m.innerHTML='<b style="color:var(--lime)">✓ מחובר! אבוקי עכשיו עונה בלייב.</b>';sfx('win');setTimeout(()=>openChat(),900)}
- catch(e){const c=e&&e.code;m.innerHTML=`<b style="color:var(--red)">${c==='bad_key'?'המפתח לא תקין. בדוק שהעתקת את כולו.':c==='rate_limited'?'יותר מדי בקשות כרגע. המפתח נשמר, נסה לשאול עוד דקה.':'לא הצלחתי להתחבר. בדוק אינטרנט ונסה שוב.'}</b>`;if(c==='rate_limited')ls.set('kl_key',k)}}
+ catch(e){const c=e&&e.code;m.innerHTML=`<b style="color:var(--red)">${c==='bad_key'?'המפתח לא תקין. בדוק שהעתקת את כולו.':c==='rate_limited'?'יותר מדי בקשות כרגע. המפתח נשמר, נסה לשאול עוד דקה.':'לא הצלחתי להתחבר. בדוק אינטרנט ונסה שוב.'}</b>${e&&e.msg?`<div class="small muted" dir="auto">פרט טכני: ${esc(e.msg)}</div>`:''}`;if(c==='rate_limited')ls.set('kl_key',k)}}
 function openChat(){if(!S.profile)return openProfile();S.chat=S.chat||[];try{if(S.chat.length||S.chatDay)chatDaily();else S.chatDay=today()}catch(e){}
  openSheet(`<div class="sh-top"><h3>שאל את אבוקי</h3><button class="chip" data-a="aiConn" style="${aiKey()||window.claude?'background:var(--lime2);color:#3f8a24':''}">${aiKey()||window.claude?'🟢 לייב':'⚡ חבר AI'}</button><button class="chip" data-a="topics">📚 נושאים</button>${S.chat.length?`<button class="chip" data-a="chatClr" style="margin-inline-start:auto">שיחה חדשה</button>`:''}<button class="x" data-a="close" aria-label="סגירה">${IC.x}</button></div>
 <div id="chatLog" class="chatlog"></div><div class="chatin"><textarea id="chatIn" rows="1" placeholder="שאל כל שאלה על תזונה, כושר, צום, הגוף..." maxlength="600"></textarea><button class="vmic" data-a="chatMic" aria-label="דיבור">🎤</button><button class="btn" data-a="chatSend" aria-label="שלח" style="width:auto;flex:none;padding:0 16px">שלח</button></div>
@@ -12174,7 +12187,8 @@ function chqToday(){const d=dayN_();const a=CHQ_ALL.slice();const out=[];for(let
 function cFacts(ds){ds=ds||today();const day=getDayLocal(ds),c=calc(),t=dayTotals(day),B=c.budget+exKcal(day)+cheatBonus(ds);let sc=null;try{sc=dScore(ds)}catch(e){}return {day,c,t,B,left:B-t.k,sc,steps:day.steps||0,water:day.water||0,ex:day.ex||[]}}
 function wInfo(){const W=(S.weights||[]).slice().sort((a,b)=>a.d<b.d?-1:1),p=S.profile||{},cur=W.length?W[W.length-1].w:p.w0,w0=+p.w0||cur;
  const old=W.filter(x=>diffDays(x.d,today())>=14&&diffDays(x.d,today())<=35);let rate=null;if(old.length){const o=old[old.length-1];rate=(o.w-cur)/(diffDays(o.d,today())/7)}return {cur,w0,lost:w0-cur,goal:+p.goal||0,rate,last:W[W.length-1]}}
-function chatAct(q){const n=String(q||'').replace(/(\d)[.,](\d)/g,'$1\u2024$2').replace(/[?!.,"׳'״:;()]/g,' ').replace(/\u2024/g,'.').replace(/\s+/g,' ').trim(),out=(a,sug)=>({a,sug:sug||[]});let m;
+function chatAct(q){if(/^(🔑 ?)?(החלפת|להחליף|החלף|תחליף|חיבור|לחבר|חבר) (את ה)?(מפתח|ה?AI)/.test(String(q||'').trim())){setTimeout(()=>{try{closeSheet();openAIConnect()}catch(e){}},400);return {a:'פותח את מסך חיבור ה-AI – שם אפשר להדביק מפתח חדש 🔑',sug:[]}}
+const n=String(q||'').replace(/(\d)[.,](\d)/g,'$1\u2024$2').replace(/[?!.,"׳'״:;()]/g,' ').replace(/\u2024/g,'.').replace(/\s+/g,' ').trim(),out=(a,sug)=>({a,sug:sug||[]});let m;
  if((m=n.match(/^(שתיתי|הוסף|תוסיף|תרשום|רשום)( עוד)? (כוס|כוסות|\d+ כוסות|בקבוק|\d+ ?(מל|מ ל|מיליליטר)|חצי ליטר|ליטר)( מים)?$/))){const t=m[3];let ml=250;const k=t.match(/^(\d+) כוסות/);if(k)ml=+k[1]*250;else if(/בקבוק|חצי ליטר/.test(t))ml=500;else if(t==='ליטר')ml=1000;else{const z=t.match(/^(\d+)/);if(z)ml=+z[1]}
   const day=getDayLocal(today());day.water=(day.water||0)+ml;try{sfx('water')}catch(e){}saveDay(today());checkBadges();render();return out(`💧 נרשמו ${ml} מ״ל. שתית היום ${r0(day.water)} מתוך ${r0(waterGoal())} מ״ל.`)}
  if((m=n.match(/(שקלתי|נשקלתי|נשקלתי היום|המשקל היום|אני שוקל|שוקל היום)\s*(\d{2,3}(\.\d{1,2})?)/))){const w=+m[2];if(w<35||w>300)return null;const d=today();S.weights=(S.weights||[]).filter(x=>x.d!==d);S.weights.push({d,w});try{award('wt:'+d,20,'שקילה')}catch(e){}saveState();checkBadges();render();const W=wInfo();return out(`⚖️ נרשם: ${r1(w)} ק״ג היום.${W.lost>0?` מההתחלה ירדת ${r1(W.lost)} ק״ג 🎉`:''}`,['כמה ירדתי?'])}
@@ -12216,14 +12230,18 @@ function chatDaily(){S.chat=S.chat||[];const t=today();if(S.chatDay===t)return;S
  const rec=y.t.n?`📊 אתמול: ${r0(y.t.k)} מתוך ${r0(y.B)} קק״ל${y.left>=0?' ✅':''} · ${r0(y.steps).toLocaleString('he-IL')} צעדים${y.sc?` · ציון ${y.sc.s}`:''}`:'📊 אתמול לא נרשם אוכל – היום מתחילים מחדש 💚';
  S.chat.push({r:'a',daily:1,t:`${greet()} ${nm}! 🥑 העדכון היומי של אבוקי:\n${rec}\n🧠 עובדה של היום: ${(F_=>F_[d%F_.length])(DF_())}\n🎯 אתגר היום: ${(C_=>C_[d%C_.length])(DC_()).replace(/^היום: /,'')}${KBD.length?`\n🆕 חדש במאגר: ${KBD.slice(-3).map(e=>e.t).join(' · ')}`:''}\n💡 טיפ: ${tp[1]}`,s:chqToday().slice(0,3)});S.chat=S.chat.slice(-40);saveState()}
 async function chatSend(q){q=(q||'').trim();if(!q||CH.busy)return;S.chat=S.chat||[];S.chat.push({r:'u',t:q.slice(0,2500)});S.chat=S.chat.slice(-40);saveState();const inp=$('#chatIn');if(inp)inp.value='';
- const it=chatAct(q)||chatIntent(q);if(it){CH.busy=true;chatRender();await new Promise(r=>setTimeout(r,350+Math.random()*300));CH.busy=false;S.chat.push({r:'a',t:it.a,s:it.sug||[]});S.chat=S.chat.slice(-40);saveState();chatRender();return}
- const kb=kbAnswer(q,CH.lastT);if(kb.t)CH.lastT=kb.t;let sample=null;
+ const aiOn=!!(aiKey()||(window.claude&&claude.use)),wc=q.split(/\s+/).length,long=wc>9||/\n/.test(q),past=/(אתמול|שלשום|אמש|לפני יומיים|ביום (ראשון|שני|שלישי|רביעי|חמישי|שישי)|בשבת)/.test(q),askOp=/(מה דעתך|מה אתה אומר|תנתח|נתח|תבדוק|זה טוב|זה בסדר|איך זה|תן לי חוות דעת|חוות דעת|ביקורת|מה לשפר|איפה טעיתי|הייתי בסדר)/.test(q);
+ let it=null;if(!(past&&(long||askOp))&&!(askOp&&long)&&!(aiOn&&long&&!/^(אכלתי|שתיתי|שקלתי|רשום|תרשום|הוסף|תוסיף)/.test(q.trim())))it=chatAct(q);const foodish=long&&(past||askOp);if(!it&&!(aiOn&&long)&&!foodish)it=chatIntent(q);
+ if(!it&&!aiOn){const vp=voiceParse(q.replace(/(אתמול|שלשום|אמש)/g,' '));if(vp.items.length>=2||(vp.items.length&&(past||askOp)))it=chatFoodOp(vp,past)}
+ if(it){CH.busy=true;chatRender();await new Promise(r=>setTimeout(r,350+Math.random()*300));CH.busy=false;S.chat.push({r:'a',t:it.a,s:it.sug||[]});S.chat=S.chat.slice(-40);saveState();chatRender();return}
+ const kb=long&&aiOn?{a:'',t:''}:kbAnswer(q,CH.lastT);if(kb.t)CH.lastT=kb.t;let sample=null;
  try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}if(!sample){const key=aiKey();if(key)sample=aiSampler(key)}
  if(!sample){CH.busy=true;chatRender();await new Promise(r=>setTimeout(r,450+Math.random()*350));CH.busy=false;S.chat.push({r:'a',t:kb.a,s:kb.sug||[]});S.chat=S.chat.slice(-40);saveState();chatRender();return}
  CH.kb=kb;
  CH.busy=true;chatRender();CH.ctl=new AbortController();
  const hist=S.chat.slice(-12).map(m=>(m.r==='u'?'משתמש: ':'אבוקי: ')+m.t).join('\n');
- const prompt=`אתה "${MN()}", המאמן האישי החם והמצחיק באפליקציית ההרזיה "קליל". אתה עונה בעברית פשוטה, קצרה ומעשית (עד 120 מילים, אפשר נקודות קצרות), בגובה העיניים ובלי להטיף.
+ const prompt=`אתה "${MN()}", המאמן האישי החם והמצחיק באפליקציית ההרזיה "קליל". אתה עונה בעברית פשוטה ומעשית, בגובה העיניים ובלי להטיף. תשובה רגילה עד 120 מילים; ניתוח של יום או ארוחה עד 220 מילים.
+קודם כל תבין מה המשתמש באמת שאל או שלח, ותענה בדיוק על זה – לא על נושא כללי. אם הוא שלח רשימה של מה שאכל (היום, אתמול או יום אחר): עבור על המאכלים עצמם בשמם, תן הערכת קלוריות וחלבון כוללת, השווה לתקציב שלו, ציין 2–3 דברים טובים ו-2–3 דברים לשיפור עם החלפות קונקרטיות, ותן ציון 1–10 ליום מבחינת ירידה במשקל. אם הוא שואל על אתמול – השתמש בנתוני אתמול שבהמשך.
 אתה מומחה לתזונה, כושר, צום לסירוגין, שינה, שתייה ותהליכים בגוף. הסבר "למה" בצורה פשוטה, ותן המלצה פרקטית אחת לפחות. השתמש בנתונים של המשתמש כשזה רלוונטי.
 בשאלות רפואיות: תן מידע כללי בלבד. אם יש סימני אזהרה (כאב, דם, חום, צמא קיצוני יחד עם השתנה מרובה, סחרחורת, כאבים בחזה, ירידה חדה בלי הסבר) — אמור בבירור לפנות לרופא. אל תאבחן ואל תמליץ על תרופות או מינונים.
 ${chatCtx()}
@@ -12232,7 +12250,7 @@ ${CH.kb&&CH.kb.t?'ידע רקע מהמאגר של האפליקציה (השתמש
 ${hist}
 החזר JSON בלבד: {"a":"התשובה שלך"}`;
  try{const r=await sample.json(prompt,{signal:CH.ctl.signal});const a=String(r&&(r.a||r.answer)||'').trim()||'לא הצלחתי לנסח תשובה. נסה לשאול שוב.';S.chat.push({r:'a',t:a.slice(0,2000)})}
- catch(e){const c=e&&e.code;if(c!=='cancelled'){const k=CH.kb||kbAnswer(q,CH.lastT);S.chat.push({r:'a',t:(c==='rate_limited'?'(ה-AI עמוס כרגע, אז עניתי מהמאגר)\n\n':c==='bad_key'?'(מפתח ה-AI לא תקין, אז עניתי מהמאגר)\n\n':'(אין חיבור ל-AI כרגע, אז עניתי מהמאגר)\n\n')+k.a,s:k.sug||[]})}}
+ catch(e){const c=e&&e.code;if(c!=='cancelled'){const k=CH.kb||kbAnswer(q,CH.lastT);const dm=e&&e.msg?` – ${e.msg}`:'';if(!k.a){const vp=voiceParse(q.replace(/(אתמול|שלשום|אמש)/g,' '));if(vp.items.length){const fo=chatFoodOp(vp,/(אתמול|שלשום|אמש)/.test(q));k.a=fo.a}}S.chat.push({r:'a',t:(c==='rate_limited'?'(ה-AI עמוס כרגע – המכסה החינמית לדקה/יום נגמרה. עניתי מהמאגר)\n\n':c==='bad_key'?`(מפתח ה-AI לא עובד${dm}. אפשר להחליף מפתח למטה. עניתי מהמאגר)\n\n`:`(ה-AI לא ענה${dm}. עניתי מהמאגר)\n\n`)+(k.a||'נסה לשאול שוב בעוד רגע.'),s:['🔑 החלפת מפתח AI'].concat(k.sug||[]).slice(0,4)})}}
  CH.busy=false;S.chat=S.chat.slice(-40);saveState();chatRender()}
 /* ===== שעת אכילה ומתוזמנים ===== */
 const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -13034,7 +13052,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=138;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=139;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -13207,15 +13225,15 @@ function keyForm(withImg){return `<div class="card"><b>חיבור ה-AI באפל
 <input type="text" id="keyIn" placeholder="sk-ant-..." style="direction:ltr" autocomplete="off"><div class="btns"><button class="btn" data-a="keySave" data-img="${withImg?1:0}">שמור ונתח</button></div></div>`}
 async function shrink(file){try{const bm=await createImageBitmap(file);const sc=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
  catch(e){return await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)})}}
-const GEM_MODELS=['gemini-flash-latest','gemini-flash-lite-latest','gemini-2.5-flash'];
+const GEM_MODELS=['gemini-flash-latest','gemini-3.8-flash','gemini-flash-lite-latest','gemini-2.5-flash'];
 async function gemJson(prompt,opt,key){const parts=[{text:prompt+'\nהחזר JSON בלבד.'}];if(opt.images&&opt.images[0])parts.push({inline_data:{mime_type:'image/jpeg',data:await shrink(opt.images[0])}});
  const mi=+(ls.get('kl_gm')||0);let last=null;
  for(let i=0;i<GEM_MODELS.length;i++){const m=GEM_MODELS[(mi+i)%GEM_MODELS.length];let r;
-  try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',signal:opt.signal,headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',temperature:.6}})})}
-  catch(e){throw{code:e&&e.name==='AbortError'?'cancelled':'upstream_error'}}
-  if(r.status===404){last={code:'upstream_error'};continue}
-  if(r.status===400||r.status===401||r.status===403){let t='';try{t=await r.text()}catch(_){}if(/API_KEY|key/i.test(t)){ls.set('kl_key',null);throw{code:'bad_key'}}last={code:'upstream_error'};continue}
-  if(r.status===429)throw{code:'rate_limited'};if(!r.ok){last={code:'upstream_error'};continue}
+  try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',signal:opt.signal,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',temperature:.6}})})}
+  catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled'};last={code:'network',msg:'אין גישה לשרת של גוגל (אינטרנט/חסימה)'};continue}
+  if(r.status===404){last={code:'upstream_error',msg:'המודל '+m+' לא נמצא'};continue}
+  if(r.status===400||r.status===401||r.status===403){let t='';try{t=await r.text()}catch(_){}if(/API_KEY_INVALID|API key not valid|invalid api key|UNAUTHENTICATED/i.test(t))throw{code:'bad_key',msg:'גוגל דחתה את המפתח'};let em='';try{em=JSON.parse(t).error.message}catch(_){}last={code:'upstream_error',msg:r.status+' '+(em||'').slice(0,140)};continue}
+  if(r.status===429)throw{code:'rate_limited'};if(!r.ok){last={code:'upstream_error',msg:'שגיאה '+r.status};continue}
   ls.set('kl_gm',(mi+i)%GEM_MODELS.length);const j=await r.json();const t=((j.candidates||[])[0]||{}).content;const tx=((t&&t.parts)||[]).map(p=>p.text||'').join('');const a=tx.indexOf('{'),b=tx.lastIndexOf('}');if(a<0)throw{code:'upstream_error'};return JSON.parse(tx.slice(a,b+1))}
  throw last||{code:'upstream_error'}}
 function isGemKey(k){k=String(k||'');return k.startsWith('AIza')||k.startsWith('AQ.')}
