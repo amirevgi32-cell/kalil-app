@@ -1,7 +1,7 @@
 {
- "html": 139,
+ "html": 140,
  "apk": 20,
  "name": "2.0.0",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/ad29c025eb4121e4e651982bc7eb192e780b4086/eliran/index.html",
- "notes": "אבוקי: מנתח רשימת אוכל (גם של אתמול) במקום תשובה כללית; AI מקבל נתוני אתמול ושבוע; חיבור גוגל בכותרת x-goog-api-key, מודל gemini-3.8-flash, הודעת שגיאה מפורטת וכפתור החלפת מפתח"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/516ed978562083321d2f45ba04d3d55bb99b1732/eliran/index.html",
+ "notes": "אבוקי: עונה על כל תאריך (6.12, ביום ראשון, שלשום) עם פירוט הארוחות; ה-AI מקבל את נתוני היום שנשאל; מגבלת 30 שניות כדי שלא ייתקע"
 }
