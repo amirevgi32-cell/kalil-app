@@ -1,7 +1,7 @@
 {
- "html": 138,
+ "html": 139,
  "apk": 20,
  "name": "2.0.0",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/21f5069b34467fd6cbf741e44a6332cb689a8102/eliran/index.html",
- "notes": "מים: כפתור בקבוק 1.5 ליטר, ותיקון דיבור '1.5 ליטר' / 'ליטר וחצי' / 'חצי ליטר'"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/ad29c025eb4121e4e651982bc7eb192e780b4086/eliran/index.html",
+ "notes": "אבוקי: מנתח רשימת אוכל (גם של אתמול) במקום תשובה כללית; AI מקבל נתוני אתמול ושבוע; חיבור גוגל בכותרת x-goog-api-key, מודל gemini-3.8-flash, הודעת שגיאה מפורטת וכפתור החלפת מפתח"
 }
