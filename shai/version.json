@@ -1,8 +1,8 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "ייצוא: בחירת חודש ושנה, שנה שלמה, וסיכום חודשי (PDF + CSV שורה לכל חודש)",
+ "notes": "צום: רישום אוכל בלי שעה (או ליום אחר) כבר לא סוגר את הצום; כפתור 'המשך את הצום' עד 12 שעות אחרי סגירה",
  "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
- "html": 147,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/090da2183ab9e6c6a9f42ba188df03850d9c04a6/shai/index.html"
+ "html": 148,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/d3b5653ceb4132153c78aee9f0c7c35155615541/shai/index.html"
 }
