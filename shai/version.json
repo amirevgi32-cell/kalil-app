@@ -1,8 +1,8 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "צום: רישום אוכל בלי שעה (או ליום אחר) כבר לא סוגר את הצום; כפתור 'המשך את הצום' עד 12 שעות אחרי סגירה",
+ "notes": "סריקת באגים: דוח מתחיל מהיום הראשון עם נתונים, מינוס/חיצים/סדר ערכים בדוח, דיבור לא ממציא מאכל ממילים לא מוכרות, כמות 0 ושעה לא חוקית נדחות, תאריך לא קיים, אימון/שתייה ליום קודם בשעה נכונה",
  "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
- "html": 148,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/d3b5653ceb4132153c78aee9f0c7c35155615541/shai/index.html"
+ "html": 149,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/dc6fb94e69dadec8b6aea51f5883a8f62c56fd36/shai/index.html"
 }
