@@ -1,8 +1,8 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "נעילה: כשהנעילה פעילה אין יותר קוד כניסה כפול – רק קוד/טביעת אצבע, וננעל בכל יציאה",
+ "notes": "אחוז שומן: מודל הרכב גוף (שומן מול מסה רזה לפי אימוני כוח), אפשרות לרשום מדידה אמיתית, טווחים לפי גיל",
  "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
- "html": 154,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/9f407aa2bf2ee49269e229cdfce8860e6fc79ffa/shai/index.html"
+ "html": 155,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/707bed8b1beee0ad2cb99b109ce6efa599d5d64e/shai/index.html"
 }
