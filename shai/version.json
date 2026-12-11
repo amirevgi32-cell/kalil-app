@@ -1,8 +1,8 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "מסע המשקל: BMI ואחוז שומן משוער בכל נקודה",
+ "notes": "נעילה: כשהנעילה פעילה אין יותר קוד כניסה כפול – רק קוד/טביעת אצבע, וננעל בכל יציאה",
  "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
- "html": 153,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/841a5de85530791d5af2f309abed5feca5b3bd4c/shai/index.html"
+ "html": 154,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/9f407aa2bf2ee49269e229cdfce8860e6fc79ffa/shai/index.html"
 }
