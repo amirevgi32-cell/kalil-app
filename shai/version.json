@@ -1,8 +1,8 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "סריקת באגים: דוח מתחיל מהיום הראשון עם נתונים, מינוס/חיצים/סדר ערכים בדוח, דיבור לא ממציא מאכל ממילים לא מוכרות, כמות 0 ושעה לא חוקית נדחות, תאריך לא קיים, אימון/שתייה ליום קודם בשעה נכונה",
+ "notes": "אבוקי למד היום: פירות הדר בחורף, הארוחה האחרונה לפני הצום, מדרגות, מזרן וכרית, נסיעות ארוכות, בגדים שנהיים גדולים",
  "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
- "html": 149,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/dc6fb94e69dadec8b6aea51f5883a8f62c56fd36/shai/index.html"
+ "html": 150,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/03ca8bbd04c5d92b98e71b9a18764cedcca7b36f/shai/index.html"
 }
