@@ -9562,7 +9562,11 @@ const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diffDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const heDate=(s,o)=>pd(s).toLocaleDateString('he-IL',o||{weekday:'long',day:'numeric',month:'long'});
 const norm=s=>s.replace(/["'׳״\-\/()]/g,' ').replace(/\s+/g,' ').trim();
-const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KL_INST=Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{if(!document.hidden||!localStorage.getItem('kl_inst'))localStorage.setItem('kl_inst',KL_INST)}catch(e){}
+function klMine(){try{const o=localStorage.getItem('kl_inst');return !o||o===KL_INST}catch(e){return true}}
+function klStale(){if(window.__klStale)return;window.__klStale=1;try{document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:100001;background:#fff;display:flex;align-items:center;justify-content:center;font:18px sans-serif;text-align:center;padding:24px" dir="rtl">🔄 קליל נפתח מחדש – טוען את הנתונים העדכניים…</div>')}catch(e){}setTimeout(()=>location.reload(),300)}
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{if(k!=='kl_inst'&&!klMine()){if(!document.hidden)klStale();return}localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!klMine())klStale()});window.addEventListener('storage',e=>{if(e.key==='kl_inst'&&e.newValue&&e.newValue!==KL_INST&&!document.hidden)klStale()});
 const IC={trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg>',prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>',
 user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
@@ -13386,7 +13390,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=165;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=166;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
