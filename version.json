@@ -1,7 +1,7 @@
 {
- "html": 163,
+ "html": 164,
  "apk": 22,
  "name": "2.2.0",
- "notes": "אימון פעיל: הודעה אחת בלבד עם זמן אימון ושעת התחלה; בלי התראות אבן דרך נפרדות",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/e7cd3180a57d819ed856bb807c9a7f28c8ccc2e0/index.html"
+ "notes": "אימון פעיל: שעון עצר גדול (דקות ושניות) בהודעה ובמסך הנעילה – דורש התקנת 2.3.0",
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/d365e39935cf886ce991496c228a347e8f1d9849/index.html"
 }
