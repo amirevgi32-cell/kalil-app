@@ -1,7 +1,7 @@
 {
- "html": 162,
+ "html": 163,
  "apk": 22,
  "name": "2.2.0",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/a3c084c694de04f16d151786fe2afc622b1f43c2/dorin/index.html",
- "notes": "התראת אבן דרך באימון (כל 15 דק׳) מופיעה כ'🏅 30 דקות של הליכה – כל הכבוד!' ולא כאימון פעיל שני"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/e7cd3180a57d819ed856bb807c9a7f28c8ccc2e0/dorin/index.html",
+ "notes": "אימון פעיל: הודעה אחת בלבד עם זמן אימון ושעת התחלה; בלי התראות אבן דרך נפרדות"
 }
