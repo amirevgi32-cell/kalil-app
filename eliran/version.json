@@ -1,7 +1,7 @@
 {
- "html": 164,
+ "html": 165,
  "apk": 23,
  "name": "2.3.0",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/d365e39935cf886ce991496c228a347e8f1d9849/eliran/index.html",
- "notes": "אימון פעיל: שעון עצר גדול (דקות ושניות) בהודעה ובמסך הנעילה – דורש התקנת 2.3.0"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/9363925e5a422244c2bf998af29c9a99f39bee5e/eliran/index.html",
+ "notes": "תקציב יומי: תוספת פעילות בלי ספירה כפולה (צעדי אימון לא נספרים שוב, בלי אפטר־ברנר), ורק מחצית מהשריפה נוספת לתקציב"
 }
