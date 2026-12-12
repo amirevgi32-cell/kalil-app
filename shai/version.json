@@ -1,8 +1,8 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "🔬 הגוף שלי במסע: מה יקרה בגוף ביעד לפי הנתונים שלך, מה כבר השתנה, ו־20 שיעורים על תהליכי הגוף",
+ "notes": "תיקון: כפתור תמונות ההתקדמות פתח בטעות את 'הגוף שלי במסע'",
  "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
- "html": 157,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/0fcc502efb23b08291f2b97c66ed52e2c3549764/shai/index.html"
+ "html": 158,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/a99fe47eb72103acf11bff7d8f12101483962de3/shai/index.html"
 }

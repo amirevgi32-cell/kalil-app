@@ -1,7 +1,7 @@
 {
- "html": 157,
+ "html": 158,
  "apk": 21,
  "name": "2.1.0",
- "notes": "🔬 הגוף שלי במסע: מה יקרה בגוף ביעד לפי הנתונים שלך, מה כבר השתנה, ו־20 שיעורים על תהליכי הגוף",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/0fcc502efb23b08291f2b97c66ed52e2c3549764/index.html"
+ "notes": "תיקון: כפתור תמונות ההתקדמות פתח בטעות את 'הגוף שלי במסע'",
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/a99fe47eb72103acf11bff7d8f12101483962de3/index.html"
 }
