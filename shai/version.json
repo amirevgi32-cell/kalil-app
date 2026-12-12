@@ -2,8 +2,8 @@
  "versionCode": 4,
  "versionName": "1.3",
  "notes": "אימון פעיל: שעון עצר גדול (דקות ושניות) בהודעה ובמסך הנעילה – דורש התקנת 2.3.0",
- "apk": 22,
+ "apk": 23,
  "html": 164,
  "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/d365e39935cf886ce991496c228a347e8f1d9849/shai/index.html",
- "name": "2.2.0"
+ "name": "2.3.0"
 }
