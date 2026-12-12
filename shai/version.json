@@ -1,8 +1,8 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "תיקון: כפתור תמונות ההתקדמות פתח בטעות את 'הגוף שלי במסע'",
+ "notes": "תמונות התקדמות: גלילה בין התמונות – החלקה, חיצים ומונה",
  "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
- "html": 158,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/a99fe47eb72103acf11bff7d8f12101483962de3/shai/index.html"
+ "html": 159,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/a97fd44da987f75fc4d0c3716f2c4b1eeb42d2f1/shai/index.html"
 }
