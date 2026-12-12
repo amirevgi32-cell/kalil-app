@@ -10137,21 +10137,22 @@ function ntBuild(){const N=ntSet(),out=[],now=Date.now(),t=today(),nm=(S.profile
   {const at=atTime(addDays(t,1),'20:30');const L=(S.weights||[]).slice().sort((a,b)=>a.d<b.d?-1:1).pop();if(L&&diffDays(L.d,addDays(t,1))>=7)out.push({at,t:'⚖️ עבר שבוע מהשקילה האחרונה',x:'מחר בבוקר – שקילה. ככה התחזית והתקציב מתעדכנים.',id:163})}}
  return {r:out.sort((a,b)=>a.at-b.at).slice(0,200),f:F}}
 let NTD=0;function ntSync(now){if(!ntApk())return;clearTimeout(NTD);NTD=setTimeout(()=>{try{const B=ntBuild();KalilNative.setAlarms('r',JSON.stringify(B.r));KalilNative.setAlarms('f',JSON.stringify(B.f))}catch(e){}},now?0:1500)}
-const liveTxt=(st,km,kc)=>`👟 ${r0(st).toLocaleString('he-IL')} צעדים${km>0?` · 📍 ${r1(km)} ק״מ`:''} · 🔥 ${r0(kc)} קק״ל${(()=>{try{const c=WM.on?WM.cur:(MUS.on?MUS.cur:null);return c&&c.t?`\n🎵 ${c.t}`:''}catch(e){return ''}})()}`;
+const fmtT=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?`${h}:${String(m).padStart(2,'0')} ש׳`:`${m} דק׳`};
+const liveTxt=(st,km,kc,sec,t0)=>`${sec!=null?`⏱️ ${fmtT(sec)} · התחלה ${hhmm(t0||Date.now()-sec*1000)}\n`:''}👟 ${r0(st).toLocaleString('he-IL')} צעדים${km>0?` · 📍 ${r1(km)} ק״מ`:''} · 🔥 ${r0(kc)} קק״ל${(()=>{try{const c=WM.on?WM.cur:(MUS.on?MUS.cur:null);return c&&c.t?`\n🎵 ${c.t}`:''}catch(e){return ''}})()}`;
 function walkMarks(cur,rate,sec0,title,base){const out=[],sum=ntSet().walk.on;
  for(let m=2;m<=240;m+=2){const tsec=m*60;if(tsec<=sec0)continue;const dt=tsec-sec0,at=Date.now()+dt*1000,st=cur.st+rate.st*dt,km=cur.km+rate.km*dt,kc=cur.kc+rate.kc*dt;
-  out.push({at,t:title,x:liveTxt(st,km,kc),o:1,b:base,id:7});
-  if(sum&&m%15===0){const nm=String(title).replace(/^🟢 אימון פעיל · /,'');out.push({at:at+1500,t:`🏅 ${m>=60?Math.floor(m/60)+' ש׳'+(m%60?' ו־'+m%60+' דק׳':''):m+' דקות'} של ${nm} – כל הכבוד!`,x:`עד עכשיו: `+liveTxt(st,km,kc).split('\n')[0],id:150})}}
+  out.push({at,t:title,x:liveTxt(st,km,kc,tsec,base),o:1,b:base,id:7});
+  }
  return out}
 function freeLive(){const f=S.free;if(!f)return null;const a=FACT.find(x=>x[0]===f.cfg.id);if(!a)return null;return {a,rate:{st:freeSPM(f.cfg)/60,km:a[3]!=='fixed'?f.cfg.sp/3600:0,kc:netRate(f.cfg)}}}
 function nWalk(){if(!ntApk())return;const f=S.free;if(!f){return nWalkOff()}const L=freeLive();if(!L)return;freeAccum();const sec=freeSec();
  try{if(!f.run){KalilNative.ongoingOff();KalilNative.setAlarms('w','[]');return}const base=Date.now()-sec*1000,ti='🟢 אימון פעיל · '+L.a[1];
-  KalilNative.ongoing(ti,liveTxt(f.st||0,f.km||0,f.kc||0),base);
+  KalilNative.ongoing(ti,liveTxt(f.st||0,f.km||0,f.kc||0,sec),base);
   KalilNative.setAlarms('w',JSON.stringify(walkMarks({st:f.st||0,km:f.km||0,kc:f.kc||0},L.rate,sec,ti,base)))}catch(e){}}
-function nWalkLive(){const f=S.free;if(!f||!f.run||!ntApk())return;const L=freeLive();if(!L)return;try{KalilNative.ongoing('🟢 אימון פעיל · '+L.a[1],liveTxt(f.st||0,f.km||0,f.kc||0),Date.now()-freeSec()*1000)}catch(e){}}
+function nWalkLive(){const f=S.free;if(!f||!f.run||!ntApk())return;const L=freeLive();if(!L)return;try{KalilNative.ongoing('🟢 אימון פעיל · '+L.a[1],liveTxt(f.st||0,f.km||0,f.kc||0,freeSec()),Date.now()-freeSec()*1000)}catch(e){}}
 function nPlan(){if(!ntApk()||!PL_.on)return;try{const w=curW()||80,el=PL_.st.slice(0,PL_.i).reduce((a,x)=>a+(x.sec||0),0)+((PL_.st[PL_.i]||{}).sec||0)-PL_.left,base=Date.now()-el*1000,ti='🟢 אימון פעיל · '+FTYPE[PL_.type][0];
   const act=Object.entries(PL_.act||{}).reduce((a,[i,sec])=>a+sec/60*stepCad(PL_.st[i]),0),kc0=(PL_.type==='c'?4.3:5)*3.5*w/200;
-  KalilNative.ongoing(ti,liveTxt(act,act*.72/1000,kc0*el/60),base);
+  KalilNative.ongoing(ti,liveTxt(act,act*.72/1000,kc0*el/60,el),base);
   const rate=PL_.type==='c'?{st:100/60,km:100*.72/1000/60,kc:kc0/60}:{st:0,km:0,kc:kc0/60};
   KalilNative.setAlarms('w',JSON.stringify(walkMarks({st:act,km:act*.72/1000,kc:kc0*el/60},rate,el,ti,base)))}catch(e){}}
 function nWalkOff(){if(!ntApk())return;try{KalilNative.ongoingOff();KalilNative.setAlarms('w','[]')}catch(e){}}
@@ -13383,7 +13384,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=162;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=163;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
