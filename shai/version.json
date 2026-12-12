@@ -2,7 +2,8 @@
  "versionCode": 4,
  "versionName": "1.3",
  "notes": "אימון במסך נעול: המוזיקה ממשיכה, סטטוס האימון ושליטה במוזיקה במסך הנעילה (דורש עדכון התקנה 2.2.0)",
- "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
+ "apk": 22,
  "html": 160,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/c75d22e24325370881ddf44a6d5e76b71bb8ce0f/shai/index.html"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/c75d22e24325370881ddf44a6d5e76b71bb8ce0f/shai/index.html",
+ "name": "2.2.0"
 }
