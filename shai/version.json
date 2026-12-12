@@ -1,9 +1,9 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "תחזיות לפי הפעילות בפועל: צעדים ואימונים של 14 הימים האחרונים משנים את מועד ההגעה ליעד; אפשרות לעדכן רמת פעילות בפרופיל",
+ "notes": "התראת אבן דרך באימון (כל 15 דק׳) מופיעה כ'🏅 30 דקות של הליכה – כל הכבוד!' ולא כאימון פעיל שני",
  "apk": 22,
- "html": 161,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/e996e4665aca0fa27e006a4761fe58eded42c574/shai/index.html",
+ "html": 162,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/a3c084c694de04f16d151786fe2afc622b1f43c2/shai/index.html",
  "name": "2.2.0"
 }
