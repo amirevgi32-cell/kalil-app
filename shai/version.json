@@ -2,8 +2,8 @@
  "versionCode": 4,
  "versionName": "1.3",
  "notes": "הגנה מפני מחיקת נתונים: חלון ישן של קליל ברקע לא יכול יותר לדרוס נתונים חדשים (נטען מחדש אוטומטית)",
- "apk": 23,
+ "apk": 24,
  "html": 166,
  "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/2aa598b13d326311e0f0e549335d8515980a84a0/shai/index.html",
- "name": "2.3.0"
+ "name": "2.3.1"
 }
