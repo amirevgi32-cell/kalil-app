@@ -1,8 +1,8 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "תמונות התקדמות: גלילה בין התמונות – החלקה, חיצים ומונה",
+ "notes": "אימון במסך נעול: המוזיקה ממשיכה, סטטוס האימון ושליטה במוזיקה במסך הנעילה (דורש עדכון התקנה 2.2.0)",
  "apk": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/shai/shai-drums.apk",
- "html": 159,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/a97fd44da987f75fc4d0c3716f2c4b1eeb42d2f1/shai/index.html"
+ "html": 160,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/c75d22e24325370881ddf44a6d5e76b71bb8ce0f/shai/index.html"
 }
