@@ -10142,7 +10142,7 @@ const liveTxt=(st,km,kc)=>`👟 ${r0(st).toLocaleString('he-IL')} צעדים${km
 function walkMarks(cur,rate,sec0,title,base){const out=[],sum=ntSet().walk.on;
  for(let m=2;m<=240;m+=2){const tsec=m*60;if(tsec<=sec0)continue;const dt=tsec-sec0,at=Date.now()+dt*1000,st=cur.st+rate.st*dt,km=cur.km+rate.km*dt,kc=cur.kc+rate.kc*dt;
   out.push({at,t:title,x:liveTxt(st,km,kc),o:1,b:base,id:7});
-  if(sum&&m%15===0)out.push({at:at+1500,t:`${title} · ${m>=60?Math.floor(m/60)+' ש׳'+(m%60?' '+m%60+' ד׳':''):m+' דקות'}`,x:`⏱️ ${m} דק׳ · `+liveTxt(st,km,kc),id:150})}
+  if(sum&&m%15===0){const nm=String(title).replace(/^🟢 אימון פעיל · /,'');out.push({at:at+1500,t:`🏅 ${m>=60?Math.floor(m/60)+' ש׳'+(m%60?' ו־'+m%60+' דק׳':''):m+' דקות'} של ${nm} – כל הכבוד!`,x:`עד עכשיו: `+liveTxt(st,km,kc).split('\n')[0],id:150})}}
  return out}
 function freeLive(){const f=S.free;if(!f)return null;const a=FACT.find(x=>x[0]===f.cfg.id);if(!a)return null;return {a,rate:{st:freeSPM(f.cfg)/60,km:a[3]!=='fixed'?f.cfg.sp/3600:0,kc:netRate(f.cfg)}}}
 function nWalk(){if(!ntApk())return;const f=S.free;if(!f){return nWalkOff()}const L=freeLive();if(!L)return;freeAccum();const sec=freeSec();
@@ -13384,7 +13384,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=161;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=162;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
