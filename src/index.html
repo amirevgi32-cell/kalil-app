@@ -10139,7 +10139,7 @@ function ntBuild(){const N=ntSet(),out=[],now=Date.now(),t=today(),nm=(S.profile
  return {r:out.sort((a,b)=>a.at-b.at).slice(0,200),f:F}}
 let NTD=0;function ntSync(now){if(!ntApk())return;clearTimeout(NTD);NTD=setTimeout(()=>{try{const B=ntBuild();KalilNative.setAlarms('r',JSON.stringify(B.r));KalilNative.setAlarms('f',JSON.stringify(B.f))}catch(e){}},now?0:1500)}
 const fmtT=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?`${h}:${String(m).padStart(2,'0')} ש׳`:`${m} דק׳`};
-const liveTxt=(st,km,kc,sec,t0)=>`${sec!=null?`⏱️ ${fmtT(sec)} · התחלה ${hhmm(t0||Date.now()-sec*1000)}\n`:''}👟 ${r0(st).toLocaleString('he-IL')} צעדים${km>0?` · 📍 ${r1(km)} ק״מ`:''} · 🔥 ${r0(kc)} קק״ל${(()=>{try{const c=WM.on?WM.cur:(MUS.on?MUS.cur:null);return c&&c.t?`\n🎵 ${c.t}`:''}catch(e){return ''}})()}`;
+const liveTxt=(st,km,kc,sec,t0)=>`${sec!=null?`🕑 התחלה ${hhmm(t0||Date.now()-sec*1000)} · ${fmtT(sec)}\n`:''}👟 ${r0(st).toLocaleString('he-IL')} צעדים${km>0?` · 📍 ${r1(km)} ק״מ`:''} · 🔥 ${r0(kc)} קק״ל${(()=>{try{const c=WM.on?WM.cur:(MUS.on?MUS.cur:null);return c&&c.t?`\n🎵 ${c.t}`:''}catch(e){return ''}})()}`;
 function walkMarks(cur,rate,sec0,title,base){const out=[],sum=ntSet().walk.on;
  for(let m=2;m<=240;m+=2){const tsec=m*60;if(tsec<=sec0)continue;const dt=tsec-sec0,at=Date.now()+dt*1000,st=cur.st+rate.st*dt,km=cur.km+rate.km*dt,kc=cur.kc+rate.kc*dt;
   out.push({at,t:title,x:liveTxt(st,km,kc,tsec,base),o:1,b:base,id:7});
@@ -13385,7 +13385,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=163;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=164;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
