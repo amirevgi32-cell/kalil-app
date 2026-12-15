@@ -13036,7 +13036,7 @@ setTimeout(()=>{try{if(S.profile&&hcAvail()&&!hcOn()&&(!S.hcAsked||diffDays(S.hc
 
 const UNDO={fn:null,t:0};function showUndoMsg(txt){UNDO.fn=null;$('#undoT').textContent=txt;$('#undo').querySelector('button').classList.add('hide');$('#undo').classList.remove('hide');clearTimeout(UNDO.t);UNDO.t=setTimeout(()=>{$('#undo').classList.add('hide');$('#undo').querySelector('button').classList.remove('hide')},7000)}
 function showUndo(txt,fn){UNDO.fn=fn;$('#undo').querySelector('button').classList.remove('hide');$('#undoT').textContent=txt;$('#undo').classList.remove('hide');clearTimeout(UNDO.t);UNDO.t=setTimeout(()=>{$('#undo').classList.add('hide');UNDO.fn=null},6000)}
-async function getSampler(){let s=null;try{s=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}if(s)return s;const key=ls.get('kl_key');return key?{json:(p,o)=>apiJson(p,o,key)}:null}
+async function getSampler(){let s=null;try{s=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}if(s)return s;const key=ls.get('kl_key');return key?aiSampler(key):null}
 async function scanLabel(file){openAdd(A.meal);const res=$('#res');const smp=await getSampler();
  if(!smp){res.innerHTML='<div class="empty" style="padding:16px 0">קריאת תוויות דורשת AI. בגרסת Claude זה עובד אוטומטית; באפליקציה לאנדרואיד צריך מפתח API (נכנסים דרך "צלם צלחת").</div>';return}
  res.innerHTML='<div style="text-align:center;padding:20px"><div class="spin"></div><p class="muted">קורא את התווית...</p></div>';
@@ -13533,7 +13533,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=169;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=170;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -13703,7 +13703,7 @@ k=קלוריות, p=חלבון, c=פחמימה, f=שומן, fi=סיבים, s=ס�
   AI.items=it;AI.note=String(res&&res.note||'').slice(0,200);AI.op=String(res&&res.op||'').slice(0,500);const arr=x=>(Array.isArray(x)?x:[]).map(v=>String(v).slice(0,160)).slice(0,3);AI.good=arr(res&&res.good);AI.tip=arr(res&&res.tip).slice(0,2);if(withImg){S.aw.photo=1;saveState();checkBadges()}renderAI()}
  catch(e){const c=e&&e.code;if(c==='cancelled'){box.innerHTML='';return}box.innerHTML=`<p class="small" style="color:var(--red)">${c==='not_granted'||c==='sampling_disabled'?'לא ניתן אישור לשימוש ב-AI.':c==='rate_limited'?'יותר מדי בקשות כרגע. נסה שוב בעוד רגע.':c==='image_rejected'?'התמונה לא התקבלה. נסה תמונה אחרת.':c==='images_unavailable'?'שליחת תמונות לא זמינה כאן — נסה לתאר במילים.':c==='bad_key'?'מפתח ה-API לא תקין. נסה שוב עם מפתח אחר.':'משהו השתבש. נסה שוב.'}</p>`}}
 function keyForm(withImg){return `<div class="card"><b>חיבור ה-AI באפליקציה</b><p class="small muted">כדי שה-AI יעבוד בתוך האפליקציה צריך מפתח אישי. <b>האפשרות החינמית:</b> מפתח Gemini של גוגל מ-aistudio.google.com (מתחיל ב-AQ. או AIza). אפשר גם מפתח בתשלום של Anthropic (מתחיל ב-sk-ant). המפתח נשמר רק בטלפון שלך.</p>
-<input type="text" id="keyIn" placeholder="sk-ant-..." style="direction:ltr" autocomplete="off"><div class="btns"><button class="btn" data-a="keySave" data-img="${withImg?1:0}">שמור ונתח</button></div></div>`}
+<input type="text" id="keyIn" placeholder="AQ.… (גוגל) או sk-ant-…" style="direction:ltr" autocomplete="off"><div class="btns"><button class="btn" data-a="keySave" data-img="${withImg?1:0}">שמור ונתח</button></div></div>`}
 async function shrink(file){try{const bm=await createImageBitmap(file);const sc=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
  catch(e){return await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)})}}
 const GEM_MODELS=['gemini-flash-latest','gemini-3.8-flash','gemini-flash-lite-latest','gemini-2.5-flash'];
@@ -13723,7 +13723,7 @@ function aiSampler(key){return{json:(p,o)=>(isGemKey(key)?gemJson(p,o,key):apiJs
 async function apiJson(prompt,opt,key){const content=[];if(opt.images&&opt.images[0])content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await shrink(opt.images[0])}});content.push({type:'text',text:prompt+'\nהחזר JSON בלבד, בלי טקסט נוסף.'});
  let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opt.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2000,messages:[{role:'user',content}]})})}
  catch(e){throw{code:e&&e.name==='AbortError'?'cancelled':'upstream_error'}}
- if(r.status===401){ls.set('kl_key',null);throw{code:'bad_key'}}if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{code:'upstream_error'};
+ if(r.status===401){throw{code:'bad_key',msg:'Anthropic דחתה את המפתח'}}if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{code:'upstream_error'};
  const j=await r.json();const t=(j.content||[]).map(x=>x.text||'').join('');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0)throw{code:'upstream_error'};return JSON.parse(t.slice(a,b+1))}
 function aiEntries(){return AI.items.map(x=>{const m=x.g/x.g0;return{fid:'',n:x.n,cat:x.cat,q:x.g,u:'g',un:'גרם',g:x.g,k:x.k0*m,p:x.p0*m,c:x.c0*m,f:x.f0*m,fi:x.fi0*m,s:x.s0*m}})}
 function aiCtx(){const day=getDayLocal(V.date),c=calc(),own=AI.tag?MEALS.reduce((a,[k])=>a+sum(day.meals[k].filter(e=>e.ai===AI.tag)).k,0):0;return{B:c.budget+actBonus(day)+cheatBonus(V.date),k:dayTotals(day).k-own}}
@@ -13934,7 +13934,7 @@ function initSplash(){const sp=$('#splash');if(!sp)return;const av=$('#spAvo');i
 initSplash();
 setTimeout(()=>{try{const d=today();if(S.fixC!==d&&d==='2026-11-26'){S.fixC=d;const L=S.fit.log.filter(z=>z.d===d&&z.t==='c'&&!z.as);if(L.length){const day=getDayLocal(d);if(!day.autoC){const st=Math.round(L.reduce((a,z)=>a+(z.min||15),0)*95);recompSteps(day);day.stepsExtra=(day.stepsExtra||0)+st;day.autoC=1;recompSteps(day);saveDay(d);render();setTimeout(()=>showUndoMsg('הוספתי '+st.toLocaleString('he-IL')+' צעדים מהאימון האירובי של הבוקר 👟'),1500)}}saveState()}}catch(e){}},2500);
 try{applyTheme()}catch(e){}{const f=$('#chatFab .cfa');if(f)f.innerHTML=avoki('happy')}
-window.__kl=()=>({actBonus,exKcal,actLive,jSim,PH,bfEst,chatDateOf,drkAdd,cafLvl,calc,daySum,addDays,rpMonthCsv,rpMonths,lkHash,lockShow,daySum,openDaySum,rpHtml,rpCsv,RP,jSim,openWJourney,addEntries,vTime,vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
+window.__kl=()=>({getSampler,actBonus,exKcal,actLive,jSim,PH,bfEst,chatDateOf,drkAdd,cafLvl,calc,daySum,addDays,rpMonthCsv,rpMonths,lkHash,lockShow,daySum,openDaySum,rpHtml,rpCsv,RP,jSim,openWJourney,addEntries,vTime,vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
 function seenNow(){try{if(!$('#splash'))localStorage.setItem('kl_seen',Date.now())}catch(e){}}
 setInterval(()=>{if(!document.hidden)seenNow()},60000);
 document.addEventListener('pointerdown',()=>{const t=+(localStorage.getItem('kl_seen')||0);if(Date.now()-t>30000)seenNow()},true);
