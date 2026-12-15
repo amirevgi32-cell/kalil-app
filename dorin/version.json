@@ -1,7 +1,7 @@
 {
- "html": 169,
+ "html": 170,
  "apk": 24,
  "name": "2.3.1",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/ad45518516e62ba289ff64462d66fc96b045aea0/dorin/index.html",
- "notes": "אבוקי למד היום: תפוח אדמה, ריכוז בזמן צום, שיווי משקל על רגל אחת, תנוחת שינה, אכילה מודעת, מה עושות הריאות"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/dc715507ecb5e6d29c9f76cc6920c588c9e4b9f4/dorin/index.html",
+ "notes": "תיקון: מפתח ה-AI של גוגל נמחק אחרי סריקת תווית – הסריקה שלחה אותו בטעות ל-Anthropic; מפתח כבר לא נמחק אוטומטית"
 }
