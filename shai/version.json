@@ -1,9 +1,9 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "📜 התהליך בגוף לפי הסדר: במקום מעקב איברים – ציר זמן מק״ג ראשון ועד היעד, מה קורה בגוף בכל שלב, עם תאריכים אמיתיים וצפויים",
+ "notes": "📜 פירוט לכל ק״ג: מה קורה בכלי דם, לב, כבד, לבלב, מעיים, כליות, ריאות, מפרקים, הורמונים, שומן ושריר ומטבוליזם – גם בכל שקילה",
  "apk": 24,
- "html": 181,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/b8f7f8237f90fb5f4fc38c4575ef1c9a3e801052/shai/index.html",
+ "html": 182,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/8259667228f1ca83225f2577a5fba5654d3b71cc/shai/index.html",
  "name": "2.3.1"
 }
