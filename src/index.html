@@ -14293,7 +14293,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=192;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=193;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -14490,6 +14490,7 @@ function aiCtx(){const day=getDayLocal(V.date),c=calc(),own=AI.tag?MEALS.reduce(
 function aiSync(){if(!AI.tag)return;const d=AI.d||V.date,day=getDayLocal(d);MEALS.forEach(([k])=>{day.meals[k]=day.meals[k].filter(e=>e.ai!==AI.tag)});
  const E=AI.undone?[]:aiEntries().map(e=>Object.assign(e,{ai:AI.tag}));
  if(!AI.logged&&E.length){AI.logged=1;const vd=V.date;V.date=d;addEntries(AI.m,E);V.date=vd}else{if(E.length)day.meals[AI.m].push(...E);saveDay(d);saveState()}render()}
+function aiLive(){const E=aiEntries(),t=sum(E),cx=aiCtx(),left=cx.B-cx.k-t.k;document.querySelectorAll('#aiBox .ai-row').forEach((row,i)=>{const sm=row.querySelector('.small');if(sm&&E[i])sm.textContent=`${r0(E[i].k)} קק״ל · ח ${r0(E[i].p)}`});const K=document.querySelectorAll('#aiBox .kbig');if(K[0])K[0].textContent=r0(t.k);if(K[1]){K[1].textContent=r0(Math.abs(left));K[1].style.color=left<0?'var(--pink)':'var(--lime)';const l=K[1].nextElementSibling;if(l)l.textContent=left<0?'קק״ל מעל התקציב אם תאכל':'קק״ל יישארו להיום'}}
 function renderAI(){const box=$('#aiBox');if(!box)return;if(!AI.items.length){if(AI.tag){aiSync();AI.tag=null}box.innerHTML=`<p>${esc(AI.note||'לא זיהיתי אוכל.')}</p>`;return}
  {const h=$('#aiTell');if(h)h.style.display='none'}const E=aiEntries(),r=scoreItems(E,AI.m),t=sum(E),cx=aiCtx(),left=cx.B-cx.k-t.k,mn=(MEALS.find(x=>x[0]===AI.m)||[,''])[1];
  box.innerHTML=`${AI.url?`<img class="photo" src="${AI.url}" alt="התמונה שצילמת" style="margin-top:10px;max-height:220px;object-fit:cover">`:''}
@@ -14676,7 +14677,9 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='eatT'){A.atStr
  if(t.id==='fdate'&&FR.cfg&&t.value){FR.cfg.d=t.value>today()?today():t.value;document.querySelectorAll('[data-a=fday]').forEach(x=>x.classList.toggle('on',x.dataset.d===FR.cfg.d));return}if(t.id==='fq'){FR.q=t.value;document.querySelectorAll('#fchips .chip').forEach(x=>x.classList.remove('on'));renderFList();return}
  if(t.id==='fsp'||t.id==='finc'){if(t.id==='fsp')FR.cfg.sp=+t.value;else FR.cfg.inc=+t.value;const a=$('#fspv');if(a)a.textContent=r1(FR.cfg.sp)+' קמ״ש';const p=$('#fpace');if(p)p.textContent=paceTxt(FR.cfg.sp);const i=$('#fincv');if(i)i.textContent=FR.cfg.inc+'%';freePrev();return}
  if(t.id==='flsp'&&S.free){freeAccum();S.free.cfg.sp=+t.value;const a=$('#flspv');if(a)a.textContent=r1(S.free.cfg.sp)+' קמ״ש';const p=$('#flpace');if(p)p.textContent=paceTxt(S.free.cfg.sp);return}if(t.id==='q'){A.q=t.value;renderRes()}else if(t.id==='qty'){A.qty=Math.max(0,+t.value||0);renderQ();preview()}else if(t.id==='exM')exPv();
- else if(t.dataset.ai!=null){const x=AI.items[+t.dataset.ai];if(x){x.g=Math.max(1,+t.value||1);clearTimeout(renderAI.t);renderAI.t=setTimeout(()=>{const pos=t.dataset.ai;renderAI();const el=document.querySelector(`[data-ai="${pos}"]`);if(el){el.focus();const v=el.value;el.value='';el.value=v}},700)}}});
+ else if(t.dataset.ai!=null){const x=AI.items[+t.dataset.ai],v=+t.value;if(x&&v>0){x.g=v;aiLive()}}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ai!=null){const x=AI.items[+t.dataset.ai];if(x&&!(+t.value>0))t.value=r0(x.g);setTimeout(()=>{const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.ai!=null)&&$('#aiBox')&&Date.now()-(V.pd||0)>700)renderAI()},60)}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#aiBox [data-a]'))V.pd=Date.now()},true);
 document.addEventListener('change',e=>{if(e.target.id==='exT')exPv()});
 $('#lbl').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)scanLabel(f)});
 $('#bpic').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)bodySave(f)});$('#pic').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;AI.file=f;if(AI.url)URL.revokeObjectURL(AI.url);AI.url=URL.createObjectURL(f);e.target.value='';runAI(true)});
@@ -14698,7 +14701,7 @@ function initSplash(){const sp=$('#splash');if(!sp)return;const av=$('#spAvo');i
 initSplash();
 setTimeout(()=>{try{const d=today();if(S.fixC!==d&&d==='2026-11-26'){S.fixC=d;const L=S.fit.log.filter(z=>z.d===d&&z.t==='c'&&!z.as);if(L.length){const day=getDayLocal(d);if(!day.autoC){const st=Math.round(L.reduce((a,z)=>a+(z.min||15),0)*95);recompSteps(day);day.stepsExtra=(day.stepsExtra||0)+st;day.autoC=1;recompSteps(day);saveDay(d);render();setTimeout(()=>showUndoMsg('הוספתי '+st.toLocaleString('he-IL')+' צעדים מהאימון האירובי של הבוקר 👟'),1500)}}saveState()}}catch(e){}},2500);
 try{applyTheme()}catch(e){}{const f=$('#chatFab .cfa');if(f)f.innerHTML=avoki('happy')}
-window.__kl=()=>({getSampler,actBonus,exKcal,actLive,jSim,PH,bfEst,chatDateOf,drkAdd,cafLvl,calc,daySum,addDays,rpMonthCsv,rpMonths,lkHash,lockShow,daySum,openDaySum,rpHtml,rpCsv,RP,jSim,openWJourney,addEntries,vTime,vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
+window.__kl=()=>({AI,renderAI,openPhoto,getSampler,actBonus,exKcal,actLive,jSim,PH,bfEst,chatDateOf,drkAdd,cafLvl,calc,daySum,addDays,rpMonthCsv,rpMonths,lkHash,lockShow,daySum,openDaySum,rpHtml,rpCsv,RP,jSim,openWJourney,addEntries,vTime,vSplit,vFind,vQty,voiceParse,voiceApply,A,FACT,exKindOf,openExBody,curW,V,saveDay,chatAct,chatIntent,openFreeCfg,freeStart,ntBuild,PL_,openWorkout,plTick,fHead,FKB,FBD,fInfoData,fBody,allFoods,phSaveOne,PH,phAll,phPut,shareText,pdfHtml,SFXB,sfxBuf,SND,S,getDayLocal,today,buildTabata,lockApp,kbAnswer:typeof kbAnswer!=="undefined"?kbAnswer:null,kbScore,KB,PL_,finishWorkout,planTick});
 function seenNow(){try{if(!$('#splash'))localStorage.setItem('kl_seen',Date.now())}catch(e){}}
 setInterval(()=>{if(!document.hidden)seenNow()},60000);
 document.addEventListener('pointerdown',()=>{const t=+(localStorage.getItem('kl_seen')||0);if(Date.now()-t>30000)seenNow()},true);
