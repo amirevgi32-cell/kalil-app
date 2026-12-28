@@ -10707,7 +10707,7 @@ function wPhysStage(pct){return pct<2?['🔋 שלב 1: מאגרי הגליקוג
 function wPhys(all,i,short){const D=wPhysData(all,i);if(!D)return '';const {x,pv,days,dd,rate,fat,carbs,cheat,str,exm,water,late,fastH,pct}=D,R=[];let head,body;
  if(!pv){head='📍 נקודת ההתחלה';body='זו נקודת הייחוס של המסע. מכאן כל שקילה תושווה לקודמת, וקליל יסביר מה כנראה קרה בגוף: כמה מהשינוי שומן וכמה מים, גליקוגן ותוכן מעי.'}
  else if(dd<=-1&&days<=3){head='💧 ירידה מהירה – בעיקר מים';body=`ירדת ${r1(-dd)} ק״ג ${days>1?`ב־${days} ימים`:'ביום אחד'}. אי אפשר לשרוף כל כך הרבה שומן בזמן כזה (ק״ג שומן = כ־7,700 קק״ל), ולכן רוב השינוי הוא מים, גליקוגן ותוכן מעי. זה עדיין סימן טוב: כשמאגרי הגליקוגן מתרוקנים, הגוף עובר לשרוף יותר שומן.`}
- else if(dd<-.15){head='🔥 ירידה – הגוף שורף שומן';body=`ירדת ${r1(-dd)} ק״ג ב־${days} ימים (קצב של כ־${r1(-rate)} ק״ג בשבוע). כשיש גירעון קלורי, תאי השומן משחררים חומצות שומן לדם, והגוף שורף אותן לאנרגיה – רובן יוצאות דרך הנשימה כפחמן דו־חמצני ומים.${rate<-1.5?' הקצב גבוה מהרגיל – כדאי לוודא שאתה אוכל מספיק חלבון ושותה מים.':''}`}
+ else if(dd<-.15){head='🔥 ירידה – הגוף שורף שומן';body=`ירדת ${r1(-dd)} ק״ג ${days>1?`ב־${days} ימים`:'ביום אחד'}${days>=4?` (קצב של כ־${r1(-rate)} ק״ג בשבוע)`:''}. כשיש גירעון קלורי, תאי השומן משחררים חומצות שומן לדם, והגוף שורף אותן לאנרגיה – רובן יוצאות דרך הנשימה כפחמן דו־חמצני ומים.${days>=7&&rate<-1.5?' הקצב גבוה מהרגיל – כדאי לוודא שאתה אוכל מספיק חלבון ושותה מים.':''}`}
  else if(dd<=.15){head='⚖️ יציבות – השומן ממשיך לרדת מתחת לפני השטח';body=`המשקל כמעט לא זז ב־${days} ימים. זה קורה הרבה: כשתאי שומן מתרוקנים, הם לפעמים מתמלאים זמנית במים לפני שהם מתכווצים, ומלח, פחמימות ושעת שקילה מוסיפים עוד ק״ג מים. לרוב אחרי כמה ימים מגיעה "קפיצה" למטה.`}
  else{head='💧 עלייה – כמעט בוודאות לא שומן';const mx=D.def<0?-D.def/7700:0;body=`עלית ${r1(dd)} ק״ג ${days>1?`ב־${days} ימים`:'ביום אחד'}. כדי לעלות ק״ג שומן צריך לאכול כ־7,700 קק״ל מעבר לשריפה${D.cov>=.5?`, ולפי מה שרשמת ${mx>.05?`העודף מספיק לכל היותר ל־${r1(mx)} ק״ג שומן`:'לא היה עודף כזה בכלל'}`:''}. לכן השינוי הוא בעיקר מים, מלח, גליקוגן ותוכן מעי – הוא בדרך כלל נעלם תוך 2–4 ימים.`}
  if(pv&&fat!=null&&Math.abs(dd)>.1){const f=Math.max(0,fat),wt=-dd-f;R.push(`🧮 לפי מה שרשמת (${Math.round(D.cov*100)}% מהימים), הגירעון שלך שווה לכ־<b>${r1(f)} ק״ג שומן</b>${Math.abs(wt)>=.1?`; השאר (${wt>0?'−':'+'}${r1(Math.abs(wt))} ק״ג) הוא מים, גליקוגן ותוכן מעי`:''}.`)}
@@ -10719,7 +10719,7 @@ function wPhys(all,i,short){const D=wPhysData(all,i);if(!D)return '';const {x,pv
   if(late)R.push('🌙 אכלת מאוחר בערב: האוכל עדיין במערכת העיכול בזמן השקילה – זה משקל ולא שומן.');
   if(water&&water<1200)R.push('🥤 שתית מעט אתמול: כשחסרים מים הגוף דווקא אוגר מים, והמשקל יכול לעלות.')}
  const nb=pv?jBmiNote(D.pb,D.b):'';if(nb)R.push('🎉 '+nb);
- const [sh,sb]=wPhysStage(pct);
+ const [sh,sb]=wPhysStage(pct);if(pv||D.lost>0){const C=clAt(x.w,pv?pv.w:null);R.unshift(`👕 <b>בבגדים:</b> ${pv&&C.d!=null&&Math.abs(C.d)>=.2?`${C.d>0?'כ־'+r1(C.d)+' ס״מ פחות':'כ־'+r1(-C.d)+' ס״מ יותר'} במותניים מהשקילה הקודמת. `:''}${clText(x.w)}`)}
  if(short)return `${head}. ${body}`;
  return `<div class="wphys"><b class="wph">${head}</b><p>${body}</p>${R.length?`<ul>${R.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}<div class="wpst"><b>${sh}</b><p>${sb}</p></div><details class="wjorg" style="margin-top:8px"><summary>🫀 מה קורה עכשיו בכל מערכת בגוף ב־${r1(x.w)} ק״ג</summary>${ofHtml(x.w)}</details><p class="small muted" style="margin:6px 0 0">הסבר כללי לפי הנתונים שרשמת – לא אבחנה רפואית.</p></div>`}
 function openWPhys(d){const all=wSorted(),i=all.findIndex(x=>x.d===d);if(i<0)return;openSheet(`${shTop('🔬 מה קרה בגוף')}<div class="card" style="text-align:center;margin-bottom:8px"><b style="font-size:20px">${r1(all[i].w)} ק״ג</b><div class="small muted">${heDate(all[i].d,{weekday:'long',day:'numeric',month:'long'})}</div></div>${wPhys(all,i)}<div class="btns"><button class="btn ghost full" data-a="wbig">📈 לגרף – לחיצה על כל נקודה מסבירה אותה</button></div>`)}
@@ -10767,6 +10767,20 @@ function tlDate(J,w){const real=(J.W||wSorted()).find(x=>x.w<=w+1e-9);if(real)re
 function ofNum(w){const p=S.profile||{},J=jSim(),w0=J.w0,L=Math.max(0,w0-w),pct=L/w0*100,M=bfModel(),fat=Math.max(0,M.F-M.ff*(M.aw-w)),fat0=Math.max(0,M.F-M.ff*(M.aw-w0)),lean=w-fat,bmr=10*w+6.25*p.h-5*p.age+(p.sex==='m'?5:-161),bmr0=10*w0+6.25*p.h-5*p.age+(p.sex==='m'?5:-161),A=actLive();
  const bp=L<=10?L:10+(L-10)*.5,tg=Math.min(40,pct*2.2),hdl=L*.35,ahi=Math.min(60,pct*3),co=(1-J.tdeeOf(w)/J.tdeeOf(w0))*7200,knee=L*4,st=A.steps||6000;
  return {p,w0,w,L,pct,fat,fat0,fatL:fat0-fat,lean,leanL:(w0-fat0)-lean,bf:fat/w*100,bmr,bmrL:bmr0-bmr,bp:Math.min(bp,22),tg,hdl,ahi,co:Math.max(0,co),knee,kneeDay:knee*st,b:w/((p.h/100)**2),f:p.sex==='f'}}
+/* ===== 👕 בגדים לפי משקל ===== */
+const CLS=['XS','S','M','L','XL','XXL','3XL','4XL','5XL','6XL'];
+function clRef(){const p=S.profile||{};return p.cl&&p.cl.at?p.cl:null}
+function clAt(w,w1){const p=S.profile||{},f=p.sex==='f',k=f?.8:.9,wsf=L=>L<=0?L*k:k*Math.min(L,10)+(f?.6:.65)*Math.max(0,L-10),w0=+p.w0||w,R=clRef(),fromStart=Math.max(0,w0-w),waist=wsf(fromStart),belt=Math.floor(waist/2.5+.15);
+ const o={waist,belt,d:w1!=null?wsf(w0-w)-wsf(w0-w1):null};
+ if(R){const dW=R.at-w,dw=wsf(w0-w)-wsf(w0-R.at);if(R.p){const pw=R.p-dw/2.54;o.pants=Math.max(26,Math.round(pw/2)*2);o.pantsRaw=pw}if(R.s){const i=CLS.indexOf(R.s);if(i>=0){const j=Math.max(0,Math.min(CLS.length-1,i-Math.floor(Math.max(0,dW)/8+.0001)+(dW<0?Math.ceil(-dW/8):0)));o.shirt=CLS[j];o.shirtNext=dW>=0?8-(dW%8):null}}}
+ return o}
+function clText(w,w1){const C=clAt(w,w1),R=clRef(),L=[];if(C.waist<.4&&!R)return 'נקודת ההתחלה. כדאי לרשום את המידות שלך עכשיו (חולצה ומכנסיים) – קליל יחשב מתי כל מידה צפויה להשתחרר.';
+ L.push(`המותניים צפויים להיות קטנים בכ־${r1(C.waist)} ס״מ מההתחלה${C.belt>5?' – החגורה הישנה כבר לא תספיק, צריך חגורה חדשה':C.belt>0?` – בערך ${C.belt} ${C.belt===1?'חור':'חורים'} פנימה בחגורה`:''}.`);
+ if(C.pants)L.push(`מכנסיים: כנראה מידה <b>W${C.pants}</b>${R&&R.p&&C.pants<R.p?` (במקום W${R.p})`:''}.`);else L.push('מכנסיים: בערך מידה אחת פחות (2 אינץ׳) כל כ־5–6 ק״ג.');
+ if(C.shirt)L.push(`חולצה: כנראה <b>${C.shirt}</b>${R&&R.s&&C.shirt!==R.s?` (במקום ${R.s})`:''}.`);else L.push('חולצה: בערך מידה אחת פחות כל כ־8 ק״ג.');
+ const p=S.profile||{},pct=p.w0?((+p.w0)-w)/(+p.w0)*100:0;if(pct>=10)L.push('ייתכן שגם הצווארון, הטבעת והשעון ירגישו רפויים יותר.');if(pct>=15)L.push('ז׳קטים ומעילים צפויים להיות רחבים בכתפיים – זה הזמן לתופרת או למידה חדשה.');
+ return L.join(' ')}
+function clForm(){const R=clRef()||{},w=curW();return `<div class="wjx" style="background:#fdf4ff"><b>👕 המידות שלי עכשיו (${r1(w)} ק״ג)</b><p class="small" style="margin:2px 0 6px">רשום פעם אחת את המידות שאתה לובש היום – וכל ק״ג יראה לאיזו מידה צפוי לרדת.</p><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select id="clS" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--line);font:inherit"><option value="">חולצה…</option>${CLS.map(x=>`<option${R.s===x?' selected':''}>${x}</option>`).join('')}</select><select id="clP" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--line);font:inherit"><option value="">מכנסיים (W)…</option>${[28,29,30,31,32,33,34,36,38,40,42,44,46,48,50,52,54].map(x=>`<option value="${x}"${+R.p===x?' selected':''}>W${x}</option>`).join('')}</select><button class="chip" data-a="clSave">שמור</button></div>${R.at?`<p class="small muted" style="margin:4px 0 0">נשמר ב־${r1(R.at)} ק״ג.</p>`:''}</div>`}
 function ofSys(X){const {pct,L}=X,S2=[];
  S2.push(['🩸','כלי דם',L<.5?'נקודת ההתחלה. לחץ הדם, השומנים בדם והדלקתיות בדפנות העורקים – כאן הם במצב הבסיס שלך.':
   `לחץ הדם הסיסטולי צפוי להיות נמוך בכ־${r0(X.bp)} מ״מ כספית מההתחלה (בממוצע; יותר אצל מי שהלחץ שלו גבוה). הטריגליצרידים בדם יורדים בכ־${r0(X.tg)}%, וה־HDL ("הטוב") נוטה לעלות בכ־${r1(X.hdl)} מ״ג/ד״ל${pct<5?' – בעיקר אחרי שהמשקל מתייצב':''}. ${pct<3?'הדפנות של כלי הדם מרגישות פחות לחץ בכל פעימה.':pct<10?'פחות סוכר ואינסולין בדם = פחות "שחיקה" ודלקתיות בדפנות העורקים; הפלאק מתקדם לאט יותר.':'העורקים נעשים גמישים יותר (קשיחות עורקית יורדת). נסיגה ממשית של פלאק קשורה בעיקר ל־LDL נמוך – כדאי לבדוק בבדיקת דם.'}`]);
@@ -10787,11 +10801,12 @@ function ofSys(X){const {pct,L}=X,S2=[];
  S2.push(['🦵','מפרקים ועצמות',L<.5?'בכל צעד הברכיים נושאות פי 3–4 ממשקל הגוף.':`בכל צעד הברכיים נושאות כ־${r0(X.knee)} ק״ג פחות – בערך ${r0(X.kneeDay/1000).toLocaleString('he-IL')} טון פחות ביום לפי הצעדים שלך. גם הגב התחתון והקרסוליים מרגישים את זה. אימוני כוח שומרים על צפיפות העצם בזמן הירידה.`]);
  S2.push(['🧠','הורמונים ומוח',L<.5?'רקמת השומן היא גם בלוטה: היא מפרישה לפטין, אסטרוגן וחומרים דלקתיים.':`${pct<10?'הלפטין (הורמון השובע) מתחיל לרדת יחד עם רקמת השומן – לכן לפעמים הרעב עולה מעט.':'הלפטין נמוך יותר – זו הסיבה הביולוגית לרעב מוגבר וחיסכון קל באנרגיה. חלבון ושינה מאזנים.'} ${X.f?'אצל נשים ירידה במשקל משפרת לעיתים קרובות את סדירות המחזור.':'אצל גברים פחות שומן = פחות הפיכה של טסטוסטרון לאסטרוגן, ולכן הטסטוסטרון בדרך כלל עולה.'}`]);
  S2.push(['🔥','שומן ושריר',L<.5?`בנקודה הזו יש לך בערך ${r0(X.fat)} ק״ג שומן (≈${r0(X.bf)}%).`:`מאז ההתחלה נשרפו כ־${r1(X.fatL)} ק״ג שומן, ונותרו כ־${r0(X.fat)} ק״ג (≈${r0(X.bf)}%). תאי השומן מתכווצים – מספרם לא יורד. המסה הרזה (שריר, מים, גליקוגן) ירדה בכ־${r1(Math.max(0,X.leanL))} ק״ג.`]);
+ S2.push(['👕','בגדים',clText(X.w)]);
  S2.push(['⚡','מטבוליזם',L<.5?`חילוף החומרים במנוחה (BMR) כ־${r0(X.bmr)} קק״ל ביום.`:`ה־BMR ירד לכ־${r0(X.bmr)} קק״ל (−${r0(X.bmrL)} מההתחלה) – גוף קטן שורף פחות. לכן קליל מעדכן את התקציב לפי המשקל, ואימוני כוח עוזרים לשמור על המספר הזה.`]);
  return S2}
 function ofHtml(w){const X=ofNum(w);return `<div class="ofs">${ofSys(X).map(([ic,n,t])=>`<div class="ofr"><span>${ic}</span><div><b>${n}</b><p>${t}</p></div></div>`).join('')}</div>`}
 function tlView(){const J=jSim(),w0=J.w0,wc=J.cur.w,g=J.goal,top=Math.floor(w0),bot=Math.ceil(g),ws=[];for(let w=top;w>=bot;w--)ws.push(w);if(ws[0]!==w0&&w0-top>.05)ws.unshift(w0);
- let nextShown=false;return `<p class="small muted" style="margin:0 0 8px">לחץ על כל ק״ג כדי לראות מה קורה בו בכל מערכת בגוף – כלי דם, לב, כבד, לבלב, מעיים, כליות, ריאות, מפרקים, הורמונים, שומן ושריר ומטבוליזם. ✅ = עברת · 🔜 = הבא · 🔮 = צפוי.</p><div class="tl">${ws.map(w=>{const done=wc<=w+1e-9,D=tlDate(J,w),nx=!done&&!nextShown;if(nx)nextShown=true;const pc=(w0-w)/w0*100,ms=TLM.find(m=>Math.abs(w0*(1-m[0]/100)-w)<.5);
+ let nextShown=false;return `${clForm()}<p class="small muted" style="margin:0 0 8px">לחץ על כל ק״ג כדי לראות מה קורה בו בכל מערכת בגוף – כלי דם, לב, כבד, לבלב, מעיים, כליות, ריאות, מפרקים, הורמונים, שומן ושריר ומטבוליזם – וגם 👕 מה צפוי בבגדים. ✅ = עברת · 🔜 = הבא · 🔮 = צפוי.</p><div class="tl">${ws.map(w=>{const done=wc<=w+1e-9,D=tlDate(J,w),nx=!done&&!nextShown;if(nx)nextShown=true;const pc=(w0-w)/w0*100,ms=TLM.find(m=>Math.abs(w0*(1-m[0]/100)-w)<.5);
   return `<details class="tli ${done?'done':nx?'next':''}" data-w="${w}" ${nx?'open':''}><summary><div class="tld">${done?'✅':nx?'🔜':'🔮'}</div><div class="tlb"><div class="tlh"><b>${r1(w)} ק״ג</b>${ms?`<span class="tlms">${ms[1]} ${ms[2]}</span>`:''}</div><small>${r1(pc)}% ירידה · BMI ${r1(w/(((S.profile||{}).h/100)**2))}${D?` · ${done?'הגעת ב־':'צפוי ~'}${heDate(D.d,{day:'numeric',month:'short',year:'numeric'})}`:''}${nx?` · עוד ${r1(wc-w)} ק״ג`:''}</small></div></summary><div class="ofb">${nx?ofHtml(w):''}</div></details>`}).join('')}</div><p class="small muted">המספרים הם הערכות לפי הנתונים שלך ומחקרים על אנשים רבים – לא אבחנה רפואית.</p>`}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('tli')&&d.open){const b=d.querySelector('.ofb');if(b&&!b.innerHTML)b.innerHTML=ofHtml(+d.dataset.w)}},true);
 function mealsBlock(day){const tot=MEALS.reduce((a,[m])=>a+sum(day.meals[m]).k,0);
@@ -14275,7 +14290,7 @@ ${used?'':`<div class="btns" style="margin-top:8px"><button class="btn" data-a="
 <p class="small muted">${'ארוחה של 600–850 קק״ל פעם בשבוע, עם תוספת של '+CHEAT_BONUS+' קק״ל באותו יום, כמעט לא משנה את הקצב: מוותרים על פחות מ-50 גרם מהירידה השבועית.'}</p>`)}
 
 /* ===== עדכונים ===== */
-const APPV=190;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
+const APPV=191;const UPD_BASE='https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/main/';
 function isApk(){try{return !!(window.KalilNative&&KalilNative.appVersion)}catch(e){return false}}
 function appVer(){try{return JSON.parse(KalilNative.appVersion())}catch(e){return{apk:0,html:APPV}}}
 const UPD={st:'',info:null,quiet:false};
@@ -14511,7 +14526,7 @@ const act={tab:b=>{V.tab=b.dataset.t;render();scrollTo(0,0)},add:b=>openAdd(b.da
  musicNext:musicNext,
  synthTog:()=>{S.set.synth=!S.set.synth;musicStop();if(S.set.music)musicStart();saveState();openProfile()},
  pdf:()=>exportPdf(V.date),
- fStage:b=>openFStage(b.dataset.i),orgs:()=>{const p=S.profile||{};if(!p.h||!p.age)return toast('צריך למלא פרופיל (גובה וגיל)');openSheet(`${shTop('📜 מה קורה בגוף בכל ק״ג')}${tlView()}`)},medAdd:b=>openMedAdd(b.dataset.k),
+ fStage:b=>openFStage(b.dataset.i),clSave:()=>{const s_=($('#clS')||{}).value,p_=+($('#clP')||{}).value||0;if(!s_&&!p_)return toast('בחר מידה');S.profile.cl={s:s_||'',p:p_||0,at:curW(),d:today()};saveState();toast('👕 המידות נשמרו');openSheet(`${shTop('📜 מה קורה בגוף בכל ק״ג')}${tlView()}`)},orgs:()=>{const p=S.profile||{};if(!p.h||!p.age)return toast('צריך למלא פרופיל (גובה וגיל)');openSheet(`${shTop('📜 מה קורה בגוף בכל ק״ג')}${tlView()}`)},medAdd:b=>openMedAdd(b.dataset.k),
  medSave:b=>{const k=b.dataset.k,v=+($('#medV')||{}).value,d=($('#medD')||{}).value||today();if(!(v>0))return toast('הקלד ערך');S.med=(S.med||[]).filter(x=>!(x.k===k&&x.d===d));S.med.push({k,d,v});
   if(k==='sys'){const v2=+($('#medV2')||{}).value,v3=+($('#medV3')||{}).value;if(v2>0){S.med=S.med.filter(x=>!(x.k==='dia'&&x.d===d));S.med.push({k:'dia',d,v:v2})}if(v3>0){S.med=S.med.filter(x=>!(x.k==='hr'&&x.d===d));S.med.push({k:'hr',d,v:v3})}}
   saveState();toast('נשמר: '+MED[k][0]+' '+r1(v)+' · '+medLvl(k,v)[0]);openBodyX('org')},
