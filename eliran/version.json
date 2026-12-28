@@ -1,7 +1,7 @@
 {
- "html": 192,
+ "html": 193,
  "apk": 24,
  "name": "2.3.1",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/a442e44f730bb2145cf27ceaf01f58937f1f5365/eliran/index.html",
- "notes": "👕 כרטיס 'הבגדים שלי' בלשונית מטרות (מידה נוכחית וצפויה + בכמה ק״ג משתחררת המידה הבאה), וקופסת בגדים בולטת בכל שקילה"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/091ffa1f1f36321d11a688519020a06f84b59af9/eliran/index.html",
+ "notes": "🐛 תיקון: עריכת גרמים אחרי צילום ארוחה – המספר כבר לא קופץ ל-1 ולא מתאפס בזמן הקלדה"
 }
