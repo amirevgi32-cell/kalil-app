@@ -1,7 +1,7 @@
 {
- "html": 197,
+ "html": 198,
  "apk": 24,
  "name": "2.3.1",
- "notes": "🔄 החלפת מאכל ברשומה קיימת בלי למחוק: לוחצים על המאכל ביומן ← 'החלף מאכל' ← בוחרים מאכל אחר. הכמות בגרמים, השעה והארוחה נשמרות",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/0ed2ed06cfef81a1d832ae31cd6dc1c897ed91c1/index.html"
+ "notes": "🔄 כפתור החלפת מאכל ישירות בכל שורה במסך הראשי (ליד העין והעיפרון)",
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/e25ad2c6be08728d25f5810979c295677491d4ec/index.html"
 }
