@@ -1,9 +1,9 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "🫖 משקאות נרשמים כמו מים: חלוניות כמות (חצי כוס עד חצי ליטר, סינגל/דאבל לקפה) + כמות מדויקת במ״ל, בכל משקה; המים והקפאין מחושבים לפי הכמות האמיתית, והכמות האחרונה נזכרת",
+ "notes": "🛠️ עדכון שנתקע: אחרי 40 שניות מופיע 'נסה שוב משרת אחר' במקום ספינר אינסופי",
  "apk": 24,
- "html": 199,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/b2f5d0ce01c270818c62607a41496456aa7f95b2/shai/index.html",
+ "html": 200,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/ebfcb7978659f2d4da923e7e5427eeffa86bd7a0/shai/index.html",
  "name": "2.3.1"
 }
