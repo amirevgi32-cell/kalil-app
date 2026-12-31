@@ -1,9 +1,9 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "🛠️ עדכון שנתקע: אחרי 40 שניות מופיע 'נסה שוב משרת אחר' במקום ספינר אינסופי",
+ "notes": "🔒 תיקון: אחרי פתיחה בקוד, אם קליל נטען מחדש (עדכון/קריסה) תוך דקה וחצי – לא מבקש קוד שוב; הגנה מלולאת 'קליל נפתח מחדש'",
  "apk": 24,
- "html": 200,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/ebfcb7978659f2d4da923e7e5427eeffa86bd7a0/shai/index.html",
+ "html": 201,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/f47d5fcb902d98ad6c64a2c72c5d183d1a43deb5/shai/index.html",
  "name": "2.3.1"
 }

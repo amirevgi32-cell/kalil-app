@@ -1,7 +1,7 @@
 {
- "html": 200,
+ "html": 201,
  "apk": 24,
  "name": "2.3.1",
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/ebfcb7978659f2d4da923e7e5427eeffa86bd7a0/eliran/index.html",
- "notes": "🛠️ עדכון שנתקע: אחרי 40 שניות מופיע 'נסה שוב משרת אחר' במקום ספינר אינסופי"
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/f47d5fcb902d98ad6c64a2c72c5d183d1a43deb5/eliran/index.html",
+ "notes": "🔒 תיקון: אחרי פתיחה בקוד, אם קליל נטען מחדש (עדכון/קריסה) תוך דקה וחצי – לא מבקש קוד שוב; הגנה מלולאת 'קליל נפתח מחדש'"
 }
