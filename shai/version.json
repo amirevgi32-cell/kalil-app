@@ -1,9 +1,9 @@
 {
  "versionCode": 4,
  "versionName": "1.3",
- "notes": "🔒 תיקון: אחרי פתיחה בקוד, אם קליל נטען מחדש (עדכון/קריסה) תוך דקה וחצי – לא מבקש קוד שוב; הגנה מלולאת 'קליל נפתח מחדש'",
+ "notes": "אבוקי למד היום: פריכיות וקרקרים, כאב ראש בצום, ריקוד בסלון, שינה קצרה וסוכר, תוכנית אם-אז, הוושט",
  "apk": 24,
- "html": 201,
- "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/f47d5fcb902d98ad6c64a2c72c5d183d1a43deb5/shai/index.html",
+ "html": 202,
+ "url": "https://raw.githubusercontent.com/amirevgi32-cell/kalil-app/b57129f4d085482d196c02be25dd63eca30c2c7c/shai/index.html",
  "name": "2.3.1"
 }
